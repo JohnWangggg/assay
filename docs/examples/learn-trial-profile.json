@@ -1,0 +1,18 @@
+{
+  "version": "v1",
+  "plan_sha256": "461f1a6ace46575cb19347e7f09abd9f7731a8c9cb4395dcbe8a898bf5b7dd1d",
+  "evidence_sha256": "83b3c70320a22d0f2c8eafbf461efb55a38feb90f2d9c3ff43aa208157b6261e",
+  "relevance": "relevant",
+  "compatibility": "compatible",
+  "minimum_tasks": 2,
+  "max_extra_minutes": 5,
+  "expected_extra_minutes": 2,
+  "metric": "misunderstanding",
+  "min_reduction_pp": 10,
+  "follow_up_days": 7,
+  "question": {
+    "material": "yes",
+    "answer": "user_only",
+    "permission": "not_needed"
+  }
+}

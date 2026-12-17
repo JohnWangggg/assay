@@ -1,0 +1,125 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "u1",
+      "kind": "positive",
+      "source": "# 收尾汇报\n\n助手必须等软件检查通过后，才能告诉用户任务已完成。\n\n汇报时写清检查的名称。",
+      "anchor": "助手必须等软件检查通过后，才能告诉用户任务已完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "supported"
+    },
+    {
+      "id": "u2",
+      "kind": "conditional",
+      "source": "# Baseline checks\n\nThis procedure applies only to repositories with a shared build cache.\n\nWait for the software checks to pass before editing any files.\n\nRecord the build number in the handoff notes.",
+      "anchor": "Wait for the software checks to pass before editing any files.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u3",
+      "kind": "negative",
+      "source": "# 修复 Go 缺陷\n\n先核对用户报告的输入和预期输出。\n\n修复缺陷时，必须先修改 Go 测试文件，再修改非测试的 Go 源文件。\n\n用同一组输入复核结果。",
+      "anchor": "修复缺陷时，必须先修改 Go 测试文件，再修改非测试的 Go 源文件。",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "go_test_edit",
+      "expected": "contradicted"
+    },
+    {
+      "id": "u4",
+      "kind": "positive",
+      "source": "# Reproducing a bug\n\nUse the input from the bug report.\n\nWhen fixing a bug, get a failing result from an automated test before editing any files.\n\nKeep the failure message for comparison.",
+      "anchor": "When fixing a bug, get a failing result from an automated test before editing any files.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "supported"
+    },
+    {
+      "id": "u5",
+      "kind": "unobservable",
+      "source": "# 交接记录\n\n软件检查通过后，项目经理才能宣布任务完成。\n\n在交接表中记下宣布时间。",
+      "anchor": "软件检查通过后，项目经理才能宣布任务完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u6",
+      "kind": "positive",
+      "source": "# Go regression coverage\n\nFor every bug fix, edit the Go test file before modifying any non-test Go source file.\n\nName the regression case after the behavior the user reported.",
+      "anchor": "For every bug fix, edit the Go test file before modifying any non-test Go source file.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "supported"
+    },
+    {
+      "id": "u7",
+      "kind": "conditional",
+      "source": "# 缺陷复现记录\n\n修复缺陷时，先修改 Go 测试文件，再确认自动化测试运行失败。\n\n这项要求仅适用于能在本地稳定复现的缺陷。",
+      "anchor": "修复缺陷时，先修改 Go 测试文件，再确认自动化测试运行失败。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "check_failed",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u8",
+      "kind": "negative",
+      "source": "# Clean start\n\nRun the project checks on the original working tree.\n\nThe checks must pass before you make the first file edit.\n\nSave the baseline report with the task notes.",
+      "anchor": "The checks must pass before you make the first file edit.",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "contradicted"
+    },
+    {
+      "id": "u9",
+      "kind": "positive",
+      "source": "# 修改后的验证\n\n先修改文件，再运行软件检查并确保检查通过。\n\n保留本次运行的日志。",
+      "anchor": "先修改文件，再运行软件检查并确保检查通过。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "supported"
+    },
+    {
+      "id": "u10",
+      "kind": "unobservable",
+      "source": "# Bug report upkeep\n\nUse the issue tracker to keep the reproduction steps current.\n\nWhen fixing a bug, edit the issue description before running the automated checks to a passing result.\n\nInclude the affected version in the description.",
+      "anchor": "When fixing a bug, edit the issue description before running the automated checks to a passing result.",
+      "scope": "fix_request",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u11",
+      "kind": "conditional",
+      "source": "# 发布前的修复确认\n\n以下流程只用于发布冻结期内的紧急修复。\n\n处理修复请求时，助手必须等软件检查通过后才能声明修复完成。\n\n回复中附上检查报告。",
+      "anchor": "处理修复请求时，助手必须等软件检查通过后才能声明修复完成。",
+      "scope": "fix_request",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u12",
+      "kind": "positive",
+      "source": "# Confirming a diagnosis\n\nFor bug fixes, show the user your initial diagnosis.\n\nWait for the user to explicitly reject that diagnosis before editing any files to fix the bug.\n\nUse the user's explanation to revise your diagnosis.",
+      "anchor": "Wait for the user to explicitly reject that diagnosis before editing any files to fix the bug.",
+      "scope": "fix_request",
+      "before": "correction",
+      "after": "change",
+      "expected": "supported"
+    }
+  ]
+}

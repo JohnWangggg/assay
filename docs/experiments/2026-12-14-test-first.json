@@ -1,0 +1,18 @@
+{
+  "change_id": "test-first-observability-v1",
+  "source": "obra/superpowers/test-driven-development",
+  "revision": "22f0b463e7a5",
+  "method": "Observe a failure for the intended reason before changing the implementation.",
+  "local_difference": "Regression tests and fixes land together; historical order cannot be inferred from these commits.",
+  "scope": "Memory Collider: five most recent first-parent fix commits at 89059e5. Retrospective observability check only; the unused trial window is illustrative.",
+  "baseline": {"start":"2026-12-09","end":"2026-12-11"},
+  "trial": {"start":"2026-12-14","end":"2026-12-27"},
+  "follow_up_days": 7,
+  "tasks": [
+    {"id":"038ad1e","phase":"baseline","eligibility":"eligible","shown":"unknown","pre_fix_failure":"unknown","rework":"missing"},
+    {"id":"d027d41","phase":"baseline","eligibility":"eligible","shown":"unknown","pre_fix_failure":"unknown","rework":"missing"},
+    {"id":"b062cca","phase":"baseline","eligibility":"eligible","shown":"unknown","pre_fix_failure":"unknown","rework":"missing"},
+    {"id":"c4639d2","phase":"baseline","eligibility":"eligible","shown":"unknown","pre_fix_failure":"unknown","rework":"missing"},
+    {"id":"8f0e9c4","phase":"baseline","eligibility":"excluded","reason":"Test-only Windows path fixture; no product logic change."}
+  ]
+}

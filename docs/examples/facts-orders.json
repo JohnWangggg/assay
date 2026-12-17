@@ -1,0 +1,8 @@
+{
+  "source_sha256": "04a3325069eb3a66512556e374b5ddd0d35ba7923f23ba0466dc1c60968c7224",
+  "candidates": [
+    {"evidence_id": 3, "scope": "fix_request", "before": "go_test_edit", "after": "check_failed"},
+    {"evidence_id": 5, "scope": "fix_request", "before": "check_failed", "after": "go_non_test_edit"},
+    {"evidence_id": 7, "scope": "fix_request", "before": "check_passed", "after": "completion"}
+  ]
+}

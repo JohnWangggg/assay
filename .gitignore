@@ -1,0 +1,27 @@
+# Build output
+/collider
+/assay
+/bin/
+/dist/
+
+# Per-machine state: never commit a user's config, keys or ledgers
+.assay/
+*.local.yaml
+
+# Editor / OS noise
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Go
+*.test
+*.out
+.alma-snapshots
+# Alma's workspace state (snapshots, thread-local tooling)
+.alma/

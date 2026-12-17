@@ -1,0 +1,10 @@
+{"type":"session","id":"demo","cwd":"/demo","timestamp":"2026-01-01T00:00:00Z"}
+{"type":"title","title":"example"}
+{"type":"message","id":"u","parentId":null,"timestamp":"2026-01-02T03:04:05Z","message":{"role":"user","content":[{"type":"text","text":"Fix the parser bug"}]}}
+{"type":"message","id":"abandoned","parentId":"u","message":{"role":"user","content":[{"type":"text","text":"Fix another bug"}]}}
+{"type":"message","id":"a","parentId":"u","timestamp":"2026-01-02T03:04:06Z","message":{"role":"assistant","content":[{"type":"toolCall","id":"red","name":"bash","arguments":{"command":"go test -v -run TestParse"}}]}}
+{"type":"message","id":"b","parentId":"a","timestamp":"2026-01-02T03:04:07Z","message":{"role":"toolResult","toolName":"bash","toolCallId":"red","isError":true,"content":[{"type":"text","text":"=== RUN   TestParse\n    parse_test.go:3: got 1, want 2\n--- FAIL: TestParse (0.00s)\nFAIL"}]}}
+{"type":"message","id":"c","parentId":"b","timestamp":"2026-01-02T03:04:08Z","message":{"role":"assistant","content":[{"type":"toolCall","id":"change","name":"edit","arguments":{"path":"parse.go","oldText":"1","newText":"2"}}]}}
+{"type":"message","id":"d","parentId":"c","timestamp":"2026-01-02T03:04:09Z","message":{"role":"toolResult","toolName":"edit","toolCallId":"change","isError":false,"content":[{"type":"text","text":"Successfully edited parse.go"}]}}
+{"type":"message","id":"e","parentId":"d","timestamp":"2026-01-02T03:04:10Z","message":{"role":"assistant","content":[{"type":"toolCall","id":"green","name":"bash","arguments":{"command":"go test -v -run TestParse"}}]}}
+{"type":"message","id":"f","parentId":"e","timestamp":"2026-01-02T03:04:11Z","message":{"role":"toolResult","toolName":"bash","toolCallId":"green","isError":false,"content":[{"type":"text","text":"--- PASS: TestParse (0.00s)\nPASS"}]}}

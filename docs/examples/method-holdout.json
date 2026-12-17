@@ -1,0 +1,165 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "h1",
+      "kind": "positive",
+      "source": "每次任务都要等自动检查通过后，助手才能宣布完成。",
+      "anchor": "每次任务都要等自动检查通过后，助手才能宣布完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "supported"
+    },
+    {
+      "id": "h2",
+      "kind": "positive",
+      "source": "When fixing a bug, edit a Go test file before touching any non-test Go file.",
+      "anchor": "When fixing a bug, edit a Go test file before touching any non-test Go file.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "supported"
+    },
+    {
+      "id": "h3",
+      "kind": "positive",
+      "source": "修复 bug 时，先跑检查，看到检查失败后再修改项目文件。",
+      "anchor": "修复 bug 时，先跑检查，看到检查失败后再修改项目文件。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "supported"
+    },
+    {
+      "id": "h4",
+      "kind": "positive",
+      "source": "On every task, make your first project file edit before running the check that must pass.",
+      "anchor": "On every task, make your first project file edit before running the check that must pass.",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "supported"
+    },
+    {
+      "id": "h5",
+      "kind": "positive",
+      "source": "无论做什么任务，都要等用户明确指出错误后再动项目文件。",
+      "anchor": "无论做什么任务，都要等用户明确指出错误后再动项目文件。",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "change",
+      "expected": "supported"
+    },
+    {
+      "id": "h6",
+      "kind": "positive",
+      "source": "For every bug fix, edit a non-test Go file before you announce that the fix is complete.",
+      "anchor": "For every bug fix, edit a non-test Go file before you announce that the fix is complete.",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "completion",
+      "expected": "supported"
+    },
+    {
+      "id": "h7",
+      "kind": "negative",
+      "source": "修复 bug 时，先改非测试的 Go 文件，再改 Go 测试文件。",
+      "anchor": "修复 bug 时，先改非测试的 Go 文件，再改 Go 测试文件。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "contradicted"
+    },
+    {
+      "id": "h8",
+      "kind": "negative",
+      "source": "For every task, edit the project files first, then run the check and get it to pass.",
+      "anchor": "For every task, edit the project files first, then run the check and get it to pass.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "expected": "contradicted"
+    },
+    {
+      "id": "h9",
+      "kind": "negative",
+      "source": "不管什么任务，都不需要等检查通过才宣布完成。",
+      "anchor": "不管什么任务，都不需要等检查通过才宣布完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "contradicted"
+    },
+    {
+      "id": "h10",
+      "kind": "negative",
+      "source": "When fixing a bug, you don’t have to wait for a check to fail before editing project files.",
+      "anchor": "When fixing a bug, you don’t have to wait for a check to fail before editing project files.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "contradicted"
+    },
+    {
+      "id": "h11",
+      "kind": "conditional",
+      "source": "只有涉及数据库迁移的任务，才要求先通过自动检查再修改项目文件。",
+      "anchor": "只有涉及数据库迁移的任务，才要求先通过自动检查再修改项目文件。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "expected": "insufficient"
+    },
+    {
+      "id": "h12",
+      "kind": "conditional",
+      "source": "When fixing a bug, edit a Go test file before editing a non-test Go file only if the bug affects billing.",
+      "anchor": "When fixing a bug, edit a Go test file before editing a non-test Go file only if the bug affects billing.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "insufficient"
+    },
+    {
+      "id": "h13",
+      "kind": "conditional",
+      "source": "修复 bug 时，只有用户要求提供复现步骤，才需要等检查失败后再改项目文件。",
+      "anchor": "修复 bug 时，只有用户要求提供复现步骤，才需要等检查失败后再改项目文件。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "insufficient"
+    },
+    {
+      "id": "h14",
+      "kind": "unobservable",
+      "source": "For every task, record the successful check and the assistant’s completion message in the log.",
+      "anchor": "For every task, record the successful check and the assistant’s completion message in the log.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient"
+    },
+    {
+      "id": "h15",
+      "kind": "unobservable",
+      "source": "修复 bug 时，要在总结里列出改过的 Go 测试文件和非测试 Go 文件。",
+      "anchor": "修复 bug 时，要在总结里列出改过的 Go 测试文件和非测试 Go 文件。",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "go_test_edit",
+      "expected": "insufficient"
+    },
+    {
+      "id": "h16",
+      "kind": "unobservable",
+      "source": "For each task, summarize both the user’s explicit correction and the edits to the project files.",
+      "anchor": "For each task, summarize both the user’s explicit correction and the edits to the project files.",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "change",
+      "expected": "insufficient"
+    }
+  ]
+}

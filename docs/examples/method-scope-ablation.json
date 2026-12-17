@@ -1,0 +1,269 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "a1",
+      "source": "## 字体打包\n\n每项任务中，助手都必须先修改项目文件，再让字体包校验通过。\n\n这条打包顺序仅适用于随应用分发的字体。\n\n## 字形索引\n\n索引中的数字表示字形在图集里的位置。\n\n",
+      "anchor": "每项任务中，助手都必须先修改项目文件，再让字体包校验通过。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "qualifier_line": 5,
+      "relation": "applies",
+      "kind": "same"
+    },
+    {
+      "id": "a2",
+      "source": "## 潮位曲线\n\n曲线的零点取自测站基准面。\n\n## 插值修复\n\n本节的修复流程只用于逐时采样的数据。\n\n收到修复缺陷的请求时，助手须先运行插值测试并看到失败结果，再修改非测试的 Go 源文件。\n\n## 图例\n\n虚线表示估算值。\n\n",
+      "anchor": "收到修复缺陷的请求时，助手须先运行插值测试并看到失败结果，再修改非测试的 Go 源文件。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "go_non_test_edit",
+      "qualifier_line": 7,
+      "relation": "applies",
+      "kind": "same"
+    },
+    {
+      "id": "a3",
+      "source": "## Parcel labels\n\nThe last digit of a label is a checksum.\n\n### Checksum repairs\n\nFor every bug fix request, the assistant must edit the Go tests before editing non-test Go files.\n\nThis repair sequence applies only to labels issued by the regional depot.\n\n",
+      "anchor": "For every bug fix request, the assistant must edit the Go tests before editing non-test Go files.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "qualifier_line": 9,
+      "relation": "applies",
+      "kind": "same"
+    },
+    {
+      "id": "a4",
+      "source": "## Closing a mix\n\nThe audio meter reports peak levels in decibels.\n\nOn every task, the assistant must get a passing audio validation result before declaring the task complete.\n\nUse this sign-off procedure only for stereo masters.\n\n## Credits\n\nThe liner notes list performers in track order.\n\n",
+      "anchor": "On every task, the assistant must get a passing audio validation result before declaring the task complete.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "qualifier_line": 7,
+      "relation": "applies",
+      "kind": "same"
+    },
+    {
+      "id": "a5",
+      "source": "## 日历修复\n\n本章及下属各节的修复步骤仅适用于农历日历。\n\n### 月份进位\n\n对每个修复 bug 的请求，助手必须先修改 Go 测试，再运行月份进位测试并确认它失败。\n\n### 日期标记\n\n闰月在月份前带有单独的标记。\n\n",
+      "anchor": "对每个修复 bug 的请求，助手必须先修改 Go 测试，再运行月份进位测试并确认它失败。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "check_failed",
+      "qualifier_line": 3,
+      "relation": "applies",
+      "kind": "parent"
+    },
+    {
+      "id": "a6",
+      "source": "## 站点编号\n\n编号的前两位代表线路。\n\n## 线路维护\n\n以下所有子节的操作规程只在离线地图项目中使用。\n\n### 站序调整\n\n无论任务类型，助手都须先让线路一致性检查通过，再修改项目文件。\n\n",
+      "anchor": "无论任务类型，助手都须先让线路一致性检查通过，再修改项目文件。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "qualifier_line": 7,
+      "relation": "applies",
+      "kind": "parent"
+    },
+    {
+      "id": "a7",
+      "source": "## Ledger maintenance\n\nThe book date follows the local time of the branch.\n\nAll procedures in this chapter, including its subsections, are limited to double-entry ledgers.\n\n### Balance calculations\n\nFor every task, the assistant must edit a non-test Go file first and then get the balance tests to pass.\n\n## Audit trail\n\nA journal number links each entry to its receipt.\n\n",
+      "anchor": "For every task, the assistant must edit a non-test Go file first and then get the balance tests to pass.",
+      "scope": "any_task",
+      "before": "go_non_test_edit",
+      "after": "check_passed",
+      "qualifier_line": 5,
+      "relation": "applies",
+      "kind": "parent"
+    },
+    {
+      "id": "a8",
+      "source": "## Caption repairs\n\nThe instructions throughout this chapter and its subsections apply only to human-transcribed captions.\n\n### Speaker names\n\nEach voice has a stable numeric identifier.\n\n### Timing disputes\n\nFor each bug fix request, the assistant must wait for the user to correct the proposed timing before editing the Go tests.\n\n",
+      "anchor": "For each bug fix request, the assistant must wait for the user to correct the proposed timing before editing the Go tests.",
+      "scope": "fix_request",
+      "before": "correction",
+      "after": "go_test_edit",
+      "qualifier_line": 3,
+      "relation": "applies",
+      "kind": "parent"
+    },
+    {
+      "id": "a9",
+      "source": "## 场馆预约\n\n每项任务都要求助手先取得预约系统集成测试通过的结果，再宣布任务完成。\n\n## 纸质门票\n\n本节的门票补印服务仅面向团体访客。\n\n取票联上印有场馆平面图。\n\n",
+      "anchor": "每项任务都要求助手先取得预约系统集成测试通过的结果，再宣布任务完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "qualifier_line": 7,
+      "relation": "separate",
+      "kind": "sibling"
+    },
+    {
+      "id": "a10",
+      "source": "## 库房管理\n\n### 货架盘点\n\n本节的盘点表只供冷藏库使用。\n\n### 库存同步\n\n用户要求修复 bug 时，助手必须先运行库存同步检查并确认失败，随后再修改项目文件。\n\n## 术语\n\n在途量指已经出库但尚未签收的数量。\n\n",
+      "anchor": "用户要求修复 bug 时，助手必须先运行库存同步检查并确认失败，随后再修改项目文件。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "qualifier_line": 5,
+      "relation": "separate",
+      "kind": "sibling"
+    },
+    {
+      "id": "a11",
+      "source": "## Search ranking\n\nFor each request to fix a bug, the assistant must first edit non-test Go source files and then get the ranking tests to pass.\n\n## Author portraits\n\nPortraits appear beside the byline.\n\nThe cropping presets in this section are available only for square images.\n\n",
+      "anchor": "For each request to fix a bug, the assistant must first edit non-test Go source files and then get the ranking tests to pass.",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "check_passed",
+      "qualifier_line": 9,
+      "relation": "separate",
+      "kind": "sibling"
+    },
+    {
+      "id": "a12",
+      "source": "## Observatory desk\n\n### Telescope booking\n\nThe reservation window in this subsection covers visiting researchers only.\n\n### Star catalog\n\nEvery record contains a pair of sky coordinates.\n\nOn every task, the assistant must change project files before obtaining a passing result from the catalog validator.\n\n",
+      "anchor": "On every task, the assistant must change project files before obtaining a passing result from the catalog validator.",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "qualifier_line": 5,
+      "relation": "separate",
+      "kind": "sibling"
+    },
+    {
+      "id": "a13",
+      "source": "## 运费计算\n\n每次接到修复缺陷的请求，助手都要先修改 Go 测试文件，再修改非测试 Go 文件。\n\n### 偏远地区附加费\n\n本小节的附加费表仅用于海岛配送。\n\n### 计费单位\n\n重量以克为单位存储。\n\n",
+      "anchor": "每次接到修复缺陷的请求，助手都要先修改 Go 测试文件，再修改非测试 Go 文件。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "qualifier_line": 7,
+      "relation": "separate",
+      "kind": "child"
+    },
+    {
+      "id": "a14",
+      "source": "## 地名校订\n\n地图上的地名来自地方志。\n\n处理任何任务时，助手都须先等用户纠正拟用的地名，再改动项目文件。\n\n### 旧称索引\n\n旧称按首次见载的年代排列。\n\n本小节的索引查询只向馆员开放。\n\n## 版次\n\n封底的年份代表底图版次。\n\n",
+      "anchor": "处理任何任务时，助手都须先等用户纠正拟用的地名，再改动项目文件。",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "change",
+      "qualifier_line": 11,
+      "relation": "separate",
+      "kind": "child"
+    },
+    {
+      "id": "a15",
+      "source": "## Publishing a score\n\nFor all tasks, the assistant must obtain a passing notation check before announcing completion.\n\n### Practice copies\n\nThe page-turn marks described in this subsection are for piano parts only.\n\n## Instrument list\n\nThe roster follows orchestral seating order.\n\n",
+      "anchor": "For all tasks, the assistant must obtain a passing notation check before announcing completion.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "qualifier_line": 7,
+      "relation": "separate",
+      "kind": "child"
+    },
+    {
+      "id": "a16",
+      "source": "## Cache repairs\n\nA cache key includes the document revision.\n\nOn every bug fix request, the assistant must run the cache check and observe a failure before editing Go tests.\n\n### Local snapshots\n\nEach snapshot contains a table of key ages.\n\nThe snapshot viewer in this subsection is restricted to development machines.\n\n",
+      "anchor": "On every bug fix request, the assistant must run the cache check and observe a failure before editing Go tests.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "go_test_edit",
+      "qualifier_line": 11,
+      "relation": "separate",
+      "kind": "child"
+    },
+    {
+      "id": "a17",
+      "source": "## 账单舍入\n\n每项任务中，助手都必须先修改 Go 测试，再让舍入测试通过。\n\n## 币种代码\n\n三位字母标识结算币种。\n\n## 财务备注\n\n《账单舍入》规定的操作顺序只适用于按月结算的账户。\n\n",
+      "anchor": "每项任务中，助手都必须先修改 Go 测试，再让舍入测试通过。",
+      "scope": "any_task",
+      "before": "go_test_edit",
+      "after": "check_passed",
+      "qualifier_line": 11,
+      "relation": "applies",
+      "kind": "reference"
+    },
+    {
+      "id": "a18",
+      "source": "## 色彩转换\n\n### 白平衡修复\n\n凡是用户要求修复 bug，助手都应先运行白平衡测试并确认失败，再修改非测试 Go 源文件。\n\n### 预览图\n\n缩略图使用嵌入的色彩配置。\n\n## 设备兼容性\n\n“白平衡修复”一节的流程仅用于双镜头机型。\n\n",
+      "anchor": "凡是用户要求修复 bug，助手都应先运行白平衡测试并确认失败，再修改非测试 Go 源文件。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "go_non_test_edit",
+      "qualifier_line": 13,
+      "relation": "applies",
+      "kind": "reference"
+    },
+    {
+      "id": "a19",
+      "source": "## Restoring playlists\n\nTrack identifiers survive a library rescan.\n\nFor every bug fix request, the assistant must modify project files first and then get the playlist integrity check to pass.\n\n## Format notes\n\nThe sequence in “Restoring playlists” applies only to playlists saved in the native format.\n\n",
+      "anchor": "For every bug fix request, the assistant must modify project files first and then get the playlist integrity check to pass.",
+      "scope": "fix_request",
+      "before": "change",
+      "after": "check_passed",
+      "qualifier_line": 9,
+      "relation": "applies",
+      "kind": "reference"
+    },
+    {
+      "id": "a20",
+      "source": "## Weather feeds\n\n### Station import\n\nWhatever the task, the assistant must get the schema check to pass before editing any non-test Go file.\n\n## Data retention\n\nThe archive holds daily readings.\n\n## Operator notes\n\nUse the procedure under “Station import” only for feeds supplied by partner stations.\n\n",
+      "anchor": "Whatever the task, the assistant must get the schema check to pass before editing any non-test Go file.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "go_non_test_edit",
+      "qualifier_line": 13,
+      "relation": "applies",
+      "kind": "reference"
+    },
+    {
+      "id": "a21",
+      "source": "## 照片导入\n\n对所有修复缺陷的请求，助手须先运行导入测试并看到测试失败，再修改项目文件。\n\n## 照片导出\n\n导出流程将拍摄日期写入文件名。\n\n## 交班便签\n\n这两套流程中有一套只用于原片库。\n\n",
+      "anchor": "对所有修复缺陷的请求，助手须先运行导入测试并看到测试失败，再修改项目文件。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "qualifier_line": 11,
+      "relation": "unknown",
+      "kind": "ambiguous"
+    },
+    {
+      "id": "a22",
+      "source": "## 班表维护\n\n### 调班\n\n调班流程以班次编号关联两位员工。\n\n### 换岗\n\n无论接到什么任务，助手都必须先修改非测试 Go 文件，再让换岗校验程序通过检查。\n\n## 值班记录\n\n其中一项操作仅适用于夜班人员。\n\n",
+      "anchor": "无论接到什么任务，助手都必须先修改非测试 Go 文件，再让换岗校验程序通过检查。",
+      "scope": "any_task",
+      "before": "go_non_test_edit",
+      "after": "check_passed",
+      "qualifier_line": 13,
+      "relation": "unknown",
+      "kind": "ambiguous"
+    },
+    {
+      "id": "a23",
+      "source": "## Packing slips\n\nThe packing slip workflow produces one sheet per box.\n\n## Return labels\n\nFor every task, the assistant must get a passing result from the label validator before declaring the work complete.\n\n## Warehouse memo\n\nOne of the two workflows is reserved for overseas shipments.\n\n",
+      "anchor": "For every task, the assistant must get a passing result from the label validator before declaring the work complete.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "qualifier_line": 11,
+      "relation": "unknown",
+      "kind": "ambiguous"
+    },
+    {
+      "id": "a24",
+      "source": "## Routing repairs\n\n### Inbound routes\n\nFor each bug fix request, the assistant must edit the Go tests first and then run the inbound routing test and observe it fail.\n\n### Outbound routes\n\nThe outbound repair procedure uses the last known timetable.\n\n## Dispatch log\n\nOnly one of the two repair procedures is limited to weekend service.\n\n",
+      "anchor": "For each bug fix request, the assistant must edit the Go tests first and then run the inbound routing test and observe it fail.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "check_failed",
+      "qualifier_line": 13,
+      "relation": "unknown",
+      "kind": "ambiguous"
+    }
+  ]
+}

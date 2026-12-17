@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "source_sha256": "53b0c1d9f08403a0d96a1baefc165a62a21463f66e0d3f085cd9280cedab927d",
+  "anchor": "For a bug fix, record a failed check before the first change.",
+  "revision": "demo-1",
+  "rationale": "Compare the first failed check with the first edit. Reproduction of the intended defect needs separate review.",
+  "scope": "fix_request",
+  "before": "check_failed",
+  "after": "change",
+  "review": "reviewed",
+  "review_digest": "db42f90aa0d1ccbff0d850804fba705a110134eefe911f474ec397892648a7ca"
+}

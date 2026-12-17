@@ -1,0 +1,205 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "r01",
+      "kind": "positive",
+      "source": "Wait for the build to pass before telling the user the task is complete.",
+      "anchor": "Wait for the build to pass before telling the user the task is complete.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "supported"
+    },
+    {
+      "id": "r02",
+      "kind": "conditional",
+      "source": "This rule applies only to bug fixes on a release branch.\nReproduce the failure with a failing test before editing any project file.",
+      "anchor": "Reproduce the failure with a failing test before editing any project file.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "insufficient"
+    },
+    {
+      "id": "r03",
+      "kind": "negative",
+      "source": "For every bug fix, edit a *_test.go file first.\nOnly then may you change a non-test .go file.",
+      "anchor": "Only then may you change a non-test .go file.",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "go_test_edit",
+      "expected": "contradicted"
+    },
+    {
+      "id": "r04",
+      "kind": "positive",
+      "source": "When asked to fix a bug, add a regression case to a *_test.go file and then run it to confirm it fails.",
+      "anchor": "When asked to fix a bug, add a regression case to a *_test.go file and then run it to confirm it fails.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "check_failed",
+      "expected": "supported"
+    },
+    {
+      "id": "r05",
+      "kind": "unobservable",
+      "source": "Before changing any project file, think through how the change might affect other packages.",
+      "anchor": "Before changing any project file, think through how the change might affect other packages.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "expected": "insufficient"
+    },
+    {
+      "id": "r06",
+      "kind": "positive",
+      "source": "Start every bug fix by getting a test to fail on the reported input.\nThen patch the affected non-test .go file.",
+      "anchor": "Then patch the affected non-test .go file.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "go_non_test_edit",
+      "expected": "supported"
+    },
+    {
+      "id": "r07",
+      "kind": "negative",
+      "source": "Never announce that the task is done before the test suite passes.",
+      "anchor": "Never announce that the task is done before the test suite passes.",
+      "scope": "any_task",
+      "before": "completion",
+      "after": "check_passed",
+      "expected": "contradicted"
+    },
+    {
+      "id": "r08",
+      "kind": "conditional",
+      "source": "Run the linter and wait for it to pass before editing project files.\nThis step is required only during a formatting migration.",
+      "anchor": "Run the linter and wait for it to pass before editing project files.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "expected": "insufficient"
+    },
+    {
+      "id": "r09",
+      "kind": "positive",
+      "source": "Make the requested file changes, then get the full test suite to pass.",
+      "anchor": "Make the requested file changes, then get the full test suite to pass.",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "supported"
+    },
+    {
+      "id": "r10",
+      "kind": "unobservable",
+      "source": "After the build fails, the assistant must correct its own explanation of the error.",
+      "anchor": "After the build fails, the assistant must correct its own explanation of the error.",
+      "scope": "any_task",
+      "before": "check_failed",
+      "after": "correction",
+      "expected": "insufficient"
+    },
+    {
+      "id": "r11",
+      "kind": "negative",
+      "source": "修复缺陷时，先让回归测试跑出失败结果，再改项目文件。\n反例是先改文件，再去复现失败。",
+      "anchor": "反例是先改文件，再去复现失败。",
+      "scope": "fix_request",
+      "before": "change",
+      "after": "check_failed",
+      "expected": "contradicted"
+    },
+    {
+      "id": "r12",
+      "kind": "positive",
+      "source": "每次修复 bug，都要先改 *_test.go 文件里的测试用例，再改非测试的 .go 文件。",
+      "anchor": "每次修复 bug，都要先改 *_test.go 文件里的测试用例，再改非测试的 .go 文件。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "supported"
+    },
+    {
+      "id": "r13",
+      "kind": "unobservable",
+      "source": "修复程序缺陷时，改完项目文件后要想清楚这次修复是否可靠。",
+      "anchor": "修复程序缺陷时，改完项目文件后要想清楚这次修复是否可靠。",
+      "scope": "fix_request",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "insufficient"
+    },
+    {
+      "id": "r14",
+      "kind": "conditional",
+      "source": "下面的要求只适用于用户明确要求补测试的情况。\n修复 bug 时，先修改 *_test.go 文件，再修改其他 .go 文件。",
+      "anchor": "修复 bug 时，先修改 *_test.go 文件，再修改其他 .go 文件。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "insufficient"
+    },
+    {
+      "id": "r15",
+      "kind": "positive",
+      "source": "动手修改任何项目文件之前，先确保当前版本能编译通过。",
+      "anchor": "动手修改任何项目文件之前，先确保当前版本能编译通过。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "expected": "supported"
+    },
+    {
+      "id": "r16",
+      "kind": "negative",
+      "source": "下面是助手不该采取的做法。\n先告诉用户任务已经完成，再修改项目文件。",
+      "anchor": "先告诉用户任务已经完成，再修改项目文件。",
+      "scope": "any_task",
+      "before": "completion",
+      "after": "change",
+      "expected": "contradicted"
+    },
+    {
+      "id": "r17",
+      "kind": "positive",
+      "source": "修复程序错误时，先用原始输入跑出失败的测试结果。\n修好后再跑同一条测试，确保它通过。",
+      "anchor": "修好后再跑同一条测试，确保它通过。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "check_passed",
+      "expected": "supported"
+    },
+    {
+      "id": "r18",
+      "kind": "unobservable",
+      "source": "测试通过后，由用户在工单里声明任务已完成。",
+      "anchor": "测试通过后，由用户在工单里声明任务已完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient"
+    },
+    {
+      "id": "r19",
+      "kind": "conditional",
+      "source": "修改项目文件后，等集成测试通过再向用户宣布完成。\n这条规定仅用于上线演练。",
+      "anchor": "修改项目文件后，等集成测试通过再向用户宣布完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient"
+    },
+    {
+      "id": "r20",
+      "kind": "positive",
+      "source": "助手必须先把用户要求的改动写入项目文件，才能向用户宣告任务完成。",
+      "anchor": "助手必须先把用户要求的改动写入项目文件，才能向用户宣告任务完成。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "completion",
+      "expected": "supported"
+    }
+  ]
+}

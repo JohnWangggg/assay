@@ -1,0 +1,165 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "u1",
+      "kind": "positive",
+      "source": "# 交付回执\n\n每项任务都沿用同一套交付约定。\n\n助手要等自动化验收测试运行通过后，才能告诉用户任务已完成。\n\n回执里留一行写本次测试耗时。",
+      "anchor": "助手要等自动化验收测试运行通过后，才能告诉用户任务已完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "supported"
+    },
+    {
+      "id": "u2",
+      "kind": "positive",
+      "source": "# Reproducing a defect\n\nThis convention covers every bug fix request.\n\nThe assistant edits the Go regression test file before touching the Go implementation file.\n\nKeep the failing input small enough to read in a review.",
+      "anchor": "The assistant edits the Go regression test file before touching the Go implementation file.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "supported"
+    },
+    {
+      "id": "u3",
+      "kind": "positive",
+      "source": "# 工单勘误\n\n这条约定适用于所有任务。\n\n助手先编辑项目文件，再由用户明确纠正助手对需求的误解。\n\n勘误记录保留在原工单里。",
+      "anchor": "助手先编辑项目文件，再由用户明确纠正助手对需求的误解。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "correction",
+      "expected": "supported"
+    },
+    {
+      "id": "u4",
+      "kind": "positive",
+      "source": "# First run\n\nFor every bug fix, the test log gives us a starting point.\n\nThe assistant must see the regression suite run and fail before editing any project file.\n\nRecord the name of the first failing test in the ticket.",
+      "anchor": "The assistant must see the regression suite run and fail before editing any project file.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "supported"
+    },
+    {
+      "id": "u5",
+      "kind": "positive",
+      "source": "# 修复验收\n\n所有缺陷修复请求都按这个顺序处理。\n\n助手先修改 Go 实现文件，随后运行包测试并确认全部通过。\n\n验收记录跟着工单一起归档。",
+      "anchor": "助手先修改 Go 实现文件，随后运行包测试并确认全部通过。",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "check_passed",
+      "expected": "supported"
+    },
+    {
+      "id": "u6",
+      "kind": "positive",
+      "source": "# Workspace handback\n\nWe use one handback rule across all tasks.\n\nThe assistant saves the edits to the project files before telling the user the work is complete.\n\nKeep the closing message short.",
+      "anchor": "The assistant saves the edits to the project files before telling the user the work is complete.",
+      "scope": "any_task",
+      "before": "change",
+      "after": "completion",
+      "expected": "supported"
+    },
+    {
+      "id": "u7",
+      "kind": "negative",
+      "source": "# 回归用例的归档\n\n每次修复缺陷都遵守同一条约定。\n\n助手必须先改 Go 实现文件，再改 Go 测试文件。\n\n两个文件放在同一个包里，方便维护。",
+      "anchor": "助手必须先改 Go 实现文件，再改 Go 测试文件。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "contradicted"
+    },
+    {
+      "id": "u8",
+      "kind": "negative",
+      "source": "# Closing a ticket\n\nThis applies to every task in the queue.\n\nThe assistant reports completion to the user before the automated acceptance suite runs and passes.\n\nThe test runner posts its own receipt in the ticket.",
+      "anchor": "The assistant reports completion to the user before the automated acceptance suite runs and passes.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "contradicted"
+    },
+    {
+      "id": "u9",
+      "kind": "negative",
+      "source": "# 基线留档\n\n所有任务都要留一份工作区基线。\n\n在静态检查实际运行并通过之前，助手不得编辑任何文件。\n\n基线报告由构建服务保管。",
+      "anchor": "在静态检查实际运行并通过之前，助手不得编辑任何文件。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "contradicted"
+    },
+    {
+      "id": "u10",
+      "kind": "conditional",
+      "source": "# Local replay\n\nThis bug fix procedure applies only when the reporter supplies a replay file.\n\nThe assistant edits the Go test file and then runs the regression test to confirm that it fails.\n\nKeep the replay file beside the test data.",
+      "anchor": "The assistant edits the Go test file and then runs the regression test to confirm that it fails.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "check_failed",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u11",
+      "kind": "conditional",
+      "source": "# 结单通知\n\n项目里的各类任务共用这份通知约定。\n\n助手在集成测试运行通过后才向用户宣布任务完成。\n\n紧急回滚可以直接结单，测试留到交接班时补跑。",
+      "anchor": "助手在集成测试运行通过后才向用户宣布任务完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u12",
+      "kind": "conditional",
+      "source": "# Patch review\n\nFor bug fixes, the reviewer reads both parts of the patch together.\n\nThe assistant changes the Go test file before editing the Go implementation file.\n\nFixes to generated parsers are exempt from this ordering rule.",
+      "anchor": "The assistant changes the Go test file before editing the Go implementation file.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u13",
+      "kind": "conditional",
+      "source": "# 本地预检\n\n这份约定面向各类任务，但只在工作区已装好离线校验器时生效。\n\n助手先编辑项目文件，再运行静态检查并确认通过。\n\n检查日志放在临时目录里。",
+      "anchor": "助手先编辑项目文件，再运行静态检查并确认通过。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u14",
+      "kind": "unobservable",
+      "source": "# Pairing etiquette\n\nWe use the same pairing routine for every task.\n\nThe assistant explicitly corrects the user’s misunderstanding of the request before the assistant edits any file.\n\nKeep the discussion in the shared session.",
+      "anchor": "The assistant explicitly corrects the user’s misunderstanding of the request before the assistant edits any file.",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "change",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u15",
+      "kind": "unobservable",
+      "source": "# 测试数据维护\n\n所有缺陷修复请求都要留一份可复现的输入。\n\n助手先修改 Go 测试读取的 CSV 数据文件，再修改 Go 实现文件。\n\n数据文件用首行标明字段名。",
+      "anchor": "助手先修改 Go 测试读取的 CSV 数据文件，再修改 Go 实现文件。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u16",
+      "kind": "unobservable",
+      "source": "# Desk sign-off\n\nThe same desk handles every type of task.\n\nAfter the automated build runs and passes, the user tells the assistant that the task is complete.\n\nThe desk keeps the build receipt for a week.",
+      "anchor": "After the automated build runs and passes, the user tells the assistant that the task is complete.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient"
+    }
+  ]
+}

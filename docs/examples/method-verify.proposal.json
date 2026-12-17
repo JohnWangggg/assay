@@ -1,0 +1,7 @@
+{
+  "anchor": "Run a successful check before announcing completion.",
+  "rationale": "Separate a recorded check from a claim. Changes or failures can make the earlier result stale.",
+  "scope": "any_task",
+  "before": "check_passed",
+  "after": "completion"
+}

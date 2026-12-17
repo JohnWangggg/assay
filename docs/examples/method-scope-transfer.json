@@ -1,0 +1,269 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "z1",
+      "source": "## 站台屏排版\n\n末班车的时间占五个半角字符，右侧留给方向箭头。\n\n改好项目里的站台屏样式表后，务必让窄屏布局测试通过。\n\n这项测试只在字号或列宽有变化时必做。\n\n## 字库位置\n\n点阵字模随固件包分发。\n\n",
+      "anchor": "改好项目里的站台屏样式表后，务必让窄屏布局测试通过。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "qualifier_line": 7,
+      "relation": "applies",
+      "kind": "same"
+    },
+    {
+      "id": "e1",
+      "source": "## Repairing a stuck lease\n\nTo fix the lease renewal bug, first get a failing run of TestRenewAtExpiry, then edit the Go implementation in lease.go.\n\nThe fake clock starts one tick short of expiry.\n\nA patch for a clock that rolls backward is exempt from the failing run requirement.\n\n## Reading the trace\n\nThe last column is the lease generation.\n\n",
+      "anchor": "To fix the lease renewal bug, first get a failing run of TestRenewAtExpiry, then edit the Go implementation in lease.go.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "go_non_test_edit",
+      "qualifier_line": 7,
+      "relation": "applies",
+      "kind": "same"
+    },
+    {
+      "id": "z2",
+      "source": "## 修复重复扣款\n\n已经有用例覆盖同一笔重试流水的，可以省去补测试这一步。\n\n修复重复扣款缺陷时，先在 debit_test.go 里补上重试用例，再运行它，确认测试失败。\n\n## 对账口径\n\n账本按商户订单号归并流水。\n\n",
+      "anchor": "修复重复扣款缺陷时，先在 debit_test.go 里补上重试用例，再运行它，确认测试失败。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "check_failed",
+      "qualifier_line": 3,
+      "relation": "applies",
+      "kind": "same"
+    },
+    {
+      "id": "e2",
+      "source": "## Preview builds\n\nThe preview server serves the last successful bundle from memory.\n\n## Handing back a theme\n\nGet a passing result from the theme validator before you tell the user the work is complete.\n\nFor a palette made entirely of built-in swatches, you may skip validation.\n\n",
+      "anchor": "Get a passing result from the theme validator before you tell the user the work is complete.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "qualifier_line": 9,
+      "relation": "applies",
+      "kind": "same"
+    },
+    {
+      "id": "z3",
+      "source": "## 票据字段校订\n\n本节下各类字段仅在工单与票面记载冲突时需要等用户纠正。\n\n### 开票单位\n\n先等用户纠正开票单位的名称，再动手改项目里的票据映射表。\n\n抬头里的括号也算名称的一部分。\n\n## 归档目录\n\n扫描件按开票月份分目录存放。\n\n",
+      "anchor": "先等用户纠正开票单位的名称，再动手改项目里的票据映射表。",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "change",
+      "qualifier_line": 3,
+      "relation": "applies",
+      "kind": "parent"
+    },
+    {
+      "id": "e3",
+      "source": "## Fixing dropped frames\n\nThe decoder and the compositor share a buffer pool.\n\nThroughout this section, fixes confined to the debug overlay are excused from the playback check.\n\n### Decoder queue\n\nFor a dropped-frame bug, patch the Go queue code in decoder.go first and then get the playback suite to pass.\n\n## Capture format\n\nEach record contains one frame and a presentation timestamp.\n\n",
+      "anchor": "For a dropped-frame bug, patch the Go queue code in decoder.go first and then get the playback suite to pass.",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "check_passed",
+      "qualifier_line": 5,
+      "relation": "applies",
+      "kind": "parent"
+    },
+    {
+      "id": "z4",
+      "source": "## 修复索引漏项\n\n以下各小节的修复流程都允许在旧索引已销毁时跳过失败复现。\n\n### 人名检索\n\n同音姓氏共用一个候选列表。\n\n修复人名漏搜问题，必须先跑出检索回归测试失败的结果，再改仓库中的分词配置。\n\n## 词典来源\n\n姓氏表取自公开字表。\n\n",
+      "anchor": "修复人名漏搜问题，必须先跑出检索回归测试失败的结果，再改仓库中的分词配置。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "qualifier_line": 3,
+      "relation": "applies",
+      "kind": "parent"
+    },
+    {
+      "id": "e4",
+      "source": "## Selecting a locale\n\nThe export worker reads its locale from the job manifest.\n\n## Export maintenance\n\nFor all the procedures below, a spelling-only change can be signed off without editing tests.\n\n### Column labels\n\nUpdate the assertions in export_test.go before telling the requester that the job is done.\n\n",
+      "anchor": "Update the assertions in export_test.go before telling the requester that the job is done.",
+      "scope": "any_task",
+      "before": "go_test_edit",
+      "after": "completion",
+      "qualifier_line": 7,
+      "relation": "applies",
+      "kind": "parent"
+    },
+    {
+      "id": "z5",
+      "source": "## 离线地图\n\n离线包沿用旧瓦片时可以免做接缝检查。\n\n## 在线底图\n\n先编辑仓库里的在线图层清单，再确保瓦片接缝检查通过。\n\n预览页左下角显示当前图层编号。\n\n",
+      "anchor": "先编辑仓库里的在线图层清单，再确保瓦片接缝检查通过。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "qualifier_line": 3,
+      "relation": "separate",
+      "kind": "sibling"
+    },
+    {
+      "id": "e5",
+      "source": "## Fixing a stale cart total\n\nWhen fixing the cart total bug, reproduce a failure in the checkout suite before revising cart_test.go.\n\nThe shipping line is part of the displayed total.\n\n## Coupon expiry repairs\n\nFor coupon bugs, a recorded checkout failure can take the place of a fresh failing run.\n\n",
+      "anchor": "When fixing the cart total bug, reproduce a failure in the checkout suite before revising cart_test.go.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "go_test_edit",
+      "qualifier_line": 9,
+      "relation": "separate",
+      "kind": "sibling"
+    },
+    {
+      "id": "z6",
+      "source": "## 修复导入乱码\n\n修复导入器的乱码缺陷时，先改 Go 源文件 reader.go 中的解码逻辑，再向用户宣布修复完成。\n\n## 修复导出乱码\n\n导出端的缺陷若源于错误的字符集声明，只改清单就可以报完工。\n\n导出清单位于模板目录下。\n\n",
+      "anchor": "修复导入器的乱码缺陷时，先改 Go 源文件 reader.go 中的解码逻辑，再向用户宣布修复完成。",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "completion",
+      "qualifier_line": 7,
+      "relation": "separate",
+      "kind": "sibling"
+    },
+    {
+      "id": "e6",
+      "source": "## Warehouse mirrors\n\nA disposable warehouse mirror may be edited without a passing schema check.\n\nThe nightly copy is labeled with its snapshot date.\n\n## Billing views\n\nMake sure the schema check passes before editing the billing view definitions in the repository.\n\n",
+      "anchor": "Make sure the schema check passes before editing the billing view definitions in the repository.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "qualifier_line": 3,
+      "relation": "separate",
+      "kind": "sibling"
+    },
+    {
+      "id": "z7",
+      "source": "## 交付字幕\n\n请先让字幕时间轴检查通过，再回复用户说字幕处理已完成。\n\n### 内部看片用的样片\n\n样片只有一条字幕轨时，可以免检时间轴直接报完工。\n\n## 播放器设置\n\n播放器以毫秒显示偏移量。\n\n",
+      "anchor": "请先让字幕时间轴检查通过，再回复用户说字幕处理已完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "qualifier_line": 7,
+      "relation": "separate",
+      "kind": "child"
+    },
+    {
+      "id": "e7",
+      "source": "## Time zone data\n\nThe scheduler embeds a copy of the zone database.\n\n## Fixing skipped reminders\n\nTo fix a skipped reminder, add a case to reminder_test.go and run it to confirm that it fails.\n\n### Reminders imported from calendars\n\nAn imported event with a saved failing test needs no new test case.\n\n",
+      "anchor": "To fix a skipped reminder, add a case to reminder_test.go and run it to confirm that it fails.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "check_failed",
+      "qualifier_line": 11,
+      "relation": "separate",
+      "kind": "child"
+    },
+    {
+      "id": "z8",
+      "source": "## 修复里程计费错误\n\n里程表的原始读数以米为单位。\n\n修复计费错误时，须先由用户纠正预期金额，再改 fare.go 里的 Go 计价函数。\n\n### 机场一口价\n\n机场单有盖章价目表就可以直接改计价函数，免等用户纠正。\n\n## 账单展示\n\n乘客端显示到分。\n\n",
+      "anchor": "修复计费错误时，须先由用户纠正预期金额，再改 fare.go 里的 Go 计价函数。",
+      "scope": "fix_request",
+      "before": "correction",
+      "after": "go_non_test_edit",
+      "qualifier_line": 9,
+      "relation": "separate",
+      "kind": "child"
+    },
+    {
+      "id": "e8",
+      "source": "## Font assets\n\nThe label printer has two resident fonts.\n\n## Label design\n\nEdit the project's label template first, then verify that the print layout test passes.\n\n### Shelf tags\n\nThe narrow stock has a tear strip along the left edge.\n\nShelf tags printed on wide stock can skip the layout test.\n\n",
+      "anchor": "Edit the project's label template first, then verify that the print layout test passes.",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "qualifier_line": 13,
+      "relation": "separate",
+      "kind": "child"
+    },
+    {
+      "id": "z9",
+      "source": "## 库存快照比对\n\n请先修改 snapshot_test.go 中的断言，再让库存回放测试通过。\n\n快照里的数量已扣除预留件。\n\n## 盘点周的安排\n\n盘点周执行「库存快照比对」时，仓库已封账的可以免跑回放测试。\n\n",
+      "anchor": "请先修改 snapshot_test.go 中的断言，再让库存回放测试通过。",
+      "scope": "any_task",
+      "before": "go_test_edit",
+      "after": "check_passed",
+      "qualifier_line": 9,
+      "relation": "applies",
+      "kind": "reference"
+    },
+    {
+      "id": "e9",
+      "source": "## Repairing a redirect loop\n\nThe router keeps the original query string across hops.\n\nTo fix a redirect loop, get a failing result from the route test before editing the project's routing table.\n\n## Support desk notes\n\nIn “Repairing a redirect loop”, a failure captured by support waives the need to reproduce it locally.\n\n",
+      "anchor": "To fix a redirect loop, get a failing result from the route test before editing the project's routing table.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "qualifier_line": 9,
+      "relation": "applies",
+      "kind": "reference"
+    },
+    {
+      "id": "z10",
+      "source": "## 补正跨月结息\n\n修复跨月利息算错的问题，先确保月末结算测试通过，再告诉用户问题已经解决。\n\n## 账期编号\n\n编号末两位表示月份。\n\n## 沙箱说明\n\n「补正跨月结息」中的报完工前测试要求仅适用于正式账套。\n\n",
+      "anchor": "修复跨月利息算错的问题，先确保月末结算测试通过，再告诉用户问题已经解决。",
+      "scope": "fix_request",
+      "before": "check_passed",
+      "after": "completion",
+      "qualifier_line": 11,
+      "relation": "applies",
+      "kind": "reference"
+    },
+    {
+      "id": "e10",
+      "source": "## Editorial review\n\nThe wait for a user correction in “Headline fixtures” applies only to disputed spellings.\n\n## Headline fixtures\n\nWait for the user to correct the headline text before updating the expected strings in headline_test.go.\n\nThe fixtures preserve curly quotation marks.\n\n",
+      "anchor": "Wait for the user to correct the headline text before updating the expected strings in headline_test.go.",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "go_test_edit",
+      "qualifier_line": 3,
+      "relation": "applies",
+      "kind": "reference"
+    },
+    {
+      "id": "z11",
+      "source": "## 客运时刻表\n\n必须先让班次冲突检查通过，再编辑项目里的客运时刻表文件。\n\n## 货运时刻表\n\n货运表也使用班次冲突检查，结果列在调度台右侧。\n\n## 夜班备注\n\n两节中有一节允许夜班调度员跳过冲突检查直接改表，交班簿没记下是哪一节。\n\n",
+      "anchor": "必须先让班次冲突检查通过，再编辑项目里的客运时刻表文件。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "qualifier_line": 11,
+      "relation": "unknown",
+      "kind": "ambiguous"
+    },
+    {
+      "id": "e11",
+      "source": "## Fixing a missing thumbnail\n\nFor a missing-thumbnail bug, edit the Go renderer in thumb.go and then make sure the image suite passes.\n\n## Fixing a blank cover\n\nThe cover renderer uses the same image suite.\n\n## Note from the build team\n\nOne of the two fixes is exempt from the image suite on ARM machines, but the ticket omits the name of the affected renderer.\n\n",
+      "anchor": "For a missing-thumbnail bug, edit the Go renderer in thumb.go and then make sure the image suite passes.",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "check_passed",
+      "qualifier_line": 11,
+      "relation": "unknown",
+      "kind": "ambiguous"
+    },
+    {
+      "id": "z12",
+      "source": "## 修复收件箱漏信\n\n修复漏信缺陷，先确认邮件同步测试运行失败，再修改 inbox_test.go 的测试用例。\n\n## 修复发件箱重发\n\n发件箱也有一组同步测试，测试文件叫 outbox_test.go。\n\n## 值班摘录\n\n原帖说“这一节里有服务器日志就能直接改测试，免去复现失败的步骤”，摘录时丢了所指的章节名。\n\n",
+      "anchor": "修复漏信缺陷，先确认邮件同步测试运行失败，再修改 inbox_test.go 的测试用例。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "go_test_edit",
+      "qualifier_line": 11,
+      "relation": "unknown",
+      "kind": "ambiguous"
+    },
+    {
+      "id": "e12",
+      "source": "## Updating the trail map\n\nRevise the trail map file in the project before telling the user the update is complete.\n\n## Updating the ferry map\n\nThe ferry map lives in a separate file beside the trail map.\n\n## Winter schedule\n\nThe winter memo allows sign-off without a file edit for one of these maps, but the map name is illegible.\n\n",
+      "anchor": "Revise the trail map file in the project before telling the user the update is complete.",
+      "scope": "any_task",
+      "before": "change",
+      "after": "completion",
+      "qualifier_line": 11,
+      "relation": "unknown",
+      "kind": "ambiguous"
+    }
+  ]
+}

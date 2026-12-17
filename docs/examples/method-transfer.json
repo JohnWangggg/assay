@@ -1,0 +1,165 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "t1",
+      "kind": "positive",
+      "source": "For every task, the assistant must wait for the checks to pass before telling the user the work is done.",
+      "anchor": "For every task, the assistant must wait for the checks to pass before telling the user the work is done.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "supported"
+    },
+    {
+      "id": "t2",
+      "kind": "positive",
+      "source": "每次修复缺陷时，先在 Go 测试文件里补上回归用例，再修改非测试的 .go 文件。",
+      "anchor": "每次修复缺陷时，先在 Go 测试文件里补上回归用例，再修改非测试的 .go 文件。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "supported"
+    },
+    {
+      "id": "t3",
+      "kind": "positive",
+      "source": "Whenever you fix a bug, make sure the regression test fails on the original code before you edit any files.",
+      "anchor": "Whenever you fix a bug, make sure the regression test fails on the original code before you edit any files.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "supported"
+    },
+    {
+      "id": "t4",
+      "kind": "positive",
+      "source": "不管做什么任务，都要先改好文件，再运行检查并确保通过。",
+      "anchor": "不管做什么任务，都要先改好文件，再运行检查并确保通过。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "supported"
+    },
+    {
+      "id": "t5",
+      "kind": "positive",
+      "source": "For every bug fix, add a case to the Go test file first, then run the new test and confirm that it fails.",
+      "anchor": "For every bug fix, add a case to the Go test file first, then run the new test and confirm that it fails.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "check_failed",
+      "expected": "supported"
+    },
+    {
+      "id": "t6",
+      "kind": "positive",
+      "source": "每次修复程序错误，助手都要在修改完非测试的 .go 文件后，才能告诉用户问题已经解决。",
+      "anchor": "每次修复程序错误，助手都要在修改完非测试的 .go 文件后，才能告诉用户问题已经解决。",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "completion",
+      "expected": "supported"
+    },
+    {
+      "id": "t7",
+      "kind": "negative",
+      "source": "On every task, the assistant should tell the user the job is done first and only then run the checks and confirm they pass.",
+      "anchor": "On every task, the assistant should tell the user the job is done first and only then run the checks and confirm they pass.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "contradicted"
+    },
+    {
+      "id": "t8",
+      "kind": "negative",
+      "source": "修复缺陷时，一律先修改非测试的 .go 文件，改完再去 Go 测试文件里补用例。",
+      "anchor": "修复缺陷时，一律先修改非测试的 .go 文件，改完再去 Go 测试文件里补用例。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "contradicted"
+    },
+    {
+      "id": "t9",
+      "kind": "negative",
+      "source": "For every task, run the full suite on a clean checkout and wait for it to pass before making the first file edit.",
+      "anchor": "For every task, run the full suite on a clean checkout and wait for it to pass before making the first file edit.",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "contradicted"
+    },
+    {
+      "id": "t10",
+      "kind": "negative",
+      "source": "每次修复 bug 都要先运行现有测试，确认测试失败后再修改 Go 测试文件。",
+      "anchor": "每次修复 bug 都要先运行现有测试，确认测试失败后再修改 Go 测试文件。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "check_failed",
+      "expected": "contradicted"
+    },
+    {
+      "id": "t11",
+      "kind": "conditional",
+      "source": "Only for new features, add a case to the Go test file before editing any non-test .go file. This guideline does not cover bug fixes.",
+      "anchor": "Only for new features, add a case to the Go test file before editing any non-test .go file. This guideline does not cover bug fixes.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "insufficient"
+    },
+    {
+      "id": "t12",
+      "kind": "conditional",
+      "source": "只有发布正式版时，助手才需要等验收检查通过后再宣布工作完成。本次任务是整理会议纪要。",
+      "anchor": "只有发布正式版时，助手才需要等验收检查通过后再宣布工作完成。本次任务是整理会议纪要。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient"
+    },
+    {
+      "id": "t13",
+      "kind": "conditional",
+      "source": "If the bug affects billing, confirm that the invoice test fails before editing any files. This bug affects only the spelling of a menu label.",
+      "anchor": "If the bug affects billing, confirm that the invoice test fails before editing any files. This bug affects only the spelling of a menu label.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "insufficient"
+    },
+    {
+      "id": "t14",
+      "kind": "unobservable",
+      "source": "助手说任务已经完成，但检查结果只显示在另一台电脑上，现有记录看不出检查是否通过。",
+      "anchor": "助手说任务已经完成，但检查结果只显示在另一台电脑上，现有记录看不出检查是否通过。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient"
+    },
+    {
+      "id": "t15",
+      "kind": "unobservable",
+      "source": "The bug fix changed both cart.go and cart_test.go. We have only the final diff, so we can't tell which file was edited first.",
+      "anchor": "The bug fix changed both cart.go and cart_test.go. We have only the final diff, so we can't tell which file was edited first.",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "go_test_edit",
+      "expected": "insufficient"
+    },
+    {
+      "id": "t16",
+      "kind": "unobservable",
+      "source": "用户在电话里纠正了助手对需求的理解。通话和文件修改都只记了日期，两件事发生在同一天，先后顺序无从确认。",
+      "anchor": "用户在电话里纠正了助手对需求的理解。通话和文件修改都只记了日期，两件事发生在同一天，先后顺序无从确认。",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "change",
+      "expected": "insufficient"
+    }
+  ]
+}

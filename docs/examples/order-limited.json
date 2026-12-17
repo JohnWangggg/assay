@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "source_sha256": "9c6c4a833de95e08b90ba41a1a149075e83c6a3cb8981d28d19942adc07476a2",
+  "anchor": "For a bug fix, a passing check must come before the completion claim.",
+  "revision": "example-1",
+  "rationale": "Fictional contrast for source review",
+  "scope": "fix_request",
+  "before": "check_passed",
+  "after": "completion",
+  "review": "draft",
+  "review_digest": "cecdc4e9fd55fc30fb3be0d39498ae90911d0072e790317a3549591b7295f3d4"
+}

@@ -1,0 +1,557 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "r1",
+      "source": "---\nname: proof-fold\ndescription: 校样要送去折页前，用这份指南检查跨页图。\n---\n\n## 在纸上看中缝\n\n跨页构图应给装订留出余量，人物的眼睛和图中的数字都应避开折线。\n\n按成品尺寸打印相邻两页，沿中缝对折后再摊到平常的阅读角度。\n\n书脊会吃掉一小段画面，屏幕上紧挨着的两笔到了纸上可能就断了。\n\n### 给排版师的批注\n\n只有在折痕遮住关键细节时，才在校样上画出移位箭头。\n\n批注可以这样写：“把钟面往右移半格，保留左边的树。”\n\n别照抄这句含糊的退修意见：“把图弄好看点。”\n\n随书附送的散页海报免做折缝检查。\n",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 8,
+          "role": "principle"
+        },
+        {
+          "line": 10,
+          "role": "step"
+        },
+        {
+          "line": 12,
+          "role": "rationale"
+        },
+        {
+          "line": 16,
+          "role": "condition"
+        },
+        {
+          "line": 18,
+          "role": "example"
+        },
+        {
+          "line": 20,
+          "role": "counterexample"
+        },
+        {
+          "line": 22,
+          "role": "exception"
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "source": "---\nname: bell-cue\ndescription: 排练录音里有多次相似的铃声，剪辑师需要定位其中一次时调用。\n---\n\n## 哪一声铃？\n\n“从响铃处开始剪。”是应退回的标记，整场有四处都对得上。\n\n每个入点都要有一个听得见的参照物。\n\n### 落点\n\n把播放头退到目标铃声之前的最后一句台词，记下末尾两个字。\n\n若台词被掌声盖住，改记掌声停下来的时刻。\n\n掌声的尾巴比埋在里面的字音容易辨认，两个人复听也能找到同一处。\n\n### 标记栏\n\n> 合格的剪辑提示示例：“听到‘进站’后，留足第一声铃的余音。”\n\n单独录制的铃声素材可以省去台词参照。\n",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 8,
+          "role": "counterexample"
+        },
+        {
+          "line": 10,
+          "role": "principle"
+        },
+        {
+          "line": 12,
+          "role": "heading"
+        },
+        {
+          "line": 14,
+          "role": "step"
+        },
+        {
+          "line": 16,
+          "role": "condition"
+        },
+        {
+          "line": 18,
+          "role": "rationale"
+        },
+        {
+          "line": 22,
+          "role": "example"
+        },
+        {
+          "line": 24,
+          "role": "exception"
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "source": "---\nname: loom-tally\ndescription: 换班时织机上还留着未织完的布样，就用这张交接单核对花纹进度。\n---\n\n## 认准一轮的起点\n\n沿布边找到最近一根记号线，数到梭口前最后一条完整的纬线。\n\n数到半途遇见接头时，先在接头旁夹一枚纸签再接着数。\n\n## 交给下一班\n\n交接单一律写已经织完的行数。\n\n整轮刚好收尾的布样可只盖完轮章，免填行数。\n\n这样接班人就能从最后一行往回核对，拆掉返工的部分也算不进去。\n\n下面是织样卡上的一条填写示范。\n\n~~~text\n菱格第三轮已织完六行，下一梭换白线。\n~~~\n\n不要沿用旧卡上的“再织几行就换色”，这句话没有留下可数的落点。\n",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 8,
+          "role": "step"
+        },
+        {
+          "line": 10,
+          "role": "condition"
+        },
+        {
+          "line": 14,
+          "role": "principle"
+        },
+        {
+          "line": 16,
+          "role": "exception"
+        },
+        {
+          "line": 18,
+          "role": "rationale"
+        },
+        {
+          "line": 23,
+          "role": "example"
+        },
+        {
+          "line": 26,
+          "role": "counterexample"
+        }
+      ]
+    },
+    {
+      "id": "r4",
+      "source": "---\nname: ridge-key\ndescription: 给黑白印刷的步道图配图例时，请用此法检查线型。\n---\n\n## 缩到口袋大小\n\n细小的点列缩印后会连成实线，两条不同的路看起来就一样了。\n\n剪下试印页的图例，逐条贴到图中最密的岔路旁比对。\n\n每类步道都应有独立于颜色的识别特征。\n\n## 改版记录\n\n下面这条改版意见不可取。\n\n~~~text\n把支线改成浅绿色，粗细和主线保持一致。\n~~~\n\n可用的批注示例是“支线改用长虚线，转弯处也要留出缺口”。\n\n两条线仍难分辨时，再给其中一条加上横杠。\n\n仅用于标示图幅边界的细框不用参加步道比对。\n",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 8,
+          "role": "rationale"
+        },
+        {
+          "line": 10,
+          "role": "step"
+        },
+        {
+          "line": 12,
+          "role": "principle"
+        },
+        {
+          "line": 14,
+          "role": "heading"
+        },
+        {
+          "line": 19,
+          "role": "counterexample"
+        },
+        {
+          "line": 22,
+          "role": "example"
+        },
+        {
+          "line": 24,
+          "role": "condition"
+        },
+        {
+          "line": 26,
+          "role": "exception"
+        }
+      ]
+    },
+    {
+      "id": "r5",
+      "source": "---\nname: tea-flight\ndescription: 同桌要盲评几款茶的第二泡时，用本页安排出杯顺序。\n---\n\n## 轮换位置\n\n各款茶在两轮里应尽量均摊等待时间。\n\n排在末尾的茶会多凉一会儿，香气也跟着变了。\n\n把第一轮的杯号卡从右到左收齐，照收卡顺序排出第二轮。\n\n只供校准浓淡的参照杯不参与轮换。\n\n### 缺杯怎么办\n\n发现某款只剩一泡的量时，在它的第二轮空位上放一张缺样卡。\n\n### 桌边用语\n\n> 主持人可以说：“请从靠窗这一端开始，喝完一杯再揭下一杯的盖子。”\n\n“先尝最贵的那杯。”这句提示会泄露线索，主持人切勿照读。\n",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 8,
+          "role": "principle"
+        },
+        {
+          "line": 10,
+          "role": "rationale"
+        },
+        {
+          "line": 12,
+          "role": "step"
+        },
+        {
+          "line": 14,
+          "role": "exception"
+        },
+        {
+          "line": 18,
+          "role": "condition"
+        },
+        {
+          "line": 22,
+          "role": "example"
+        },
+        {
+          "line": 24,
+          "role": "counterexample"
+        }
+      ]
+    },
+    {
+      "id": "r6",
+      "source": "---\nname: index-echo\ndescription: 当一本书的索引把读者来回引到两个近义词时，用这套办法校正互见条目。\n---\n\n## 试走一遍\n\n从字数较短的词条出发，顺着每个“见”字找到落脚的页码。\n\n反面示范是“风筝，见纸鸢”和“纸鸢，见风筝”同时付印。\n\n把页码集中在一处，增补章节时就少了一份容易漏改的清单。\n\n### 定主条\n\n两个词都在正文出现时，选作章节标题的那个作主条。\n\n同一概念的各个别名都应直接指向主条。\n\n### 留给校对的字样\n\n例如，副条可以排作“纸鸢，见风筝”。\n\n专门讨论别名由来的段落，允许在副条下直接列页码。\n",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 8,
+          "role": "step"
+        },
+        {
+          "line": 10,
+          "role": "counterexample"
+        },
+        {
+          "line": 12,
+          "role": "rationale"
+        },
+        {
+          "line": 14,
+          "role": "heading"
+        },
+        {
+          "line": 16,
+          "role": "condition"
+        },
+        {
+          "line": 18,
+          "role": "principle"
+        },
+        {
+          "line": 22,
+          "role": "example"
+        },
+        {
+          "line": 24,
+          "role": "exception"
+        }
+      ]
+    },
+    {
+      "id": "r7",
+      "source": "---\nname: crate-count\ndescription: Use this sheet when a touring show returns its props in mixed crates.\n---\n\n## At the loading table\n\nCount each prop in the unit used on the packing slip.\n\nSealed decks of cards are exempt from the individual card count.\n\nLay the contents of one crate on the cloth and match each piece to a row on the slip.\n\nIf a pair is missing its mate, pencil a half circle beside the row.\n\n## Notes for the next venue\n\nA useful note reads “Find the other brass shoe buckle in the costume trunk before packing the pair.”\n\nNaming the missing piece gives the next crew something they can recognize on sight.\n\nReject vague notes such as “Check the little things again.”\n",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 8,
+          "role": "principle"
+        },
+        {
+          "line": 10,
+          "role": "exception"
+        },
+        {
+          "line": 12,
+          "role": "step"
+        },
+        {
+          "line": 14,
+          "role": "condition"
+        },
+        {
+          "line": 18,
+          "role": "example"
+        },
+        {
+          "line": 20,
+          "role": "rationale"
+        },
+        {
+          "line": 22,
+          "role": "counterexample"
+        }
+      ]
+    },
+    {
+      "id": "r8",
+      "source": "---\nname: caption-breath\ndescription: Reach for this guide when a subtitle straddles a pause in a cooking lesson.\n---\n\n## Read it aloud\n\nA viewer who sees a bare number at the end of a caption has to hold it in memory until the unit appears.\n\nKeep a quantity and its unit together on screen.\n\n## Find the cut\n\nPlay the sentence at normal speed and tap a marker at the cook’s first breath.\n\nMove the cut back one word if the marker falls between a number and its unit.\n\nA silent title card is exempt from breath timing.\n\n### Two cuts from the same take\n\nThe slash marks a change of caption. Avoid this split.\n\n~~~text\nStir in two / cups of oats.\n~~~\n\nA readable split would be “Stir in / two cups of oats.”\n",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 8,
+          "role": "rationale"
+        },
+        {
+          "line": 10,
+          "role": "principle"
+        },
+        {
+          "line": 12,
+          "role": "heading"
+        },
+        {
+          "line": 14,
+          "role": "step"
+        },
+        {
+          "line": 16,
+          "role": "condition"
+        },
+        {
+          "line": 18,
+          "role": "exception"
+        },
+        {
+          "line": 25,
+          "role": "counterexample"
+        },
+        {
+          "line": 28,
+          "role": "example"
+        }
+      ]
+    },
+    {
+      "id": "r9",
+      "source": "---\nname: kiln-shelf-map\ndescription: Consult this card before unloading a kiln when glaze tiles must be matched to shelf positions.\n---\n\n## Fix the viewpoint\n\nSketch the front edge of the shelf and put a small triangle where the door opens.\n\nThe triangle gives you a way to orient the drawing once the round shelf is on the bench.\n\n### Reading the marks\n\nNever copy the old instruction “Start on the left” without a reference point.\n\n> A clear bench note might read “Face the triangle and lift the nearest blue tile first.”\n\n## Stacked shelves\n\nShelf numbers run from the floor of the kiln upward throughout the studio.\n\nAdd a second sketch only if a shelf carries tiles on a raised insert.\n\nEmpty spacer shelves need no sketch of their own.\n",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 8,
+          "role": "step"
+        },
+        {
+          "line": 10,
+          "role": "rationale"
+        },
+        {
+          "line": 14,
+          "role": "counterexample"
+        },
+        {
+          "line": 16,
+          "role": "example"
+        },
+        {
+          "line": 20,
+          "role": "principle"
+        },
+        {
+          "line": 22,
+          "role": "condition"
+        },
+        {
+          "line": 24,
+          "role": "exception"
+        }
+      ]
+    },
+    {
+      "id": "r10",
+      "source": "---\nname: cue-light-copy\ndescription: Use during a dress rehearsal when a lighting cue needs a new label on the desk.\n---\n\n## What the operator sees\n\nThe first word of a cue label should identify the part of the stage that changes.\n\nFor instance, “Balcony goes dark” fits the narrow display.\n\nA label to avoid is “Go now and fade the balcony.”\n\nOn this desk the last few letters disappear as soon as the timer opens.\n\n### Check the display\n\nOpen the timer and read the label from the operator’s chair.\n\nHouse lights may keep their standard numeric labels.\n\nIf two visible labels still match, add a side letter immediately after the area name.\n",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 8,
+          "role": "principle"
+        },
+        {
+          "line": 10,
+          "role": "example"
+        },
+        {
+          "line": 12,
+          "role": "counterexample"
+        },
+        {
+          "line": 14,
+          "role": "rationale"
+        },
+        {
+          "line": 16,
+          "role": "heading"
+        },
+        {
+          "line": 18,
+          "role": "step"
+        },
+        {
+          "line": 20,
+          "role": "exception"
+        },
+        {
+          "line": 22,
+          "role": "condition"
+        }
+      ]
+    },
+    {
+      "id": "r11",
+      "source": "---\nname: pantry-rounding\ndescription: Apply this check when converting a bakery batch sheet into a shopping list of whole bags.\n---\n\n## Work in grams\n\nRounding belongs at the end of the calculation for each ingredient.\n\nGroup the flour entries by grade and sum the grams in each group.\n\n### Account for stock\n\nDeduct an open bag only when its remaining weight has been measured today.\n\nFlour supplied in preweighed recipe kits can skip the bag calculation entirely.\n\n## Calculator scratchpad\n\nThis example buys enough bags to cover the shortfall.\n\n~~~python\nprint(ceil(max(0, grams_needed - stock_g) / bag_g))\n~~~\n\nThe following shortcut is unsafe to copy.\n\n~~~python\nprint(round(grams_needed / bag_g))\n~~~\n\nRounding up covers even a small remainder that would otherwise leave the last batch short.\n",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 8,
+          "role": "principle"
+        },
+        {
+          "line": 10,
+          "role": "step"
+        },
+        {
+          "line": 14,
+          "role": "condition"
+        },
+        {
+          "line": 16,
+          "role": "exception"
+        },
+        {
+          "line": 23,
+          "role": "example"
+        },
+        {
+          "line": 29,
+          "role": "counterexample"
+        },
+        {
+          "line": 32,
+          "role": "rationale"
+        }
+      ]
+    },
+    {
+      "id": "r12",
+      "source": "---\nname: foldout-credit\ndescription: Follow this guide when a foldout photograph in an exhibition catalogue has more than one credit line.\n---\n\n## Proof with the flap closed\n\nFold the proof along the scored edge and mark the strip still visible beside the image.\n\nIf the strip is narrower than the credit block, move the entire block below the photograph.\n\n### Keep the names together\n\nAll contributors to a single image deserve equal type size.\n\nMatching sizes prevent a line set in small type from looking like a footnote to the first credit.\n\n### Notes in the margin\n\nAn embossed studio seal is exempt from the type size rule.\n\n> Discard this proofing note as unfair to the printer — “Shrink the print credit until it fits.”\n\nAn acceptable correction reads “Set both credits on separate lines at nine points.”\n",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 8,
+          "role": "step"
+        },
+        {
+          "line": 10,
+          "role": "condition"
+        },
+        {
+          "line": 12,
+          "role": "heading"
+        },
+        {
+          "line": 14,
+          "role": "principle"
+        },
+        {
+          "line": 16,
+          "role": "rationale"
+        },
+        {
+          "line": 20,
+          "role": "exception"
+        },
+        {
+          "line": 22,
+          "role": "counterexample"
+        },
+        {
+          "line": 24,
+          "role": "example"
+        }
+      ]
+    }
+  ]
+}

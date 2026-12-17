@@ -1,0 +1,304 @@
+{
+  "scope": "active-path",
+  "total": 6,
+  "offset": 0,
+  "limit": 100,
+  "missingMessageIds": [],
+  "hasMore": false,
+  "nextOffset": null,
+  "contentMode": "original",
+  "sourceTextTruncated": false,
+  "messages": [
+    {
+      "id": "row-0",
+      "threadId": "example",
+      "parentId": null,
+      "depth": 0,
+      "parentToolCallId": null,
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "message": {
+        "id": "msg-0",
+        "role": "user",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Fix the parse bug in sample 1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "row-1",
+      "threadId": "example",
+      "parentId": "row-0",
+      "depth": 1,
+      "parentToolCallId": null,
+      "timestamp": "2026-01-01T00:00:01.000Z",
+      "message": {
+        "id": "msg-1",
+        "role": "assistant",
+        "parts": [
+          {
+            "type": "tool-Bash",
+            "toolCallId": "example-0-1600",
+            "state": "output-available",
+            "executionStartedAt": 1767225601600,
+            "executionDurationMs": 100,
+            "input": {
+              "command": "go test -run TestParse",
+              "run_in_background": false
+            },
+            "output": {
+              "cwd": "/demo/app",
+              "stdout": "--- FAIL: TestParse\nparse_test.go:12: got 1 want 2",
+              "stderr": "",
+              "stdoutComplete": true,
+              "stderrComplete": true,
+              "timedOut": false,
+              "durationMs": 80,
+              "exitCode": 1,
+              "background": false
+            }
+          },
+          {
+            "type": "tool-Edit",
+            "toolCallId": "example-0-2100",
+            "state": "output-available",
+            "executionStartedAt": 1767225602100,
+            "executionDurationMs": 100,
+            "input": {
+              "file_path": "/demo/app/parse.go",
+              "old_string": "return 1",
+              "new_string": "return 2"
+            },
+            "output": {
+              "file_path": "/demo/app/parse.go",
+              "changed": true,
+              "replacements": 1
+            }
+          },
+          {
+            "type": "tool-Bash",
+            "toolCallId": "example-0-2500",
+            "state": "output-available",
+            "executionStartedAt": 1767225602500,
+            "executionDurationMs": 100,
+            "input": {
+              "command": "go test -run TestParse",
+              "run_in_background": false
+            },
+            "output": {
+              "cwd": "/demo/app",
+              "stdout": "--- PASS: TestParse",
+              "stderr": "",
+              "stdoutComplete": true,
+              "stderrComplete": true,
+              "timedOut": false,
+              "durationMs": 80,
+              "exitCode": 0,
+              "background": false
+            }
+          },
+          {
+            "type": "text",
+            "text": "Done."
+          }
+        ]
+      }
+    },
+    {
+      "id": "row-2",
+      "threadId": "example",
+      "parentId": "row-1",
+      "depth": 2,
+      "parentToolCallId": null,
+      "timestamp": "2026-01-01T00:00:10.000Z",
+      "message": {
+        "id": "msg-2",
+        "role": "user",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Fix the decode bug in sample 2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "row-3",
+      "threadId": "example",
+      "parentId": "row-2",
+      "depth": 3,
+      "parentToolCallId": null,
+      "timestamp": "2026-01-01T00:00:11.000Z",
+      "message": {
+        "id": "msg-3",
+        "role": "assistant",
+        "parts": [
+          {
+            "type": "tool-Bash",
+            "toolCallId": "example-1-1600",
+            "state": "output-available",
+            "executionStartedAt": 1767225611600,
+            "executionDurationMs": 100,
+            "input": {
+              "command": "go test -run TestDecode",
+              "run_in_background": false
+            },
+            "output": {
+              "cwd": "/demo/app",
+              "stdout": "--- FAIL: TestDecode\ndecode_test.go:12: got 1 want 2",
+              "stderr": "",
+              "stdoutComplete": true,
+              "stderrComplete": true,
+              "timedOut": false,
+              "durationMs": 80,
+              "exitCode": 1,
+              "background": false
+            }
+          },
+          {
+            "type": "tool-Edit",
+            "toolCallId": "example-1-2100",
+            "state": "output-available",
+            "executionStartedAt": 1767225612100,
+            "executionDurationMs": 100,
+            "input": {
+              "file_path": "/demo/app/decode.go",
+              "old_string": "return 1",
+              "new_string": "return 2"
+            },
+            "output": {
+              "file_path": "/demo/app/decode.go",
+              "changed": true,
+              "replacements": 1
+            }
+          },
+          {
+            "type": "tool-Bash",
+            "toolCallId": "example-1-2500",
+            "state": "output-available",
+            "executionStartedAt": 1767225612500,
+            "executionDurationMs": 100,
+            "input": {
+              "command": "go test -run TestDecode",
+              "run_in_background": false
+            },
+            "output": {
+              "cwd": "/demo/app",
+              "stdout": "--- PASS: TestDecode",
+              "stderr": "",
+              "stdoutComplete": true,
+              "stderrComplete": true,
+              "timedOut": false,
+              "durationMs": 80,
+              "exitCode": 0,
+              "background": false
+            }
+          },
+          {
+            "type": "text",
+            "text": "Done."
+          }
+        ]
+      }
+    },
+    {
+      "id": "row-4",
+      "threadId": "example",
+      "parentId": "row-3",
+      "depth": 4,
+      "parentToolCallId": null,
+      "timestamp": "2026-01-02T00:00:20.000Z",
+      "message": {
+        "id": "msg-4",
+        "role": "user",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Fix the format bug in sample 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "row-5",
+      "threadId": "example",
+      "parentId": "row-4",
+      "depth": 5,
+      "parentToolCallId": null,
+      "timestamp": "2026-01-02T00:00:21.000Z",
+      "message": {
+        "id": "msg-5",
+        "role": "assistant",
+        "parts": [
+          {
+            "type": "tool-Bash",
+            "toolCallId": "example-2-1600",
+            "state": "output-available",
+            "executionStartedAt": 1767312021600,
+            "executionDurationMs": 100,
+            "input": {
+              "command": "go test -run TestFormat",
+              "run_in_background": false
+            },
+            "output": {
+              "cwd": "/demo/app",
+              "stdout": "--- FAIL: TestFormat\nformat_test.go:12: got 1 want 2",
+              "stderr": "",
+              "stdoutComplete": true,
+              "stderrComplete": true,
+              "timedOut": false,
+              "durationMs": 80,
+              "exitCode": 1,
+              "background": false
+            }
+          },
+          {
+            "type": "tool-Edit",
+            "toolCallId": "example-2-2100",
+            "state": "output-available",
+            "executionStartedAt": 1767312022100,
+            "executionDurationMs": 100,
+            "input": {
+              "file_path": "/demo/app/format.go",
+              "old_string": "return 1",
+              "new_string": "return 2"
+            },
+            "output": {
+              "file_path": "/demo/app/format.go",
+              "changed": true,
+              "replacements": 1
+            }
+          },
+          {
+            "type": "tool-Bash",
+            "toolCallId": "example-2-2500",
+            "state": "output-available",
+            "executionStartedAt": 1767312022500,
+            "executionDurationMs": 100,
+            "input": {
+              "command": "go test -run TestFormat",
+              "run_in_background": false
+            },
+            "output": {
+              "cwd": "/demo/app",
+              "stdout": "--- PASS: TestFormat",
+              "stderr": "",
+              "stdoutComplete": true,
+              "stderrComplete": true,
+              "timedOut": false,
+              "durationMs": 80,
+              "exitCode": 0,
+              "background": false
+            }
+          },
+          {
+            "type": "text",
+            "text": "Done."
+          }
+        ]
+      }
+    }
+  ]
+}

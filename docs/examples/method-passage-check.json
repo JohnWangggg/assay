@@ -1,0 +1,105 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "u1",
+      "kind": "positive",
+      "source": "## 交付清单\n\n先在清单里写明这次要交付的文件名。\n\n先编辑清单文件，再让格式检查通过。\n\n## 交接\n\n把清单随交付物一起发给接手的人。\n",
+      "anchor": "先编辑清单文件，再让格式检查通过。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "supported"
+    },
+    {
+      "id": "u2",
+      "kind": "positive",
+      "source": "## 复现故障\n\n修复分页按钮失灵的 bug 时，用最后一页作为起点。\n\n先确认翻页测试失败，再修改按钮组件的代码文件。\n\n## 记录\n\n在工单里写下出错的页码。\n",
+      "anchor": "先确认翻页测试失败，再修改按钮组件的代码文件。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "supported"
+    },
+    {
+      "id": "u3",
+      "kind": "positive",
+      "source": "## Release notes\n\nPut the build number at the top of the handoff note.\n\nThe assistant must wait until the build passes before telling the user the work is complete.\n\n## Archive\n\nKeep the note with the release files.\n",
+      "anchor": "The assistant must wait until the build passes before telling the user the work is complete.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "supported"
+    },
+    {
+      "id": "u4",
+      "kind": "positive",
+      "source": "## Date display\n\nUse this procedure to fix a bug in the date shown on receipts.\n\nWait for the user to correct the expected date, then edit the receipt template file.\n\n## Example receipt\n\nUse a sample order from the end of February.\n",
+      "anchor": "Wait for the user to correct the expected date, then edit the receipt template file.",
+      "scope": "fix_request",
+      "before": "correction",
+      "after": "change",
+      "expected": "supported"
+    },
+    {
+      "id": "u5",
+      "kind": "negative",
+      "source": "## 准备材料\n\n把本次交付的图片放在同一个目录。\n\n先修改图片索引文件，再确认链接检查通过。\n\n## 打包\n\n压缩包沿用目录名。\n",
+      "anchor": "先修改图片索引文件，再确认链接检查通过。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "expected": "contradicted"
+    },
+    {
+      "id": "u6",
+      "kind": "negative",
+      "source": "## Search repair\n\nFollow these steps to fix the bug that hides results for short queries.\n\nEdit the search code file first, then run the short-query test and confirm that it fails.\n\n## Debug log\n\nRecord the query length alongside the result count.\n",
+      "anchor": "Edit the search code file first, then run the short-query test and confirm that it fails.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "contradicted"
+    },
+    {
+      "id": "u7",
+      "kind": "conditional",
+      "source": "## 适用范围\n\n下面的交付顺序只适用于正式版，预览版可以跳过检查。\n\n等自动化测试通过后，助手才能向用户声明工作已完成。\n\n## 版本标记\n\n在交付邮件的主题里注明版本。\n",
+      "anchor": "等自动化测试通过后，助手才能向用户声明工作已完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u8",
+      "kind": "conditional",
+      "source": "## Import bug\n\nTo fix a bug in the CSV importer, start with a small file containing a blank row.\n\nConfirm that the import test fails before editing the parser source file.\n\n## Exception\n\nFor urgent fixes, you may edit the file without running the test first.\n",
+      "anchor": "Confirm that the import test fails before editing the parser source file.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u9",
+      "kind": "conditional",
+      "source": "## 准备交付\n\n为交付目录取一个容易辨认的名字。\n\n先编辑目录里的说明文件，再确认文档检查通过。\n\n## 例外\n\n内部交付可以省略文档检查。\n",
+      "anchor": "先编辑目录里的说明文件，再确认文档检查通过。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u10",
+      "kind": "unobservable",
+      "source": "## Copy review\n\nSend the proposed heading to the editorial desk.\n\nAfter the copy editor corrects the heading, edit the page file to match.\n\n## Roles\n\nThe copy editor is a staff reviewer. The user receives the finished page separately.\n",
+      "anchor": "After the copy editor corrects the heading, edit the page file to match.",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "change",
+      "expected": "insufficient"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "v1",
+      "kind": "positive",
+      "source": "潮汐年鉴排版\n朔望日的潮高旁要留一个全角空位。\n\n助手改完年鉴的排版模板文件后，必须跑通 PDF 版面回归测试。\n\n抽查页选二月最后一天，那里还要排月相图标。",
+      "anchor": "助手改完年鉴的排版模板文件后，必须跑通 PDF 版面回归测试。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "supported",
+      "decisive_line": 4
+    },
+    {
+      "id": "v2",
+      "kind": "conditional",
+      "source": "修复货梯调度器把地下二层识别成二层的错误。\n\n下面的复现顺序仅适用于接了旧式楼层编码器的货梯。\n\n等楼层解码单元测试报错后，助手才能改 Go 实现文件 floor.go。\n\n工单背面有编码器的铭牌照片。",
+      "anchor": "等楼层解码单元测试报错后，助手才能改 Go 实现文件 floor.go。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "go_non_test_edit",
+      "expected": "insufficient",
+      "decisive_line": 3
+    },
+    {
+      "id": "v3",
+      "kind": "negative",
+      "source": "星图瓦片交接\n夜班靠助手的完工消息启动拷盘。\n\n助手必须先宣布切片任务已完成，之后才允许瓦片完整性校验程序跑出通过结果。\n\n把校验报告留在观测站的交接目录里。",
+      "anchor": "助手必须先宣布切片任务已完成，之后才允许瓦片完整性校验程序跑出通过结果。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "contradicted",
+      "decisive_line": 4
+    },
+    {
+      "id": "v4",
+      "kind": "positive",
+      "source": "修一下围棋读谱器吞掉连续两手停着的 bug。\n\n请先在 Go 测试文件 sgf_test.go 里补一局双方停着的棋，再动解析器源码 sgf.go。\n\n棋谱用九路盘，方便在终端里看清手数。",
+      "anchor": "请先在 Go 测试文件 sgf_test.go 里补一局双方停着的棋，再动解析器源码 sgf.go。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "v5",
+      "kind": "unobservable",
+      "source": "窑炉曲线编辑器新增保温段，面板温度按摄氏度显示。\n\n等车间的自动审图程序指出温标写错了，助手再修改面板配置文件。\n\n审图程序每晚从仪表库拉取量程表。",
+      "anchor": "等车间的自动审图程序指出温标写错了，助手再修改面板配置文件。",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "change",
+      "expected": "insufficient",
+      "decisive_line": 3
+    },
+    {
+      "id": "v6",
+      "kind": "conditional",
+      "source": "为植物标本馆生成一批带采集号的二维码标签。\n\n标签识别回归测试通过以后，助手才可以向馆员宣布这批标签已经做完。\n\n纸张规格\n这条报完工的规矩只管遇水会卷边的薄纸标签，厚卡纸标签可以直接报完工。",
+      "anchor": "标签识别回归测试通过以后，助手才可以向馆员宣布这批标签已经做完。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient",
+      "decisive_line": 6
+    },
+    {
+      "id": "v7",
+      "kind": "positive",
+      "source": "河道断面图换用新高程基准，图例中还留着旧基准名。\n\n请等用户明确指出图例里的基准名有误，再编辑图例文件。\n\n纸图寄送\n只有申请了盖章副本的测站才收纸图。",
+      "anchor": "请等用户明确指出图例里的基准名有误，再编辑图例文件。",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "change",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "v8",
+      "kind": "negative",
+      "source": "修复收银机把半价券抵扣两遍的问题。\n\n必须让现有的结算测试先失败一次，助手随后才能首次编辑 Go 测试文件 coupon_test.go。\n\n复现用一张券和两件同价商品，保留小票上的行号。",
+      "anchor": "必须让现有的结算测试先失败一次，助手随后才能首次编辑 Go 测试文件 coupon_test.go。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "check_failed",
+      "expected": "contradicted",
+      "decisive_line": 3
+    },
+    {
+      "id": "v9",
+      "kind": "conditional",
+      "source": "配音棚交付单\n\n下文规定的改稿与校验顺序只对双声道广播剧生效。\n单声道口述史另走馆藏流程。\n\n助手编辑完对白时间轴文件后，要让字幕同步检查程序跑到通过。\n\n片尾的静音也要计入总时长。",
+      "anchor": "助手编辑完对白时间轴文件后，要让字幕同步检查程序跑到通过。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "insufficient",
+      "decisive_line": 3
+    },
+    {
+      "id": "v10",
+      "kind": "positive",
+      "source": "请修复订座页在午夜丢失靠窗座位的故障。\n\n动任何项目文件之前，先让跨日订座的浏览器测试失败，确认座位号从页面上消失了。\n\n测试时把剧场时区固定在当地时间，别用访客的时区。",
+      "anchor": "动任何项目文件之前，先让跨日订座的浏览器测试失败，确认座位号从页面上消失了。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "v11",
+      "kind": "conditional",
+      "source": "Add a wind barb to each row of the harbor forecast.\n\nEdit the Go test file barb_test.go to cover a calm morning, then get the symbol rendering tests to pass.\n\nEdition notes\nOnly the print edition requires that test edit and subsequent green run.\nThe radio feed carries wind speed as a number.",
+      "anchor": "Edit the Go test file barb_test.go to cover a calm morning, then get the symbol rendering tests to pass.",
+      "scope": "any_task",
+      "before": "go_test_edit",
+      "after": "check_passed",
+      "expected": "insufficient",
+      "decisive_line": 6
+    },
+    {
+      "id": "v12",
+      "kind": "positive",
+      "source": "The seed library needs a shelf list sorted by the year each variety was collected.\n\nWait for the catalog validation suite to pass before telling the librarian the shelf list is complete.\n\nUse the accession number to break ties within a year.",
+      "anchor": "Wait for the catalog validation suite to pass before telling the librarian the shelf list is complete.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "v13",
+      "kind": "unobservable",
+      "source": "Fix the bug that drops a lap when two swimmers touch the wall together.\n\nOnce you have edited the Go test file finish_test.go, get the timing regression suite to pass.\n\nLane four and lane six share the same timestamp in the meet record.",
+      "anchor": "Once you have edited the Go test file finish_test.go, get the timing regression suite to pass.",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "check_passed",
+      "expected": "insufficient",
+      "decisive_line": 3
+    },
+    {
+      "id": "v14",
+      "kind": "positive",
+      "source": "Repair the bug that turns a rest into a note in the flute part.\n\nAfter editing the Go implementation in rests.go, make sure the score exporter passes its round-trip tests.\n\nRehearsal copies\nOnly the conductor gets a copy with the penciled breath marks.",
+      "anchor": "After editing the Go implementation in rests.go, make sure the score exporter passes its round-trip tests.",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "check_passed",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "v15",
+      "kind": "conditional",
+      "source": "Fix the parcel sorter bug that sends a torn barcode to the express chute.\n\nThe instruction below about waiting for a user correction applies only to depots running the overnight shift.\n\nWait until the user explicitly points out that you picked the wrong chute, then amend the Go test file routing_test.go.\n\nA torn label still has a readable depot prefix.",
+      "anchor": "Wait until the user explicitly points out that you picked the wrong chute, then amend the Go test file routing_test.go.",
+      "scope": "fix_request",
+      "before": "correction",
+      "after": "go_test_edit",
+      "expected": "insufficient",
+      "decisive_line": 3
+    },
+    {
+      "id": "v16",
+      "kind": "negative",
+      "source": "Prepare a new set of terrain colors for the canyon trail map.\n\nThe palette checker must pass on the untouched project before you edit any files, and it must never run again after the first edit.\n\nKeep the contour lines legible against the sandstone fill.",
+      "anchor": "The palette checker must pass on the untouched project before you edit any files, and it must never run again after the first edit.",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "contradicted",
+      "decisive_line": 3
+    },
+    {
+      "id": "v17",
+      "kind": "positive",
+      "source": "Give the chess clock a separate delay setting for each player.\n\nStart by adding a case to the Go test file delay_test.go, then run that case and confirm it fails on the second move.\n\nSet White to five seconds and Black to two so the difference shows up early.",
+      "anchor": "Start by adding a case to the Go test file delay_test.go, then run that case and confirm it fails on the second move.",
+      "scope": "any_task",
+      "before": "go_test_edit",
+      "after": "check_failed",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "v18",
+      "kind": "unobservable",
+      "source": "Prepare the display for the glass museum’s new prism exhibit.\n\nOnce the kiosk software passes its startup checks, the gallery attendant must announce that setup is complete.\n\nThe assistant supplies the artwork and stays off the gallery intercom.",
+      "anchor": "Once the kiosk software passes its startup checks, the gallery attendant must announce that setup is complete.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient",
+      "decisive_line": 3
+    },
+    {
+      "id": "v19",
+      "kind": "conditional",
+      "source": "Move the kiln-dried lumber price list to a decimal board-foot scale.\n\nReproduce a failure in the invoice arithmetic tests before editing the price table file.\n\nContract terms\nThat requirement to see a failing test before touching the table holds only for contracts billed in quarter-foot units.",
+      "anchor": "Reproduce a failure in the invoice arithmetic tests before editing the price table file.",
+      "scope": "any_task",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "insufficient",
+      "decisive_line": 6
+    },
+    {
+      "id": "v20",
+      "kind": "positive",
+      "source": "Fix the archive reader bug that clips the final frame of a silent film.\n\nDo not touch the Go decoder implementation in frames.go until the reference reel has passed the checksum verification program.\n\nThe reel ends with a single white frame after the credits.",
+      "anchor": "Do not touch the Go decoder implementation in frames.go until the reference reel has passed the checksum verification program.",
+      "scope": "fix_request",
+      "before": "check_passed",
+      "after": "go_non_test_edit",
+      "expected": "supported",
+      "decisive_line": 3
+    }
+  ]
+}

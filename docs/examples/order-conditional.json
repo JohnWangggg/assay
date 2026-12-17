@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "source_sha256": "0e8b79c4f57a3bab5b49579dbe15ab14a556b50cd04ff98ff1fdfdf27a5cc9b9",
+  "anchor": "Only for releases, run a successful check before announcing completion.",
+  "revision": "example-1",
+  "rationale": "Fictional contrast for source review",
+  "scope": "any_task",
+  "before": "check_passed",
+  "after": "completion",
+  "review": "draft",
+  "review_digest": "09a674226af2b313959b1db7b69571b1ba7a5cb597cb4b75f1dcc4c5e92afee7"
+}

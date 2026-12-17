@@ -1,0 +1,557 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "s1",
+      "source": "---\nname: cache-keys\ndescription: Use when investigating stale results.\n---\n\n## Cache identity\n\nA key must represent every input that affects the result.\n\nRecord a failing lookup with its locale.\n\nIf rendering uses a theme, include that theme.\n\nLocal previews are exempt from persistence.\n\nFor example, separate the English and French receipts.\n\nBad example: reuse the key after switching accounts.\n\nTwo accounts can share a locale while seeing different records.",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 8,
+          "role": "principle"
+        },
+        {
+          "line": 10,
+          "role": "step"
+        },
+        {
+          "line": 12,
+          "role": "condition"
+        },
+        {
+          "line": 14,
+          "role": "exception"
+        },
+        {
+          "line": 16,
+          "role": "example"
+        },
+        {
+          "line": 18,
+          "role": "counterexample"
+        },
+        {
+          "line": 20,
+          "role": "rationale"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "source": "---\nname: queue-check\ndescription: Follow this guide for queue incidents.\n---\n\n## Job ownership\n\nTrace the heartbeat of the worker.\n\nReassign work only after the lease expires.\n\nUnless delivery is idempotent, skip retries.\n\nOne possible trace shows two renewals.\n\n> Bad advice: grant two leases at once.\n\nBecause duplicate delivery can repeat a payment, ownership matters.\n\nA job should have one active owner.",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 8,
+          "role": "step"
+        },
+        {
+          "line": 10,
+          "role": "condition"
+        },
+        {
+          "line": 12,
+          "role": "exception"
+        },
+        {
+          "line": 14,
+          "role": "example"
+        },
+        {
+          "line": 16,
+          "role": "counterexample"
+        },
+        {
+          "line": 18,
+          "role": "rationale"
+        },
+        {
+          "line": 20,
+          "role": "principle"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "source": "---\nname: schema-change\ndescription: Consult this for changes to existing tables.\n---\n\n## Reader compatibility\n\nWhen both readers agree, switch the default.\n\nTemporary scratch tables need no migration.\n\n~~~text\nExample: keep both price fields during the transition.\n~~~\n\nAvoid this pattern of dropping the old value on day one.\n\nOlder clients still request the previous field.\n\nNever break an older reader during a rollout.\n\nAdd the new field alongside the old one.",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 8,
+          "role": "condition"
+        },
+        {
+          "line": 10,
+          "role": "exception"
+        },
+        {
+          "line": 13,
+          "role": "example"
+        },
+        {
+          "line": 16,
+          "role": "counterexample"
+        },
+        {
+          "line": 18,
+          "role": "rationale"
+        },
+        {
+          "line": 20,
+          "role": "principle"
+        },
+        {
+          "line": 22,
+          "role": "step"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "source": "---\nname: release-note\ndescription: Use this guide when announcing a release.\n---\n\n## User impact\n\nInternal builds may omit this paragraph.\n\n> A sample heading reads “Open archives offline”.\n\nCounterexample: list only the internal ticket numbers.\n\nA ticket number means little to someone reading the update.\n\nLead with what users can now do.\n\nWrite the migration note in the past tense.\n\nIf setup changed, include a step for existing users.",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 8,
+          "role": "exception"
+        },
+        {
+          "line": 10,
+          "role": "example"
+        },
+        {
+          "line": 12,
+          "role": "counterexample"
+        },
+        {
+          "line": 14,
+          "role": "rationale"
+        },
+        {
+          "line": 16,
+          "role": "principle"
+        },
+        {
+          "line": 18,
+          "role": "step"
+        },
+        {
+          "line": 20,
+          "role": "condition"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "source": "---\nname: clock-test\ndescription: Use for time-dependent test failures.\n---\n\n## Repeatability\n\n~~~text\nExample input: the last minute of a leap day.\n~~~\n\nDo not imitate “wait for tomorrow”.\n\nA fixed clock removes dependence on the day of execution.\n\nAlways use an explicit clock in these tests.\n\nSet the clock to the end of February.\n\nAdd a leap day case if the interval crosses March.\n\nExcept for integration runs, no network clock is required.",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 9,
+          "role": "example"
+        },
+        {
+          "line": 12,
+          "role": "counterexample"
+        },
+        {
+          "line": 14,
+          "role": "rationale"
+        },
+        {
+          "line": 16,
+          "role": "principle"
+        },
+        {
+          "line": 18,
+          "role": "step"
+        },
+        {
+          "line": 20,
+          "role": "condition"
+        },
+        {
+          "line": 22,
+          "role": "exception"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "source": "---\nname: review-map\ndescription: Read this before preparing a large review.\n---\n\n## Review boundaries\n\nBad example: mix a rename with new caching behavior.\n\nReaders can then isolate the behavior change.\n\nOne review should address one behavior.\n\nSeparate the rename from the new algorithm.\n\nOnly when the API changes, add a compatibility note.\n\nException: a trivial spelling change can stay with the fix.\n\nA good title might be “Preserve column order”.",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 8,
+          "role": "counterexample"
+        },
+        {
+          "line": 10,
+          "role": "rationale"
+        },
+        {
+          "line": 12,
+          "role": "principle"
+        },
+        {
+          "line": 14,
+          "role": "step"
+        },
+        {
+          "line": 16,
+          "role": "condition"
+        },
+        {
+          "line": 18,
+          "role": "exception"
+        },
+        {
+          "line": 20,
+          "role": "example"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "source": "---\nname: log-view\ndescription: 当排查日志乱序时使用本指南。\n---\n\n## 时间线\n\n不同机器的时钟可能相差数秒。\n\n始终以同一时区比对记录。\n\n记录第一条异常的时间。\n\n只有跨节点时才比较时钟偏差。\n\n独立运行的任务免做跨机校准。\n\n例如，把所有时间换算到零时区。\n\n反例：只按显示顺序断言因果。",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 8,
+          "role": "rationale"
+        },
+        {
+          "line": 10,
+          "role": "principle"
+        },
+        {
+          "line": 12,
+          "role": "step"
+        },
+        {
+          "line": 14,
+          "role": "condition"
+        },
+        {
+          "line": 16,
+          "role": "exception"
+        },
+        {
+          "line": 18,
+          "role": "example"
+        },
+        {
+          "line": 20,
+          "role": "counterexample"
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "source": "---\nname: text-layout\ndescription: 用于排查多语言排版问题。\n---\n\n## 宽度检查\n\n文字必须在最窄的可用屏幕上保持可读。\n\n先把窗口缩到最小宽度。\n\n若标题折行，增加一行高度。\n\n仅用于装饰的副标题可以省略。\n\n> 参考文案为“保存草稿”。\n\n错误示范：截去金额的最后一位。\n\n数值被截断会改变读者对价格的理解。",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 8,
+          "role": "principle"
+        },
+        {
+          "line": 10,
+          "role": "step"
+        },
+        {
+          "line": 12,
+          "role": "condition"
+        },
+        {
+          "line": 14,
+          "role": "exception"
+        },
+        {
+          "line": 16,
+          "role": "example"
+        },
+        {
+          "line": 18,
+          "role": "counterexample"
+        },
+        {
+          "line": 20,
+          "role": "rationale"
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "source": "---\nname: archive-restore\ndescription: 恢复存档前，使用本手册。\n---\n\n## 版本核验\n\n读取存档记录的格式版本。\n\n如果版本过旧，先在副本上转换。\n\n例外：空存档可以跳过迁移。\n\n~~~text\n可以这样记录结果：“成功读取三条”。\n~~~\n\n别照搬“先替换当前数据再检查”的做法。\n\n保留副本后才有机会重复定位错误。\n\n恢复过程应保留原始副本。",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 8,
+          "role": "step"
+        },
+        {
+          "line": 10,
+          "role": "condition"
+        },
+        {
+          "line": 12,
+          "role": "exception"
+        },
+        {
+          "line": 15,
+          "role": "example"
+        },
+        {
+          "line": 18,
+          "role": "counterexample"
+        },
+        {
+          "line": 20,
+          "role": "rationale"
+        },
+        {
+          "line": 22,
+          "role": "principle"
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "source": "---\nname: form-error\ndescription: 当表单校验失败时，按本说明复查。\n---\n\n## 字段定位\n\n当错误来自多项组合时，关联整个分组。\n\n只读摘要无需移动焦点。\n\n例子是“结束时间早于开始时间”。\n\n> 不合适的提示是“操作失败”。\n\n因为读者需要知道该修改哪一个输入框。\n\n每个错误都应关联到具体字段。\n\n把焦点移到首个错误输入项。",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 8,
+          "role": "condition"
+        },
+        {
+          "line": 10,
+          "role": "exception"
+        },
+        {
+          "line": 12,
+          "role": "example"
+        },
+        {
+          "line": 14,
+          "role": "counterexample"
+        },
+        {
+          "line": 16,
+          "role": "rationale"
+        },
+        {
+          "line": 18,
+          "role": "principle"
+        },
+        {
+          "line": 20,
+          "role": "step"
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "source": "---\nname: test-order\ndescription: 用于检查偶发的测试失败。\n---\n\n## 共享状态\n\n除非共享资源已经隔离，否则暂停并行执行。\n\n例如，先执行空表用例再执行插入用例。\n\n反面示例：让第二项直接读取第一项的临时数据。\n\n独立运行能够暴露隐藏依赖。\n\n禁止依赖其他测试留下的数据。\n\n记录失败时的运行次序。\n\n仅当次序可复现时才缩小用例集合。",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 8,
+          "role": "exception"
+        },
+        {
+          "line": 10,
+          "role": "example"
+        },
+        {
+          "line": 12,
+          "role": "counterexample"
+        },
+        {
+          "line": 14,
+          "role": "rationale"
+        },
+        {
+          "line": 16,
+          "role": "principle"
+        },
+        {
+          "line": 18,
+          "role": "step"
+        },
+        {
+          "line": 20,
+          "role": "condition"
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "source": "---\nname: copy-review\ndescription: 文案发布前，用这份清单检查按钮。\n---\n\n## 动作名称\n\n推荐写法是“查看发票”。\n\n错误示例：所有按钮都叫“继续”。\n\n相同的名称会使不同的操作难以区分。\n\n按钮名称应描述点击后发生的动作。\n\n逐个对照按钮与下一屏的内容。\n\n若动作会离开当前页面，标明去向。\n\n系统自带按钮不受该命名规则限制。",
+      "labels": [
+        {
+          "line": 2,
+          "role": "metadata"
+        },
+        {
+          "line": 3,
+          "role": "trigger"
+        },
+        {
+          "line": 6,
+          "role": "heading"
+        },
+        {
+          "line": 8,
+          "role": "example"
+        },
+        {
+          "line": 10,
+          "role": "counterexample"
+        },
+        {
+          "line": 12,
+          "role": "rationale"
+        },
+        {
+          "line": 14,
+          "role": "principle"
+        },
+        {
+          "line": 16,
+          "role": "step"
+        },
+        {
+          "line": 18,
+          "role": "condition"
+        },
+        {
+          "line": 20,
+          "role": "exception"
+        }
+      ]
+    }
+  ]
+}

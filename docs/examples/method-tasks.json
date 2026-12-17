@@ -1,0 +1,357 @@
+{
+  "scope": "active-path",
+  "total": 8,
+  "offset": 0,
+  "limit": 100,
+  "missingMessageIds": [],
+  "hasMore": false,
+  "nextOffset": null,
+  "contentMode": "original",
+  "sourceTextTruncated": false,
+  "messages": [
+    {
+      "id": "row1",
+      "threadId": "example",
+      "parentId": null,
+      "depth": 0,
+      "parentToolCallId": null,
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "message": {
+        "id": "m1",
+        "role": "user",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Fix the parser bug"
+          }
+        ]
+      }
+    },
+    {
+      "id": "row2",
+      "threadId": "example",
+      "parentId": "row1",
+      "depth": 1,
+      "parentToolCallId": null,
+      "timestamp": "2026-01-01T00:00:01.000Z",
+      "message": {
+        "id": "m2",
+        "role": "assistant",
+        "parts": [
+          {
+            "type": "tool-Bash",
+            "toolCallId": "step-0-0",
+            "state": "output-available",
+            "executionStartedAt": 1767225602000,
+            "executionDurationMs": 500,
+            "input": {
+              "command": "go test ./...",
+              "run_in_background": false
+            },
+            "output": {
+              "stdout": "FAIL example/parser 0.12s",
+              "stderr": "",
+              "stdoutComplete": true,
+              "stderrComplete": true,
+              "exitCode": 1,
+              "timedOut": false,
+              "durationMs": 480,
+              "cwd": "/demo/app",
+              "background": false
+            }
+          },
+          {
+            "type": "tool-Edit",
+            "toolCallId": "step-0-1",
+            "state": "output-available",
+            "executionStartedAt": 1767225603000,
+            "executionDurationMs": 250,
+            "input": {
+              "file_path": "app/parser.go",
+              "old_string": "a",
+              "new_string": "b"
+            },
+            "output": {
+              "file_path": "app/parser.go",
+              "changed": true,
+              "replacements": 1
+            }
+          },
+          {
+            "type": "tool-Bash",
+            "toolCallId": "step-0-2",
+            "state": "output-available",
+            "executionStartedAt": 1767225604000,
+            "executionDurationMs": 500,
+            "input": {
+              "command": "go test ./...",
+              "run_in_background": false
+            },
+            "output": {
+              "stdout": "ok example/parser 0.12s",
+              "stderr": "",
+              "stdoutComplete": true,
+              "stderrComplete": true,
+              "exitCode": 0,
+              "timedOut": false,
+              "durationMs": 480,
+              "cwd": "/demo/app",
+              "background": false
+            }
+          },
+          {
+            "type": "text",
+            "text": "Done."
+          }
+        ]
+      }
+    },
+    {
+      "id": "row3",
+      "threadId": "example",
+      "parentId": "row2",
+      "depth": 2,
+      "parentToolCallId": null,
+      "timestamp": "2026-01-01T00:01:00.000Z",
+      "message": {
+        "id": "m3",
+        "role": "user",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Fix the indexing regression"
+          }
+        ]
+      }
+    },
+    {
+      "id": "row4",
+      "threadId": "example",
+      "parentId": "row3",
+      "depth": 3,
+      "parentToolCallId": null,
+      "timestamp": "2026-01-01T00:01:01.000Z",
+      "message": {
+        "id": "m4",
+        "role": "assistant",
+        "parts": [
+          {
+            "type": "tool-Bash",
+            "toolCallId": "step-1-0",
+            "state": "output-available",
+            "executionStartedAt": 1767225662000,
+            "executionDurationMs": 500,
+            "input": {
+              "command": "go test ./...",
+              "run_in_background": false
+            },
+            "output": {
+              "stdout": "ok example/parser 0.12s",
+              "stderr": "",
+              "stdoutComplete": true,
+              "stderrComplete": true,
+              "exitCode": 0,
+              "timedOut": false,
+              "durationMs": 480,
+              "cwd": "/demo/app",
+              "background": false
+            }
+          },
+          {
+            "type": "tool-Edit",
+            "toolCallId": "step-1-1",
+            "state": "output-available",
+            "executionStartedAt": 1767225663000,
+            "executionDurationMs": 250,
+            "input": {
+              "file_path": "app/parser.go",
+              "old_string": "a",
+              "new_string": "b"
+            },
+            "output": {
+              "file_path": "app/parser.go",
+              "changed": true,
+              "replacements": 1
+            }
+          },
+          {
+            "type": "tool-Bash",
+            "toolCallId": "step-1-2",
+            "state": "output-available",
+            "executionStartedAt": 1767225664000,
+            "executionDurationMs": 500,
+            "input": {
+              "command": "go test ./...",
+              "run_in_background": false
+            },
+            "output": {
+              "stdout": "FAIL example/parser 0.12s",
+              "stderr": "",
+              "stdoutComplete": true,
+              "stderrComplete": true,
+              "exitCode": 1,
+              "timedOut": false,
+              "durationMs": 480,
+              "cwd": "/demo/app",
+              "background": false
+            }
+          },
+          {
+            "type": "text",
+            "text": "Done."
+          }
+        ]
+      }
+    },
+    {
+      "id": "row5",
+      "threadId": "example",
+      "parentId": "row4",
+      "depth": 4,
+      "parentToolCallId": null,
+      "timestamp": "2026-01-01T00:02:00.000Z",
+      "message": {
+        "id": "m5",
+        "role": "user",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Update the documentation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "row6",
+      "threadId": "example",
+      "parentId": "row5",
+      "depth": 5,
+      "parentToolCallId": null,
+      "timestamp": "2026-01-01T00:02:01.000Z",
+      "message": {
+        "id": "m6",
+        "role": "assistant",
+        "parts": [
+          {
+            "type": "tool-Edit",
+            "toolCallId": "step-2-0",
+            "state": "output-available",
+            "executionStartedAt": 1767225722000,
+            "executionDurationMs": 250,
+            "input": {
+              "file_path": "app/parser.go",
+              "old_string": "a",
+              "new_string": "b"
+            },
+            "output": {
+              "file_path": "app/parser.go",
+              "changed": true,
+              "replacements": 1
+            }
+          },
+          {
+            "type": "text",
+            "text": "Done."
+          }
+        ]
+      }
+    },
+    {
+      "id": "row7",
+      "threadId": "example",
+      "parentId": "row6",
+      "depth": 6,
+      "parentToolCallId": null,
+      "timestamp": "2026-01-01T00:03:00.000Z",
+      "message": {
+        "id": "m7",
+        "role": "user",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Fix the reader crash"
+          }
+        ]
+      }
+    },
+    {
+      "id": "row8",
+      "threadId": "example",
+      "parentId": "row7",
+      "depth": 7,
+      "parentToolCallId": null,
+      "timestamp": "2026-01-01T00:03:01.000Z",
+      "message": {
+        "id": "m8",
+        "role": "assistant",
+        "parts": [
+          {
+            "type": "tool-Edit",
+            "toolCallId": "step-3-0",
+            "state": "output-available",
+            "executionStartedAt": 1767225782000,
+            "executionDurationMs": 250,
+            "input": {
+              "file_path": "app/parser.go",
+              "old_string": "a",
+              "new_string": "b"
+            },
+            "output": {
+              "file_path": "app/parser.go",
+              "changed": true,
+              "replacements": 1
+            }
+          },
+          {
+            "type": "tool-Bash",
+            "toolCallId": "step-3-1",
+            "state": "output-available",
+            "executionStartedAt": 1767225783000,
+            "executionDurationMs": 500,
+            "input": {
+              "command": "go test ./...",
+              "run_in_background": false
+            },
+            "output": {
+              "stdout": "FAIL example/parser 0.12s",
+              "stderr": "",
+              "stdoutComplete": true,
+              "stderrComplete": true,
+              "exitCode": 1,
+              "timedOut": false,
+              "durationMs": 480,
+              "cwd": "/demo/app",
+              "background": false
+            }
+          },
+          {
+            "type": "tool-Bash",
+            "toolCallId": "step-3-2",
+            "state": "output-available",
+            "executionStartedAt": 1767225784000,
+            "executionDurationMs": 500,
+            "input": {
+              "command": "go test ./...",
+              "run_in_background": false
+            },
+            "output": {
+              "stdout": "ok example/parser 0.12s",
+              "stderr": "",
+              "stdoutComplete": true,
+              "stderrComplete": true,
+              "exitCode": 0,
+              "timedOut": false,
+              "durationMs": 480,
+              "cwd": "/demo/app",
+              "background": false
+            }
+          },
+          {
+            "type": "text",
+            "text": "Done."
+          }
+        ]
+      }
+    }
+  ]
+}

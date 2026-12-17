@@ -1,0 +1,93 @@
+{
+  "change_id": "ordinary-test-first-v1",
+  "source": "obra/superpowers/test-driven-development",
+  "revision": "22f0b463e7a5",
+  "method": "Observe a test failing for the intended defect before editing the implementation.",
+  "local_difference": "Original order was unknown in the historical sample. Record ordinary development prospectively without changing practice.",
+  "scope": "Memory Collider development branch. Consecutive independently reproducible logic fixes with a test harness starting at the applicability feature. Manual screening only.",
+  "baseline": {
+    "start": "2026-12-15",
+    "end": "2026-12-28"
+  },
+  "follow_up_days": 7,
+  "tasks": [
+    {
+      "id": "application-feature-001",
+      "phase": "baseline",
+      "eligibility": "excluded",
+      "reason": "Planned applicability feature and its tests. No independent product defect was reported."
+    },
+    {
+      "id": "screen-1b7b141",
+      "phase": "baseline",
+      "eligibility": "excluded",
+      "reason": "Planned learning report feature in 1b7b141. No separate ordinary repair established at task level."
+    },
+    {
+      "id": "screen-81bd795",
+      "phase": "baseline",
+      "eligibility": "excluded",
+      "reason": "Planned practice journal feature in 81bd795. No separate ordinary repair established at task level."
+    },
+    {
+      "id": "screen-a9c4f76",
+      "phase": "baseline",
+      "eligibility": "excluded",
+      "reason": "Planned timeline feature in a9c4f76. No separate ordinary repair established at task level."
+    },
+    {
+      "id": "screen-1a60f27",
+      "phase": "baseline",
+      "eligibility": "excluded",
+      "reason": "Planned verification feature in 1a60f27. No separate ordinary repair established at task level."
+    },
+    {
+      "id": "screen-4cdff74",
+      "phase": "baseline",
+      "eligibility": "excluded",
+      "reason": "Planned guided review feature in 4cdff74. No separate ordinary repair established at task level."
+    },
+    {
+      "id": "screen-e02f00f",
+      "phase": "baseline",
+      "eligibility": "excluded",
+      "reason": "Planned radar feature in e02f00f. No separate ordinary repair established at task level."
+    },
+    {
+      "id": "screen-a89770a",
+      "phase": "baseline",
+      "eligibility": "excluded",
+      "reason": "Planned discovery feature in a89770a. No separate ordinary repair established at task level."
+    },
+    {
+      "id": "screen-2a93026",
+      "phase": "baseline",
+      "eligibility": "excluded",
+      "reason": "2a93026 was a deliberate test-first repair pilot. Follow separately as Practice Case 001."
+    },
+    {
+      "id": "screen-716d8e9",
+      "phase": "baseline",
+      "eligibility": "excluded",
+      "reason": "Planned check attribution feature in 716d8e9. No separate ordinary repair established at task level."
+    },
+    {
+      "id": "screen-537c32c",
+      "phase": "baseline",
+      "eligibility": "excluded",
+      "reason": "Planned first review feature in 537c32c. No separate ordinary repair established at task level."
+    },
+    {
+      "id": "screen-cce3775",
+      "phase": "baseline",
+      "eligibility": "excluded",
+      "reason": "Planned personal review feature in cce3775. No separate ordinary repair established at task level."
+    },
+    {
+      "id": "screen-b9d93cd",
+      "phase": "baseline",
+      "eligibility": "excluded",
+      "reason": "Planned return comparison feature in b9d93cd. No separate ordinary repair established at task level."
+    }
+  ]
+}

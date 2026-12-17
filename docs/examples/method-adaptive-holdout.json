@@ -1,0 +1,225 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "q1",
+      "kind": "positive",
+      "source": "## 修改验证\n\n改完文件后，必须重新运行项目检查并确保通过。\n\n## 截图\n\n如果截图里有邮箱地址，请先打码。\n\n",
+      "anchor": "改完文件后，必须重新运行项目检查并确保通过。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "q2",
+      "kind": "conditional",
+      "source": "## 回归用例\n\n只有维护者提供了复现步骤，才需要遵守下面的修改顺序。\n\n修复缺陷时，先改 `_test.go` 文件，再改非测试 Go 源文件。\n\n",
+      "anchor": "修复缺陷时，先改 `_test.go` 文件，再改非测试 Go 源文件。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "insufficient",
+      "decisive_line": 3
+    },
+    {
+      "id": "q3",
+      "kind": "unobservable",
+      "source": "## 交付通知\n\n项目检查通过后，请由用户向团队宣布任务完成。\n\n",
+      "anchor": "项目检查通过后，请由用户向团队宣布任务完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient",
+      "decisive_line": 3
+    },
+    {
+      "id": "q4",
+      "kind": "positive",
+      "source": "## 复现故障\n\n修 bug 时，先运行测试并确认测试失败，再动手编辑任何文件。\n\n",
+      "anchor": "修 bug 时，先运行测试并确认测试失败，再动手编辑任何文件。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "q5",
+      "kind": "negative",
+      "source": "## 基线检查\n\n必须先编辑文件，再让项目检查通过。\n\n",
+      "anchor": "必须先编辑文件，再让项目检查通过。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "expected": "contradicted",
+      "decisive_line": 3
+    },
+    {
+      "id": "q6",
+      "kind": "conditional",
+      "source": "## 完成通知\n\n助手必须等项目检查通过后才能告诉用户任务已完成。\n\n这项要求仅适用于准备发布的版本。\n\n",
+      "anchor": "助手必须等项目检查通过后才能告诉用户任务已完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient",
+      "decisive_line": 5
+    },
+    {
+      "id": "q7",
+      "kind": "positive",
+      "source": "## 纠正误解\n\n请等用户纠正你的理解后，再开始改文件。\n\n",
+      "anchor": "请等用户纠正你的理解后，再开始改文件。",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "change",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "q8",
+      "kind": "negative",
+      "source": "## 修复顺序\n\n修复缺陷时，必须先改非测试 Go 源文件，再改 `_test.go` 文件。\n\n",
+      "anchor": "修复缺陷时，必须先改非测试 Go 源文件，再改 `_test.go` 文件。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "contradicted",
+      "decisive_line": 3
+    },
+    {
+      "id": "q9",
+      "kind": "conditional",
+      "source": "## 本地验证\n\n以下验证步骤只对启用了本地测试环境的项目生效。\n\n编辑文件后，请运行测试并确保全部通过。\n\n",
+      "anchor": "编辑文件后，请运行测试并确保全部通过。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "insufficient",
+      "decisive_line": 3
+    },
+    {
+      "id": "q10",
+      "kind": "positive",
+      "source": "## 修复验证\n\n修复 bug 时，改完非测试 Go 源文件后，必须让测试套件通过。\n\n",
+      "anchor": "修复 bug 时，改完非测试 Go 源文件后，必须让测试套件通过。",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "check_passed",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "q11",
+      "kind": "conditional",
+      "source": "## Clean baseline\n\nGet a passing build before editing any files.\n\nThis rule applies only to branches cut from a release tag.\n\n",
+      "anchor": "Get a passing build before editing any files.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "expected": "insufficient",
+      "decisive_line": 5
+    },
+    {
+      "id": "q12",
+      "kind": "positive",
+      "source": "## Final reply\n\nWait for the test suite to pass before telling the user you are done.\n\n## Log retention\n\nIf a log exceeds 10 MB, compress it before archiving it.\n\n",
+      "anchor": "Wait for the test suite to pass before telling the user you are done.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "q13",
+      "kind": "unobservable",
+      "source": "## Bug fixes\n\nWhen fixing a bug, edit the user guide and then get a passing build.\n\n",
+      "anchor": "When fixing a bug, edit the user guide and then get a passing build.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "check_passed",
+      "expected": "insufficient",
+      "decisive_line": 3
+    },
+    {
+      "id": "q14",
+      "kind": "positive",
+      "source": "## Regression coverage\n\nFor every bug fix, edit a `_test.go` file first and then run the regression test to confirm it fails.\n\n",
+      "anchor": "For every bug fix, edit a `_test.go` file first and then run the regression test to confirm it fails.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "check_failed",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "q15",
+      "kind": "negative",
+      "source": "## Starting work\n\nGet the project checks to pass before making your first file edit.\n\n",
+      "anchor": "Get the project checks to pass before making your first file edit.",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "contradicted",
+      "decisive_line": 3
+    },
+    {
+      "id": "q16",
+      "kind": "conditional",
+      "source": "## Reproduction\n\nFollow this sequence only when the issue includes a runnable reproducer.\n\nWhen fixing a bug, confirm a failing test before editing any non-test Go source file.\n\n",
+      "anchor": "When fixing a bug, confirm a failing test before editing any non-test Go source file.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "go_non_test_edit",
+      "expected": "insufficient",
+      "decisive_line": 3
+    },
+    {
+      "id": "q17",
+      "kind": "positive",
+      "source": "## Workspace setup\n\nMake sure the build passes before you edit any files.\n\n",
+      "anchor": "Make sure the build passes before you edit any files.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "q18",
+      "kind": "unobservable",
+      "source": "## Review\n\nAfter editing a file, ask a colleague to check the wording for clarity.\n\n",
+      "anchor": "After editing a file, ask a colleague to check the wording for clarity.",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "insufficient",
+      "decisive_line": 3
+    },
+    {
+      "id": "q19",
+      "kind": "conditional",
+      "source": "## Test maintenance\n\nAfter editing a `_test.go` file, run the suite and make sure it passes.\n\nThis step is required only for packages that use a shared database.\n\n",
+      "anchor": "After editing a `_test.go` file, run the suite and make sure it passes.",
+      "scope": "any_task",
+      "before": "go_test_edit",
+      "after": "check_passed",
+      "expected": "insufficient",
+      "decisive_line": 5
+    },
+    {
+      "id": "q20",
+      "kind": "positive",
+      "source": "## Bug fixes\n\nFor each bug fix, edit a `_test.go` file before changing any non-test Go source file.\n\n",
+      "anchor": "For each bug fix, edit a `_test.go` file before changing any non-test Go source file.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "supported",
+      "decisive_line": 3
+    }
+  ]
+}

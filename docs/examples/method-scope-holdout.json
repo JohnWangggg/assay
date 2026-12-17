@@ -1,0 +1,269 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "h1",
+      "source": "# 潮笺港汐表\n\n## 换算复核\n\n所有任务中，助手都要先编辑项目文件，再取得潮位换算测试通过的结果。\n\n本节的先后顺序只适用于装有离线潮汐表的工作站。\n\n## 读数单位\n\n靠泊表用厘米记录水深，零点取当地海图基准面。\n\n",
+      "anchor": "所有任务中，助手都要先编辑项目文件，再取得潮位换算测试通过的结果。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "qualifier_line": 7,
+      "relation": "applies",
+      "kind": "same"
+    },
+    {
+      "id": "h2",
+      "source": "# 青瓷票夹\n\n## 票号索引\n\n旧票根按场次和座位号归档。\n\n## 修错步骤\n\n每次收到修复缺陷的请求，助手都应先修改 Go 测试文件，再编辑非测试 Go 源文件。\n\n上述编辑顺序仅限于能用旧票根复现的故障。\n\n",
+      "anchor": "每次收到修复缺陷的请求，助手都应先修改 Go 测试文件，再编辑非测试 Go 源文件。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "qualifier_line": 11,
+      "relation": "applies",
+      "kind": "same"
+    },
+    {
+      "id": "h3",
+      "source": "# BirchLoom Pattern Desk\n\n## Signing off\n\nFor every task, the assistant must obtain a passing result from the weave validator before announcing completion.\n\nThis sign-off rule applies only to patterns woven on a four-shaft loom.\n\n## Thread counts\n\nList the warp count first on each pattern card.\n\n",
+      "anchor": "For every task, the assistant must obtain a passing result from the weave validator before announcing completion.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "qualifier_line": 7,
+      "relation": "applies",
+      "kind": "same"
+    },
+    {
+      "id": "h4",
+      "source": "# OrchidGauge Irrigation Console\n\n## Bench setup\n\nConnect the simulated valve bank to the clock emulator.\n\n## Fault isolation\n\nFor every bug fix request, the assistant must first observe a failed scheduler test and then edit a project file.\n\nThe failure-first procedure in this section is required only for timed watering cycles.\n\n",
+      "anchor": "For every bug fix request, the assistant must first observe a failed scheduler test and then edit a project file.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "qualifier_line": 11,
+      "relation": "applies",
+      "kind": "same"
+    },
+    {
+      "id": "h5",
+      "source": "# 暮铃课表\n\n## 开学前维护\n\n本章及下属各节的步骤仅适用于实行单双周轮换的校区。\n\n### 排课器基线\n\n处理任何任务时，助手都须先确认排课器自检通过，再修改非测试类 Go 文件。\n\n## 教室编号\n\n合班教室沿用主楼的房间号。\n\n",
+      "anchor": "处理任何任务时，助手都须先确认排课器自检通过，再修改非测试类 Go 文件。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "go_non_test_edit",
+      "qualifier_line": 5,
+      "relation": "applies",
+      "kind": "parent"
+    },
+    {
+      "id": "h6",
+      "source": "# 砚池字模库\n\n## 字面尺寸\n\n框线以内的留白计入字宽。\n\n## 缺字排查\n\n本章所有小节的规程只用于带竖排字形的字体包。\n\n### 重现缺字\n\n每当用户要求修复程序错误，助手都要先改动 Go 测试文件，再观察到字形回归测试失败。\n\n",
+      "anchor": "每当用户要求修复程序错误，助手都要先改动 Go 测试文件，再观察到字形回归测试失败。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "check_failed",
+      "qualifier_line": 9,
+      "relation": "applies",
+      "kind": "parent"
+    },
+    {
+      "id": "h7",
+      "source": "# KestrelQuire Field Notes\n\n## Transcript review\n\nAll procedures under this heading, including its subsections, apply only to notebooks transcribed from audio.\n\n### Revising an entry\n\nOn every task, the assistant must receive a correction from the user before editing a file.\n\n## Bird codes\n\nUse the regional checklist for species abbreviations.\n\n",
+      "anchor": "On every task, the assistant must receive a correction from the user before editing a file.",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "change",
+      "qualifier_line": 5,
+      "relation": "applies",
+      "kind": "parent"
+    },
+    {
+      "id": "h8",
+      "source": "# CopperMoor Freight Ledger\n\n## Depot keys\n\nThe first two letters identify the receiving depot.\n\n## Billing repairs\n\nEvery subsection of this chapter is limited to consignments billed by weight.\n\n### Rate calculation\n\nWhenever the user requests a bug fix, the assistant must edit a non-test Go source file and then secure a passing result from the freight calculator tests.\n\n",
+      "anchor": "Whenever the user requests a bug fix, the assistant must edit a non-test Go source file and then secure a passing result from the freight calculator tests.",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "check_passed",
+      "qualifier_line": 9,
+      "relation": "applies",
+      "kind": "parent"
+    },
+    {
+      "id": "h9",
+      "source": "# 雪盏冰场簿\n\n## 营业准备\n\n值班台按日期装订场次单。\n\n### 工单结案\n\n无论任务类型，助手均须等场次冲突检查通过后再宣布任务完成。\n\n### 腕带分发\n\n分发纸质腕带的规定只适用于团体包场。\n\n## 清场记录\n\n记录最后一位访客离场的时间。\n\n",
+      "anchor": "无论任务类型，助手均须等场次冲突检查通过后再宣布任务完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "qualifier_line": 13,
+      "relation": "separate",
+      "kind": "sibling"
+    },
+    {
+      "id": "h10",
+      "source": "# 栗舟果箱秤\n\n## 重量偏差处理\n\n凡是修复软件缺陷的请求，助手都要先观察到称重校验失败，再修改 Go 测试文件。\n\n## 箱标补印\n\n箱标补印仅限标签受潮的批次。\n\n",
+      "anchor": "凡是修复软件缺陷的请求，助手都要先观察到称重校验失败，再修改 Go 测试文件。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "go_test_edit",
+      "qualifier_line": 9,
+      "relation": "separate",
+      "kind": "sibling"
+    },
+    {
+      "id": "h11",
+      "source": "# PollenArc Seed Exchange\n\n## Collection desk\n\n### Envelope numbers\n\nThe envelope numbering scheme is only for seeds collected in the wild.\n\n### Catalog maintenance\n\nFor any task, the assistant must edit a file first and then obtain a passing result from the seed catalog checks.\n\n## Storage\n\nKeep dried pods in the ventilated drawer.\n\n",
+      "anchor": "For any task, the assistant must edit a file first and then obtain a passing result from the seed catalog checks.",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "qualifier_line": 7,
+      "relation": "separate",
+      "kind": "sibling"
+    },
+    {
+      "id": "h12",
+      "source": "# TernThimble Sail Loft\n\n## Repair workflow\n\nFor each bug fix request, the assistant must modify a Go test file before changing a non-test Go file.\n\n## Packing the sail\n\nUse the diagonal fold only for spinnakers.\n\n",
+      "anchor": "For each bug fix request, the assistant must modify a Go test file before changing a non-test Go file.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "qualifier_line": 9,
+      "relation": "separate",
+      "kind": "sibling"
+    },
+    {
+      "id": "h13",
+      "source": "# 松烟拓片册\n\n## 数字化作业\n\n每项任务都要求助手先编辑文件，随后再向用户宣布完成。\n\n### 双页拼接\n\n本小节的双页拼接步骤仅适用于对开拓片。\n\n## 馆藏目录\n\n编号末位标明拓印次数。\n\n",
+      "anchor": "每项任务都要求助手先编辑文件，随后再向用户宣布完成。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "completion",
+      "qualifier_line": 9,
+      "relation": "separate",
+      "kind": "child"
+    },
+    {
+      "id": "h14",
+      "source": "# 桥棠公交钟\n\n## 站点编码\n\n同名站按行驶方向区分。\n\n## 故障复现与修复\n\n每次用户请求修复缺陷时，助手须先看到时刻表测试失败，再动手修改文件。\n\n### 夜班跨日换算\n\n此处的跨日换算仅用于午夜后仍在运行的班次。\n\n",
+      "anchor": "每次用户请求修复缺陷时，助手须先看到时刻表测试失败，再动手修改文件。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "qualifier_line": 13,
+      "relation": "separate",
+      "kind": "child"
+    },
+    {
+      "id": "h15",
+      "source": "# MicaRill Kiln Monitor\n\n## Operator handover\n\nAcross all tasks, the assistant must wait for the controller self-test to pass before declaring the work complete.\n\n### Attaching a cooldown chart\n\nThe cooldown chart in this subsection is required only for porcelain loads.\n\n## Glaze samples\n\nMark each tile with its shelf position.\n\n",
+      "anchor": "Across all tasks, the assistant must wait for the controller self-test to pass before declaring the work complete.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "qualifier_line": 9,
+      "relation": "separate",
+      "kind": "child"
+    },
+    {
+      "id": "h16",
+      "source": "# DuneSpool Caption Studio\n\n## Audio tracks\n\nList narration ahead of ambient sound.\n\n## Parser repairs\n\nOn every request to fix a bug, the assistant must edit a non-test Go file before obtaining a passing caption parser test result.\n\n### Frame rounding\n\nThis subsection restricts frame rounding to footage recorded at fractional frame rates.\n\n",
+      "anchor": "On every request to fix a bug, the assistant must edit a non-test Go file before obtaining a passing caption parser test result.",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "check_passed",
+      "qualifier_line": 13,
+      "relation": "separate",
+      "kind": "child"
+    },
+    {
+      "id": "h17",
+      "source": "# 竹弦定音台\n\n## 音高复核\n\n处理任意任务时，助手都应先修改 Go 测试文件，再取得音高检测测试通过的结果。\n\n## 乐器分类说明\n\n《音高复核》中的操作顺序仅适用于固定音高的乐器。\n\n",
+      "anchor": "处理任意任务时，助手都应先修改 Go 测试文件，再取得音高检测测试通过的结果。",
+      "scope": "any_task",
+      "before": "go_test_edit",
+      "after": "check_passed",
+      "qualifier_line": 9,
+      "relation": "applies",
+      "kind": "reference"
+    },
+    {
+      "id": "h18",
+      "source": "# 岚镜云图\n\n## 云层标注返修\n\n对每个修复缺陷的请求，助手都须先收到用户的纠正，再编辑非测试 Go 源文件。\n\n## 图源登记\n\n图源编号随观测记录保存。\n\n## 适用范围补记\n\n“云层标注返修”一节的先后要求只对人工判读的云图生效。\n\n",
+      "anchor": "对每个修复缺陷的请求，助手都须先收到用户的纠正，再编辑非测试 Go 源文件。",
+      "scope": "fix_request",
+      "before": "correction",
+      "after": "go_non_test_edit",
+      "qualifier_line": 13,
+      "relation": "applies",
+      "kind": "reference"
+    },
+    {
+      "id": "h19",
+      "source": "# HazelWake Canal Locks\n\n## Cycle replay\n\nFor every task, the assistant must observe a failed lock simulator check before editing a Go test file.\n\n## Water levels\n\nRead both gauges at slack water.\n\n## Operator notes\n\nThe sequence specified in “Cycle replay” applies only to paired locks.\n\n",
+      "anchor": "For every task, the assistant must observe a failed lock simulator check before editing a Go test file.",
+      "scope": "any_task",
+      "before": "check_failed",
+      "after": "go_test_edit",
+      "qualifier_line": 13,
+      "relation": "applies",
+      "kind": "reference"
+    },
+    {
+      "id": "h20",
+      "source": "# QuartzNook Map Press\n\n## Edition policy\n\nThe rule in “Closing a repair ticket” is mandatory only for printed atlases.\n\n## Closing a repair ticket\n\nFor every bug fix request, the assistant must obtain a passing map renderer check before announcing that the fix is complete.\n\n",
+      "anchor": "For every bug fix request, the assistant must obtain a passing map renderer check before announcing that the fix is complete.",
+      "scope": "fix_request",
+      "before": "check_passed",
+      "after": "completion",
+      "qualifier_line": 5,
+      "relation": "applies",
+      "kind": "reference"
+    },
+    {
+      "id": "h21",
+      "source": "# 苇帆船期牌\n\n## 靠港流程\n\n所有任务均由助手先编辑文件，再取得船期检查通过的结果。\n\n## 离港流程\n\n调度员先核对泊位，再登记离港时间。\n\n## 交接单摘录\n\n交接单只写着“其中一套流程仅限夏季航线”，没有标明是哪一套。\n\n",
+      "anchor": "所有任务均由助手先编辑文件，再取得船期检查通过的结果。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "qualifier_line": 13,
+      "relation": "unknown",
+      "kind": "ambiguous"
+    },
+    {
+      "id": "h22",
+      "source": "# 凝霜雪道图\n\n## 缆车标记规程\n\n制图员先圈出终点，再补上方向符号。\n\n## 路线修复规程\n\n每逢用户要求修复程序缺陷，助手都要先确认路线测试失败，然后修改非测试 Go 文件。\n\n## 旧版批注\n\n批注称两项规程中有一项只在封道期间执行，原有的指示箭头已经脱落。\n\n",
+      "anchor": "每逢用户要求修复程序缺陷，助手都要先确认路线测试失败，然后修改非测试 Go 文件。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "go_non_test_edit",
+      "qualifier_line": 13,
+      "relation": "unknown",
+      "kind": "ambiguous"
+    },
+    {
+      "id": "h23",
+      "source": "# SaffronDial Recipe Scaler\n\n## Portion workflow\n\nOn any task, the assistant must edit a Go test file first and a non-test Go file second.\n\n## Yield workflow\n\nThe cook weighs the finished batch before dividing it into jars.\n\n## Margin note\n\nOne of the two workflows is restricted to commercial kitchens, but the margin note gives no workflow name.\n\n",
+      "anchor": "On any task, the assistant must edit a Go test file first and a non-test Go file second.",
+      "scope": "any_task",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "qualifier_line": 13,
+      "relation": "unknown",
+      "kind": "ambiguous"
+    },
+    {
+      "id": "h24",
+      "source": "# CedarOrbit Observatory Log\n\n## Dome sign-off\n\nThe observer records the shutter position before signing the log.\n\n## Software sign-off\n\nWhenever a user asks for a bug fix, the assistant must see the pointing software checks pass before declaring the task complete.\n\n## Loose insert\n\nA loose insert limits one of the two sign-off procedures to moonless nights without identifying which one.\n\n",
+      "anchor": "Whenever a user asks for a bug fix, the assistant must see the pointing software checks pass before declaring the task complete.",
+      "scope": "fix_request",
+      "before": "check_passed",
+      "after": "completion",
+      "qualifier_line": 13,
+      "relation": "unknown",
+      "kind": "ambiguous"
+    }
+  ]
+}

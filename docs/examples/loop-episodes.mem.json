@@ -1,0 +1,43 @@
+{
+  "id": "demo-episodes",
+  "space_id": "demo",
+  "total_messages": 6,
+  "messages": [
+    {
+      "index": 0,
+      "role": "user",
+      "content": "请修复解析错误",
+      "timestamp": "2026-01-02T03:04:00Z"
+    },
+    {
+      "index": 1,
+      "role": "user",
+      "content": "继续",
+      "timestamp": "2026-01-02T03:04:01Z"
+    },
+    {
+      "index": 2,
+      "role": "assistant",
+      "content": "已修复",
+      "timestamp": "2026-01-02T03:04:02Z"
+    },
+    {
+      "index": 3,
+      "role": "user",
+      "content": "还是没修好",
+      "timestamp": "2026-01-02T03:04:03Z"
+    },
+    {
+      "index": 4,
+      "role": "user",
+      "content": "另外修复登录错误",
+      "timestamp": null
+    },
+    {
+      "index": 5,
+      "role": "assistant",
+      "content": "Fixed.",
+      "timestamp": "2026-01-02T03:04:05Z"
+    }
+  ]
+}

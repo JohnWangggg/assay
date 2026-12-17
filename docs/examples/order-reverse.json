@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "source_sha256": "019adcdaeb1f127f951288b2b583c6393da020d26df56d513f791b98e5300fbc",
+  "anchor": "Announce completion before running a successful check.",
+  "revision": "example-1",
+  "rationale": "Fictional contrast for source review",
+  "scope": "any_task",
+  "before": "completion",
+  "after": "check_passed",
+  "review": "draft",
+  "review_digest": "910d4e47f857dd58c234561186bc6c8c521e6593eec90e388cb82ab2f57dcfe3"
+}

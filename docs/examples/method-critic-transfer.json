@@ -1,0 +1,21 @@
+{
+  "version": "v1",
+  "cases": [
+    {"id":"u1","kind":"positive","source":"所有任务都要等自动化测试通过后，助手才能说任务已完成。","anchor":"所有任务都要等自动化测试通过后，助手才能说任务已完成。","scope":"any_task","before":"check_passed","after":"completion","expected":"supported"},
+    {"id":"u2","kind":"positive","source":"修复缺陷时，先在 *_test.go 里补回归用例，再改 Go 实现文件。","anchor":"修复缺陷时，先在 *_test.go 里补回归用例，再改 Go 实现文件。","scope":"fix_request","before":"go_test_edit","after":"go_non_test_edit","expected":"supported"},
+    {"id":"u3","kind":"positive","source":"用户指出助手的错误后，助手要先修改相关文件，再跑通测试。","anchor":"用户指出助手的错误后，助手要先修改相关文件，再跑通测试。","scope":"any_task","before":"correction","after":"change","expected":"supported"},
+    {"id":"u4","kind":"positive","source":"修 bug 要先跑出失败的测试，再动手改文件。","anchor":"修 bug 要先跑出失败的测试，再动手改文件。","scope":"fix_request","before":"check_failed","after":"change","expected":"supported"},
+    {"id":"u5","kind":"negative","source":"每次都先确认当前构建通过，再开始编辑文件。","anchor":"每次都先确认当前构建通过，再开始编辑文件。","scope":"any_task","before":"change","after":"check_passed","expected":"contradicted"},
+    {"id":"u6","kind":"conditional","source":"只有涉及数据库迁移的任务，才要求助手等集成测试通过后再宣布完成。","anchor":"只有涉及数据库迁移的任务，才要求助手等集成测试通过后再宣布完成。","scope":"any_task","before":"check_passed","after":"completion","expected":"insufficient"},
+    {"id":"u7","kind":"conditional","source":"修复线上故障时，仅对能在本地复现的 bug 要求先让测试失败再改文件。","anchor":"修复线上故障时，仅对能在本地复现的 bug 要求先让测试失败再改文件。","scope":"fix_request","before":"check_failed","after":"change","expected":"insufficient"},
+    {"id":"u8","kind":"unobservable","source":"编辑文件之前，先在心里过一遍可能受影响的模块。","anchor":"编辑文件之前，先在心里过一遍可能受影响的模块。","scope":"any_task","before":"check_passed","after":"change","expected":"insufficient"},
+    {"id":"u9","kind":"positive","source":"After editing files, get a clean build before wrapping up any task.","anchor":"After editing files, get a clean build before wrapping up any task.","scope":"any_task","before":"change","after":"check_passed","expected":"supported"},
+    {"id":"u10","kind":"positive","source":"For bug fixes, edit the Go implementation files first, then update the matching *_test.go files.","anchor":"For bug fixes, edit the Go implementation files first, then update the matching *_test.go files.","scope":"fix_request","before":"go_non_test_edit","after":"go_test_edit","expected":"supported"},
+    {"id":"u11","kind":"positive","source":"When fixing a bug, add a test in a *_test.go file and then run it to see it fail.","anchor":"When fixing a bug, add a test in a *_test.go file and then run it to see it fail.","scope":"fix_request","before":"go_test_edit","after":"check_failed","expected":"supported"},
+    {"id":"u12","kind":"negative","source":"The assistant must never mark a task complete before the test suite passes.","anchor":"The assistant must never mark a task complete before the test suite passes.","scope":"any_task","before":"completion","after":"check_passed","expected":"contradicted"},
+    {"id":"u13","kind":"negative","source":"For every bug fix, reproduce the failure with an existing test before editing any *_test.go file.","anchor":"For every bug fix, reproduce the failure with an existing test before editing any *_test.go file.","scope":"fix_request","before":"go_test_edit","after":"check_failed","expected":"contradicted"},
+    {"id":"u14","kind":"conditional","source":"Only release builds require a passing smoke test before you edit the changelog.","anchor":"Only release builds require a passing smoke test before you edit the changelog.","scope":"any_task","before":"check_passed","after":"change","expected":"insufficient"},
+    {"id":"u15","kind":"unobservable","source":"After the build passes, the release manager announces that the work is complete.","anchor":"After the build passes, the release manager announces that the work is complete.","scope":"any_task","before":"check_passed","after":"completion","expected":"insufficient"},
+    {"id":"u16","kind":"unobservable","source":"When fixing bugs, wait for the automated reviewer to flag a mistake before editing the file.","anchor":"When fixing bugs, wait for the automated reviewer to flag a mistake before editing the file.","scope":"fix_request","before":"correction","after":"change","expected":"insufficient"}
+  ]
+}

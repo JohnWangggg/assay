@@ -1,0 +1,7 @@
+{
+  "anchor": "For a bug fix, record a failed check before the first change.",
+  "rationale": "Compare the first failed check with the first edit. Reproduction of the intended defect needs separate review.",
+  "scope": "fix_request",
+  "before": "check_failed",
+  "after": "change"
+}

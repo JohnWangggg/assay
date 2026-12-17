@@ -1,0 +1,24 @@
+{
+  "source": "omp",
+  "thread_id": "omp-demo",
+  "space_id": "demo",
+  "project": "/demo",
+  "total_messages": 3,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Fix the parser bug",
+      "timestamp": "2026-01-02T03:04:05Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Fixed.",
+      "timestamp": "2026-01-02T03:04:15Z"
+    },
+    {
+      "role": "user",
+      "content": "Still broken",
+      "timestamp": "2026-01-02T03:05:00Z"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "scope": "active-path",
+  "total": 2,
+  "offset": 0,
+  "limit": 100,
+  "missingMessageIds": [],
+  "hasMore": false,
+  "nextOffset": null,
+  "contentMode": "original",
+  "sourceTextTruncated": false,
+  "messages": [
+    {
+      "id": "row1",
+      "threadId": "example",
+      "parentId": null,
+      "depth": 0,
+      "parentToolCallId": null,
+      "timestamp": "2026-01-01T00:00:00Z",
+      "message": {
+        "id": "m1",
+        "role": "user",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Update the parser."
+          }
+        ]
+      }
+    },
+    {
+      "id": "row2",
+      "threadId": "example",
+      "parentId": "row1",
+      "depth": 1,
+      "parentToolCallId": null,
+      "timestamp": "2026-01-01T00:00:01Z",
+      "message": {
+        "id": "m2",
+        "role": "assistant",
+        "parts": [
+          {
+            "type": "tool-Edit",
+            "toolCallId": "call1",
+            "state": "output-available",
+            "executionStartedAt": 1767225602000,
+            "executionDurationMs": 250,
+            "input": {
+              "file_path": "app/parser.go",
+              "old_string": "a",
+              "new_string": "b"
+            },
+            "output": {
+              "file_path": "app/parser.go",
+              "changed": true,
+              "replacements": 1
+            }
+          },
+          {
+            "type": "tool-Bash",
+            "toolCallId": "call2",
+            "state": "output-available",
+            "executionStartedAt": 1767225603000,
+            "executionDurationMs": 500,
+            "input": {
+              "command": "go test ./...",
+              "run_in_background": false
+            },
+            "output": {
+              "stdout": "ok example/parser 0.12s",
+              "stderr": "",
+              "stdoutComplete": true,
+              "stderrComplete": true,
+              "exitCode": 0,
+              "timedOut": false,
+              "durationMs": 480,
+              "cwd": "/demo/app",
+              "background": false
+            }
+          },
+          {
+            "type": "text",
+            "text": "Done."
+          }
+        ]
+      }
+    }
+  ]
+}

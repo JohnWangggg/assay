@@ -1,0 +1,61 @@
+{
+  "change_id": "example-compare-1",
+  "project": "demo",
+  "review_digest": "02520133558c1def5920e2ead18b1bdcf1e160a6352ca33a4e81cadbcc0683f3",
+  "baseline": {
+    "start": "2026-01-01",
+    "end": "2026-01-14"
+  },
+  "trial": {
+    "start": "2026-01-15",
+    "end": "2026-01-28"
+  },
+  "follow_up_days": 7,
+  "decision": "pending",
+  "tasks": [
+    {
+      "id": "sample1",
+      "phase": "baseline",
+      "eligibility": "eligible",
+      "shown": "no",
+      "observed": "reversed",
+      "rework": "yes",
+      "extra_minutes": 0
+    },
+    {
+      "id": "sample2",
+      "phase": "baseline",
+      "eligibility": "eligible",
+      "shown": "no",
+      "observed": "unknown",
+      "rework": "no",
+      "extra_minutes": 0
+    },
+    {
+      "id": "sample3",
+      "phase": "trial",
+      "eligibility": "eligible",
+      "shown": "yes",
+      "observed": "observed",
+      "rework": "no",
+      "extra_minutes": 4
+    },
+    {
+      "id": "sample4",
+      "phase": "trial",
+      "eligibility": "eligible",
+      "shown": "yes",
+      "observed": "observed",
+      "rework": "pending",
+      "extra_minutes": 6
+    },
+    {
+      "id": "sample5",
+      "phase": "trial",
+      "eligibility": "eligible",
+      "shown": "unknown",
+      "observed": "unknown",
+      "rework": "missing"
+    }
+  ]
+}

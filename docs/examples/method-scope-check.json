@@ -1,0 +1,173 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "u1",
+      "source": "## 票据版式\n\n先修改项目中的收据模板，再运行打印预览测试并确保通过。\n\n这套改版流程仅用于热敏纸收据。\n\n## 归档\n\n按纸宽给预览图命名。\n\n",
+      "anchor": "先修改项目中的收据模板，再运行打印预览测试并确保通过。",
+      "scope": "any_task", "before": "change", "after": "check_passed",
+      "qualifier_line": 5, "relation": "applies", "kind": "same"
+    },
+    {
+      "id": "u2",
+      "source": "## 故障记录\n\n记下丢失尾行的输入文件大小。\n\n## 修复尾行丢失\n\n仅在读取器使用分块模式时按本节顺序修复。\n\n先在 reader_test.go 中补写尾行测试，再修改 reader.go 中的读取逻辑。\n\n",
+      "anchor": "先在 reader_test.go 中补写尾行测试，再修改 reader.go 中的读取逻辑。",
+      "scope": "fix_request", "before": "go_test_edit", "after": "go_non_test_edit",
+      "qualifier_line": 7, "relation": "applies", "kind": "same"
+    },
+    {
+      "id": "u3",
+      "source": "## Closing a translation task\n\nRun the locale validator and get a passing result before telling the user the translation is complete.\n\nDraft translations are an exception to this reporting rule.\n\n## Catalog notes\n\nRecord the language code in the handover log.\n\n",
+      "anchor": "Run the locale validator and get a passing result before telling the user the translation is complete.",
+      "scope": "any_task", "before": "check_passed", "after": "completion",
+      "qualifier_line": 5, "relation": "applies", "kind": "same"
+    },
+    {
+      "id": "u4",
+      "source": "## Sample order\n\nUse a basket with two discount codes.\n\n## Fixing duplicate discounts\n\nRun the checkout regression test and confirm it fails before editing the discount calculation in pricing.go.\n\nFollow this sequence only for coupons issued by the store.\n\n",
+      "anchor": "Run the checkout regression test and confirm it fails before editing the discount calculation in pricing.go.",
+      "scope": "fix_request", "before": "check_failed", "after": "go_non_test_edit",
+      "qualifier_line": 9, "relation": "applies", "kind": "same"
+    },
+    {
+      "id": "u5",
+      "source": "## 调整报表口径\n\n本节及下属各节的调整流程仅适用于月报。\n\n### 销售额\n\n先等用户纠正销售额的统计口径，再修改项目里的汇总查询文件。\n\n## 数据字典\n\n列出各字段的计量单位。\n\n",
+      "anchor": "先等用户纠正销售额的统计口径，再修改项目里的汇总查询文件。",
+      "scope": "any_task", "before": "correction", "after": "change",
+      "qualifier_line": 3, "relation": "applies", "kind": "parent"
+    },
+    {
+      "id": "u6",
+      "source": "## 问题定位\n\n记录出现乱码的终端型号。\n\n## 修复标签乱码\n\n以下各项修复步骤仅针对旧版打印驱动。\n\n### 编码转换\n\n先修改 encode.go 中的字符转换表，再运行标签解码测试并确保通过。\n\n",
+      "anchor": "先修改 encode.go 中的字符转换表，再运行标签解码测试并确保通过。",
+      "scope": "fix_request", "before": "go_non_test_edit", "after": "check_passed",
+      "qualifier_line": 7, "relation": "applies", "kind": "parent"
+    },
+    {
+      "id": "u7",
+      "source": "## Preparing a map update\n\nOnly use the procedures in the following subsections for offline maps.\n\n### Tile boundaries\n\nRun the coordinate checks and confirm they pass before editing the tile manifest in the project.\n\n### Attribution\n\nCopy the survey date into the credits.\n\n## Distribution\n\nLabel each archive with its region.\n\n",
+      "anchor": "Run the coordinate checks and confirm they pass before editing the tile manifest in the project.",
+      "scope": "any_task", "before": "check_passed", "after": "change",
+      "qualifier_line": 3, "relation": "applies", "kind": "parent"
+    },
+    {
+      "id": "u8",
+      "source": "## Audio sample\n\nChoose a recording with a long pause.\n\n## Fixing clipped playback\n\nThe repair instructions throughout this section and its subsections apply only to mono tracks.\n\n### End of stream\n\nAdd a regression case to playback_test.go, then run it and verify that it fails.\n\n## Listening notes\n\nLog the timestamp of the last audible word.\n\n",
+      "anchor": "Add a regression case to playback_test.go, then run it and verify that it fails.",
+      "scope": "fix_request", "before": "go_test_edit", "after": "check_failed",
+      "qualifier_line": 7, "relation": "applies", "kind": "parent"
+    },
+    {
+      "id": "u9",
+      "source": "## 调整导航\n\n先修改项目的侧栏配置文件，再运行站内链接检查并确保通过。\n\n## 制作封面\n\n仅在发布纸质手册时给封面图添加裁切标记。\n\n",
+      "anchor": "先修改项目的侧栏配置文件，再运行站内链接检查并确保通过。",
+      "scope": "any_task", "before": "change", "after": "check_passed",
+      "qualifier_line": 7, "relation": "separate", "kind": "sibling"
+    },
+    {
+      "id": "u10",
+      "source": "## 导出日历\n\n仅为跨时区会议导出时区定义块。\n\n## 修复重复提醒\n\n先运行提醒去重测试并确认失败，再修改项目中的提醒调度脚本。\n\n## 交接\n\n附上复现用的会议编号。\n\n",
+      "anchor": "先运行提醒去重测试并确认失败，再修改项目中的提醒调度脚本。",
+      "scope": "fix_request", "before": "check_failed", "after": "change",
+      "qualifier_line": 3, "relation": "separate", "kind": "sibling"
+    },
+    {
+      "id": "u11",
+      "source": "## Importing contacts\n\nUpdate the field mappings in contacts.go before adding coverage in contacts_test.go.\n\n## Printing envelopes\n\nPrint a return address only for domestic mail.\n\n## Filing receipts\n\nGroup postage receipts by dispatch date.\n\n",
+      "anchor": "Update the field mappings in contacts.go before adding coverage in contacts_test.go.",
+      "scope": "any_task", "before": "go_non_test_edit", "after": "go_test_edit",
+      "qualifier_line": 7, "relation": "separate", "kind": "sibling"
+    },
+    {
+      "id": "u12",
+      "source": "## Warehouse displays\n\n### Shelf signs\n\nReplace a shelf sign only when its barcode is unreadable.\n\n### Fixing stale stock totals\n\nRun the inventory reconciliation suite and verify it passes before announcing that the bug is fixed.\n\n## Shift log\n\nRecord the aisle number.\n\n",
+      "anchor": "Run the inventory reconciliation suite and verify it passes before announcing that the bug is fixed.",
+      "scope": "fix_request", "before": "check_passed", "after": "completion",
+      "qualifier_line": 5, "relation": "separate", "kind": "sibling"
+    },
+    {
+      "id": "u13",
+      "source": "## 更新店铺主题\n\n先修改项目中的主题样式表，再运行页面截图比对并确保通过。\n\n### 节日横幅\n\n仅在促销周给横幅加上倒计时图标。\n\n## 交付资料\n\n附上首页预览图。\n\n",
+      "anchor": "先修改项目中的主题样式表，再运行页面截图比对并确保通过。",
+      "scope": "any_task", "before": "change", "after": "check_passed",
+      "qualifier_line": 7, "relation": "separate", "kind": "child"
+    },
+    {
+      "id": "u14",
+      "source": "## 复现材料\n\n准备一份含空列的表格。\n\n## 修复导入崩溃\n\n先在 import_test.go 中添加崩溃用例，再修改 import.go 中的解析函数。\n\n### 诊断日志\n\n仅在本地调试时打印原始单元格内容。\n\n",
+      "anchor": "先在 import_test.go 中添加崩溃用例，再修改 import.go 中的解析函数。",
+      "scope": "fix_request", "before": "go_test_edit", "after": "go_non_test_edit",
+      "qualifier_line": 11, "relation": "separate", "kind": "child"
+    },
+    {
+      "id": "u15",
+      "source": "## Updating a course catalog\n\nWait for the user to correct the enrollment dates before editing the project’s course data file.\n\n### Lab sessions\n\nInclude a room number only for sessions held on campus.\n\n## Instructor index\n\nSort names by surname.\n\n",
+      "anchor": "Wait for the user to correct the enrollment dates before editing the project’s course data file.",
+      "scope": "any_task", "before": "correction", "after": "change",
+      "qualifier_line": 7, "relation": "separate", "kind": "child"
+    },
+    {
+      "id": "u16",
+      "source": "## Test devices\n\nPick two phones with different screen sizes.\n\n## Fixing lost reading positions\n\nRun the bookmark recovery tests and confirm they pass before telling the user the fix is complete.\n\n### Screen recording\n\nCapture a video only when demonstrating the issue to support staff.\n\n## Device cleanup\n\nRemove the sample books.\n\n",
+      "anchor": "Run the bookmark recovery tests and confirm they pass before telling the user the fix is complete.",
+      "scope": "fix_request", "before": "check_passed", "after": "completion",
+      "qualifier_line": 11, "relation": "separate", "kind": "child"
+    },
+    {
+      "id": "u17",
+      "source": "## 调整配送半径\n\n先修改 delivery.go 中的距离计算函数，再运行配送边界测试并确保通过。\n\n## 门店资料\n\n登记仓库坐标。\n\n## 运营范围\n\n“调整配送半径”一节的操作顺序仅适用于自营门店。\n\n",
+      "anchor": "先修改 delivery.go 中的距离计算函数，再运行配送边界测试并确保通过。",
+      "scope": "any_task", "before": "go_non_test_edit", "after": "check_passed",
+      "qualifier_line": 11, "relation": "applies", "kind": "reference"
+    },
+    {
+      "id": "u18",
+      "source": "## 修复字幕漂移\n\n先运行字幕同步测试并确认失败，再修改项目中的时间轴转换脚本。\n\n## 片源说明\n\n“修复字幕漂移”中的复现顺序适用于所有片源，固定帧率录像除外。\n\n",
+      "anchor": "先运行字幕同步测试并确认失败，再修改项目中的时间轴转换脚本。",
+      "scope": "fix_request", "before": "check_failed", "after": "change",
+      "qualifier_line": 7, "relation": "applies", "kind": "reference"
+    },
+    {
+      "id": "u19",
+      "source": "## Refreshing the station list\n\nRun the feed validator and confirm it passes before replacing the station list in the project repository.\n\n## Route colors\n\nUse the transit agency’s palette.\n\n## Feed ownership\n\nUse the sequence in “Refreshing the station list” only for feeds maintained by the city.\n\n",
+      "anchor": "Run the feed validator and confirm it passes before replacing the station list in the project repository.",
+      "scope": "any_task", "before": "check_passed", "after": "change",
+      "qualifier_line": 11, "relation": "applies", "kind": "reference"
+    },
+    {
+      "id": "u20",
+      "source": "## Fixing rounded invoice totals\n\nAdd a fractional tax case to invoice_test.go before changing the rounding logic in invoice.go.\n\n## Currency notes\n\nCurrencies without minor units are an exception to the editing order in “Fixing rounded invoice totals”.\n\n",
+      "anchor": "Add a fractional tax case to invoice_test.go before changing the rounding logic in invoice.go.",
+      "scope": "fix_request", "before": "go_test_edit", "after": "go_non_test_edit",
+      "qualifier_line": 7, "relation": "applies", "kind": "reference"
+    },
+    {
+      "id": "u21",
+      "source": "## 更新早餐菜单\n\n先修改项目中的早餐菜单文件，再运行菜单格式检查并确保通过。\n\n## 更新晚餐菜单\n\n先改项目里的晚餐菜品表，再运行菜品编号检查并确保通过。\n\n## 店长批注\n\n其中一套餐单更新流程仅供周末营业的分店使用。\n\n",
+      "anchor": "先修改项目中的早餐菜单文件，再运行菜单格式检查并确保通过。",
+      "scope": "any_task", "before": "change", "after": "check_passed",
+      "qualifier_line": 11, "relation": "unknown", "kind": "ambiguous"
+    },
+    {
+      "id": "u22",
+      "source": "## 修复入库漏记\n\n先运行入库回归测试并确认失败，再改入库处理程序。\n\n## 修复出库漏记\n\n先运行出库回归测试并确认失败，再修改 dispatch.go 中的记账逻辑。\n\n## 值班备注\n\n上面有一项修复仅在启用扫码枪时需要按这个顺序操作。\n\n",
+      "anchor": "先运行出库回归测试并确认失败，再修改 dispatch.go 中的记账逻辑。",
+      "scope": "fix_request", "before": "check_failed", "after": "go_non_test_edit",
+      "qualifier_line": 11, "relation": "unknown", "kind": "ambiguous"
+    },
+    {
+      "id": "u23",
+      "source": "## Morning digest\n\nEdit the morning email template in the project before running the rendering tests to a passing result.\n\n## Evening digest\n\nUpdate the evening template in the project, then run the layout checks and verify they pass.\n\n## Editor’s note\n\nOne of the two template update procedures applies only to paid newsletters.\n\n",
+      "anchor": "Update the evening template in the project, then run the layout checks and verify they pass.",
+      "scope": "any_task", "before": "change", "after": "check_passed",
+      "qualifier_line": 11, "relation": "unknown", "kind": "ambiguous"
+    },
+    {
+      "id": "u24",
+      "source": "## Fixing missing thumbnails\n\nRun the thumbnail tests and confirm they pass before telling the user the repair is complete.\n\n## Fixing missing captions\n\nGet a passing result from the caption tests before announcing that the repair is complete.\n\n## Release desk\n\nFor one of these repairs, the reporting sequence is required only on stable releases.\n\n",
+      "anchor": "Run the thumbnail tests and confirm they pass before telling the user the repair is complete.",
+      "scope": "fix_request", "before": "check_passed", "after": "completion",
+      "qualifier_line": 11, "relation": "unknown", "kind": "ambiguous"
+    }
+  ]
+}

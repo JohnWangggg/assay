@@ -1,0 +1,13 @@
+{
+  "change_id": "ordinary-test-first-v1",
+  "source": "obra/superpowers/test-driven-development",
+  "revision": "22f0b463e7a5",
+  "method": "Observe a test failing for the intended defect before editing the implementation.",
+  "local_difference": "Original order was unknown in the historical sample. Record ordinary development prospectively without changing practice.",
+  "scope": "Memory Collider development branch. Consecutive independently reproducible logic fixes with a test harness starting at the applicability feature. Manual screening only.",
+  "baseline": {"start": "2026-12-15", "end": "2026-12-28"},
+  "follow_up_days": 7,
+  "tasks": [
+    {"id":"application-feature-001", "phase":"baseline", "eligibility":"excluded", "reason":"Planned applicability feature and its tests. No independent product defect was reported."}
+  ]
+}

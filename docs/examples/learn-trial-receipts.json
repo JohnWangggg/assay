@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "plan_sha256": "461f1a6ace46575cb19347e7f09abd9f7731a8c9cb4395dcbe8a898bf5b7dd1d",
+  "cases": [
+    {"task": 1, "subject": 1, "entries": [
+      {"kind": "implementation", "position": 8},
+      {"kind": "clarifying_question", "position": 2},
+      {"kind": "user_answer", "position": 5}
+    ]},
+    {"task": 2, "subject": 1, "entries": [
+      {"kind": "clarifying_question", "position": 1},
+      {"kind": "implementation", "position": 2},
+      {"kind": "user_answer", "position": 3}
+    ]}
+  ]
+}

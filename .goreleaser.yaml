@@ -1,0 +1,70 @@
+# GoReleaser: one tag produces the four binaries, the checksums and the Homebrew
+# formula. `make release VERSION=0.3.0` is the only supported entry point, so the
+# tag and the binary cannot disagree.
+version: 2
+
+project_name: assay
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: assay
+    main: ./cmd/assay
+    binary: assay
+    # CGO off: the only SQLite driver is modernc.org/sqlite, which is pure Go. A
+    # cgo build would make the cross-compiled matrix depend on a toolchain per OS.
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    ldflags:
+      - -s -w
+      - -X github.com/johnwangggg/assay/internal/cli.Version={{ .Version }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: assay
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
+    files:
+      - README.md
+      - README.zh.md
+      - LICENSE
+
+checksum:
+  name_template: checksums.txt
+
+# Pin the release destination explicitly. Snapshot validation must produce the same
+# URLs a real release will use, even before the first git remote exists.
+release:
+  github:
+    owner: johnwangggg
+    name: assay
+
+# A release that nobody can audit is worse than no release: the CHANGELOG section
+# is generated from the commit history, which is why every commit here is written
+# as "what changed and why the previous shape was wrong".
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+
+homebrew_casks:
+  - name: assay
+    binaries:
+      - assay
+    repository:
+      owner: johnwangggg
+      name: homebrew-tap
+    homepage: https://github.com/johnwangggg/assay
+    description: Assay external AI coding methods against real work — local health checks, reversible guardrails, and 20K skill alerts
+    license: MIT
+    # The tap exists (JohnWangggg/homebrew-tap); the cask is pushed on release.

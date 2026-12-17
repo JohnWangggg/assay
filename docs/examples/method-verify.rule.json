@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "source_sha256": "53b0c1d9f08403a0d96a1baefc165a62a21463f66e0d3f085cd9280cedab927d",
+  "anchor": "Run a successful check before announcing completion.",
+  "revision": "demo-1",
+  "rationale": "Separate a recorded check from a claim. Changes or failures can make the earlier result stale.",
+  "scope": "any_task",
+  "before": "check_passed",
+  "after": "completion",
+  "review": "reviewed",
+  "review_digest": "c72ca17a1778ed127635ba48f69d0e7b1484fd10fc5702e3952495e55429f3b1"
+}

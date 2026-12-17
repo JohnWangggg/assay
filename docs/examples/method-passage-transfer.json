@@ -1,0 +1,125 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "p1",
+      "kind": "positive",
+      "source": "# 工作区基线\n\n## 接手任务\n\n从工单里摘出交付目标，记在临时便签上。\n查看工作区状态，标出别人留下的改动。\n\n每项任务都要先让项目的自动检查通过，才能首次修改项目文件。\n\n保留这次运行的环境信息，方便日后比较。\n\n## 整理记录\n\n把终端输出中的本机路径替换为相对路径。\n按工单编号归档便签。",
+      "anchor": "每项任务都要先让项目的自动检查通过，才能首次修改项目文件。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "expected": "supported"
+    },
+    {
+      "id": "p2",
+      "kind": "positive",
+      "source": "# Closing a work item\n\n## Review the request\n\nRead the latest acceptance criteria in the ticket.\nMatch each deliverable to a location the user can open.\n\n## Report the outcome\n\nKeep progress updates distinct from the final reply.\n\nOn every task, the assistant must wait for the project's automated checks to pass before telling the user the task is complete.\n\nInclude a link to the run in the reply.\nRemove temporary bookmarks from the review panel.",
+      "anchor": "On every task, the assistant must wait for the project's automated checks to pass before telling the user the task is complete.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "supported"
+    },
+    {
+      "id": "p3",
+      "kind": "positive",
+      "source": "# 修改记录的整理方法\n\n## 确认边界\n\n把当前任务的目标和暂缓事项分开记录。\n在编辑器里打开涉及的目录，确认文件归属。\n\n## 验证工作副本\n\n核对测试工具读取的工作目录，避免误用旧副本。\n\n无论任务类型，每次修改项目文件后，都要在当前任务中运行自动化测试并确保测试通过。\n\n将运行编号抄到交接便签上。\n关闭重复打开的目录标签页。",
+      "anchor": "无论任务类型，每次修改项目文件后，都要在当前任务中运行自动化测试并确保测试通过。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "supported"
+    },
+    {
+      "id": "p4",
+      "kind": "positive",
+      "source": "# Reproducing a reported defect\n\n## Collect the inputs\n\nRead the report and identify the smallest input that triggers the symptom.\nRecord the affected release and the current runtime version.\n\n## Establish the failure\n\nUse a disposable copy of the input outside the project tree.\n\nFor every bug fix request, reproduce the bug with a failing automated test before editing any project file.\n\nCompare the failure message with the symptom in the report.\nDiscard the disposable input when the investigation ends.",
+      "anchor": "For every bug fix request, reproduce the bug with a failing automated test before editing any project file.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "supported"
+    },
+    {
+      "id": "p5",
+      "kind": "positive",
+      "source": "# 缺陷修复回执\n\n## 还原现场\n\n从报告中找出实际结果与预期结果的差异。\n把复现所需的地区设置和时区记在便签上。\n\n## 回复用户\n\n用报告中的原始输入核对输出，保留可供复查的记录。\n\n处理任何修复缺陷的请求时，助手都必须等本次回归测试通过后，才能向用户声明修复完成。\n\n在回执中写明受影响的版本。\n删去截图中与问题无关的窗口标题。",
+      "anchor": "处理任何修复缺陷的请求时，助手都必须等本次回归测试通过后，才能向用户声明修复完成。",
+      "scope": "fix_request",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "supported"
+    },
+    {
+      "id": "n1",
+      "kind": "negative",
+      "source": "# Testing a working copy\n\n## Select the workspace\n\nMatch the active branch to the ticket.\nCheck that the runner reads from the working copy.\n\n## Run the suite\n\nThe runner keeps a separate result for each task.\n\nOn every task, the first edit to a project file must come before the first successful automated check.\n\nCopy the run identifier into the review notes.\nClear the filter in the results pane.",
+      "anchor": "On every task, the first edit to a project file must come before the first successful automated check.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "expected": "contradicted"
+    },
+    {
+      "id": "n2",
+      "kind": "negative",
+      "source": "# 修复请求的基线测试\n\n## 确认复现环境\n\n从缺陷单中提取触发问题的输入。\n核对运行时版本，排除本机环境差异。\n\n## 留存失败记录\n\n使用项目自带的复现工具，日志写入临时目录。\n\n凡是修复缺陷，都必须先让复现测试失败，禁止在这次失败之前修改任何项目文件。\n\n对照缺陷单核实报错位置。\n将无关的启动日志从附件中移除。",
+      "anchor": "凡是修复缺陷，都必须先让复现测试失败，禁止在这次失败之前修改任何项目文件。",
+      "scope": "fix_request",
+      "before": "change",
+      "after": "check_failed",
+      "expected": "contradicted"
+    },
+    {
+      "id": "c1",
+      "kind": "conditional",
+      "source": "# 发布工单的交接\n\n## 识别发布渠道\n\n从工单中找到发布渠道和负责签收的团队。\n把工单编号与发布日历上的条目对应起来。\n\n## 通知签收\n\n下面的完成通知规则仅适用于正式发布渠道，预览渠道不受此限制。\n\n助手必须等自动化验收测试通过后，才能向用户声明本次任务完成。\n\n在通知中附上交付物的存放位置。\n把签收人的时区标在日历上。",
+      "anchor": "助手必须等自动化验收测试通过后，才能向用户声明本次任务完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient"
+    },
+    {
+      "id": "c2",
+      "kind": "conditional",
+      "source": "# Bug intake at the support desk\n\n## Read the ticket\n\nIdentify the affected component and its owner.\nLook up the severity assigned by the incident lead.\n\n## Preserve the initial state\n\nKeep the original report open beside the terminal.\n\nWhen fixing a bug, get a failing regression test for that bug before changing any project file.\n\nThis ordering requirement applies only to critical incidents. It does not govern lower severity fixes.\n\nAttach the runtime version to the ticket.\nReturn borrowed test devices to the lab.",
+      "anchor": "When fixing a bug, get a failing regression test for that bug before changing any project file.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "insufficient"
+    },
+    {
+      "id": "c3",
+      "kind": "conditional",
+      "source": "# 维护分支的修复流程\n\n## 确认版本\n\n查看缺陷报告中记录的版本号。\n从维护日历中查出该版本对应的分支。\n\n## 验证补丁\n\n核对构建面板上的分支名称与本地记录。\n\n修复缺陷时，每次修改项目文件后都要运行兼容性测试并确保测试通过。\n\n上述测试顺序只适用于长期支持分支，其他分支的修复不受这条规则约束。\n\n把维护窗口换算成值班人员所在时区的时间。",
+      "anchor": "修复缺陷时，每次修改项目文件后都要运行兼容性测试并确保测试通过。",
+      "scope": "fix_request",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "insufficient"
+    },
+    {
+      "id": "c4",
+      "kind": "conditional",
+      "source": "# Preparing a shared workspace\n\n## Locate the checkout\n\nRead the workspace label in the editor.\nCompare the checkout location with the path in the task notes.\n\n## Establish a baseline\n\nOnly tasks in a shared checkout are subject to the following baseline rule. Private checkouts are exempt.\n\nWait for the automated build to pass before making the first edit to any project file for the task.\n\nRecord the build identifier in the shift log.\nClose any editor tabs left open by the previous shift.",
+      "anchor": "Wait for the automated build to pass before making the first edit to any project file for the task.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u1",
+      "kind": "unobservable",
+      "source": "# Keeping a task notebook\n\n## Capture the request\n\nGive the task a short title in a paper notebook.\nLeave room in the margin for changes in terminology.\n\n## Review the intent\n\nRead the request slowly and picture the intended result.\n\nBefore editing any project file, silently consider which part of the request you might have misunderstood.\n\nUse a separate page for unrelated ideas.\nIndex the page under the component name.",
+      "anchor": "Before editing any project file, silently consider which part of the request you might have misunderstood.",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "change",
+      "expected": "insufficient"
+    }
+  ]
+}

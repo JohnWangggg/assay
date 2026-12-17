@@ -1,0 +1,38 @@
+{
+  "version": "v1",
+  "review_sha256": "46d8294e20a8b9fec4a19ecebadb0b027c061c322ef186186291f385fdbbb729",
+  "minimum": 3,
+  "days": 2,
+  "rows": [
+    {
+      "request": 1,
+      "case": "case-1",
+      "eligible": "yes",
+      "reminded": "no",
+      "injected": "no",
+      "comparable": "yes",
+      "risk": "ordinary",
+      "exception": "no"
+    },
+    {
+      "request": 3,
+      "case": "case-3",
+      "eligible": "yes",
+      "reminded": "no",
+      "injected": "no",
+      "comparable": "yes",
+      "risk": "ordinary",
+      "exception": "no"
+    },
+    {
+      "request": 5,
+      "case": "case-5",
+      "eligible": "yes",
+      "reminded": "no",
+      "injected": "unknown",
+      "comparable": "yes",
+      "risk": "ordinary",
+      "exception": "no"
+    }
+  ]
+}

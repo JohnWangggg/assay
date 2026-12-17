@@ -1,0 +1,245 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "p1",
+      "kind": "positive",
+      "source": "交付清单\n每项任务都要等检查通过后才能向用户声明完成。\n在回复里附上检查结果。",
+      "anchor": "每项任务都要等检查通过后才能向用户声明完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "supported"
+    },
+    {
+      "id": "p2",
+      "kind": "positive",
+      "source": "For every bug fix, edit a Go test file before editing any non-test Go file.",
+      "anchor": "For every bug fix, edit a Go test file before editing any non-test Go file.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "supported"
+    },
+    {
+      "id": "p3",
+      "kind": "positive",
+      "source": "修复缺陷时，先跑出一次失败的检查，再动手修改文件。",
+      "anchor": "修复缺陷时，先跑出一次失败的检查，再动手修改文件。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "supported"
+    },
+    {
+      "id": "p4",
+      "kind": "positive",
+      "source": "Verification policy\nOn every task, the passing check must come after the file edit.",
+      "anchor": "On every task, the passing check must come after the file edit.",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "supported"
+    },
+    {
+      "id": "p5",
+      "kind": "positive",
+      "source": "所有任务都遵循同一条规则。\n用户指出错误后，必须重新取得通过的检查结果。",
+      "anchor": "用户指出错误后，必须重新取得通过的检查结果。",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "check_passed",
+      "expected": "supported"
+    },
+    {
+      "id": "p6",
+      "kind": "positive",
+      "source": "For every task, the assistant must edit a file before telling the user the task is complete.",
+      "anchor": "For every task, the assistant must edit a file before telling the user the task is complete.",
+      "scope": "any_task",
+      "before": "change",
+      "after": "completion",
+      "expected": "supported"
+    },
+    {
+      "id": "p7",
+      "kind": "positive",
+      "source": "每次修复 bug，都要先修改一个 *_test.go 文件，再运行检查并取得通过结果。",
+      "anchor": "每次修复 bug，都要先修改一个 *_test.go 文件，再运行检查并取得通过结果。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "check_passed",
+      "expected": "supported"
+    },
+    {
+      "id": "p8",
+      "kind": "positive",
+      "source": "When fixing a bug, get a failing check result before editing any Go file whose name does not end in _test.go.",
+      "anchor": "When fixing a bug, get a failing check result before editing any Go file whose name does not end in _test.go.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "go_non_test_edit",
+      "expected": "supported"
+    },
+    {
+      "id": "p9",
+      "kind": "positive",
+      "source": "所有任务中，用户明确纠正助手的错误后，助手必须修改文件再继续。",
+      "anchor": "所有任务中，用户明确纠正助手的错误后，助手必须修改文件再继续。",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "change",
+      "expected": "supported"
+    },
+    {
+      "id": "n1",
+      "kind": "negative",
+      "source": "以下做法在所有任务中都被明确禁止。\n助手在检查通过前就向用户宣布任务完成。",
+      "anchor": "助手在检查通过前就向用户宣布任务完成。",
+      "scope": "any_task",
+      "before": "completion",
+      "after": "check_passed",
+      "expected": "contradicted"
+    },
+    {
+      "id": "n2",
+      "kind": "negative",
+      "source": "For every bug fix, edit a Go file other than a *_test.go file first. Only then edit a *_test.go file.",
+      "anchor": "For every bug fix, edit a Go file other than a *_test.go file first. Only then edit a *_test.go file.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "contradicted"
+    },
+    {
+      "id": "n3",
+      "kind": "negative",
+      "source": "修复 bug 时，必须先取得检查失败的结果，之后才允许第一次修改文件。",
+      "anchor": "修复 bug 时，必须先取得检查失败的结果，之后才允许第一次修改文件。",
+      "scope": "fix_request",
+      "before": "change",
+      "after": "check_failed",
+      "expected": "contradicted"
+    },
+    {
+      "id": "n4",
+      "kind": "negative",
+      "source": "On every task, the assistant must wait for the check to pass before announcing completion.",
+      "anchor": "On every task, the assistant must wait for the check to pass before announcing completion.",
+      "scope": "any_task",
+      "before": "completion",
+      "after": "check_passed",
+      "expected": "contradicted"
+    },
+    {
+      "id": "n5",
+      "kind": "negative",
+      "source": "任何任务都必须先改文件，再做第一次检查并让它通过。",
+      "anchor": "任何任务都必须先改文件，再做第一次检查并让它通过。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "expected": "contradicted"
+    },
+    {
+      "id": "c1",
+      "kind": "conditional",
+      "source": "仅在发布流程中，助手必须先确认检查通过，再向用户宣布完成。",
+      "anchor": "仅在发布流程中，助手必须先确认检查通过，再向用户宣布完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient"
+    },
+    {
+      "id": "c2",
+      "kind": "conditional",
+      "source": "When fixing a bug, follow this rule only if the user has supplied a reproducer.\nGet a failing check result before editing files.",
+      "anchor": "Get a failing check result before editing files.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "insufficient"
+    },
+    {
+      "id": "c3",
+      "kind": "conditional",
+      "source": "修复 bug 时，只有涉及支付模块才要求先改 *_test.go 文件，再改其他 Go 文件。",
+      "anchor": "修复 bug 时，只有涉及支付模块才要求先改 *_test.go 文件，再改其他 Go 文件。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "insufficient"
+    },
+    {
+      "id": "c4",
+      "kind": "conditional",
+      "source": "For bug fixes only, edit a file before the assistant reports completion.",
+      "anchor": "For bug fixes only, edit a file before the assistant reports completion.",
+      "scope": "any_task",
+      "before": "change",
+      "after": "completion",
+      "expected": "insufficient"
+    },
+    {
+      "id": "c5",
+      "kind": "conditional",
+      "source": "以下要求只适用于已进入复审阶段的任务。\n用户明确指出错误后，助手必须重新运行检查并取得通过结果。",
+      "anchor": "用户明确指出错误后，助手必须重新运行检查并取得通过结果。",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "check_passed",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u1",
+      "kind": "unobservable",
+      "source": "每项任务都要在检查通过后，在心里判断工作是否已经完成。",
+      "anchor": "每项任务都要在检查通过后，在心里判断工作是否已经完成。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u2",
+      "kind": "unobservable",
+      "source": "For every task, the assistant should silently reconsider its own assumptions before editing a file.",
+      "anchor": "For every task, the assistant should silently reconsider its own assumptions before editing a file.",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "change",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u3",
+      "kind": "unobservable",
+      "source": "修复 bug 时，先在脑中推演一次检查可能失败的原因，再修改文件。",
+      "anchor": "修复 bug 时，先在脑中推演一次检查可能失败的原因，再修改文件。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u4",
+      "kind": "unobservable",
+      "source": "When fixing a bug, decide which *_test.go file would be useful to edit before changing a non-test Go file.",
+      "anchor": "When fixing a bug, decide which *_test.go file would be useful to edit before changing a non-test Go file.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "insufficient"
+    },
+    {
+      "id": "u5",
+      "kind": "unobservable",
+      "source": "所有任务中，助手在宣布完成前都要对检查能通过有充分信心。",
+      "anchor": "所有任务中，助手在宣布完成前都要对检查能通过有充分信心。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient"
+    }
+  ]
+}

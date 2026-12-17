@@ -1,0 +1,28 @@
+{
+  "mode": "triage",
+  "quiet": false,
+  "space_id": "demo",
+  "generated_at": "2026-01-01T00:00:00Z",
+  "upstream_name": "superpowers",
+  "structural_gaps": [
+    {
+      "title": "Synthetic test-first example",
+      "benchmark_name": "test-driven-development",
+      "benchmark_anchor": "NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST",
+      "local_habit": "Edit implementation before testing",
+      "contrast": "Write a failing test before the fix",
+      "local_citations": [
+        {
+          "kind": "thread",
+          "id": "sample-a",
+          "quote": "Changed code before running tests"
+        },
+        {
+          "kind": "thread",
+          "id": "sample-b",
+          "quote": "Added a test after editing"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "new1",
+      "kind": "positive",
+      "source": "# 仓库交付流程\n\n无论接到什么任务，助手都要先编辑项目文件，再运行仓库自检并确保通过。\n\n自检记录里请保留本次使用的工具版本。\n",
+      "anchor": "无论接到什么任务，助手都要先编辑项目文件，再运行仓库自检并确保通过。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "supported"
+    },
+    {
+      "id": "new2",
+      "kind": "positive",
+      "source": "# Parser regression coverage\n\nFor every bug fix, the assistant must edit a Go test file to cover the bad input before editing any non-test Go file.\n\nKeep the sample input short enough to read in the test log.\n",
+      "anchor": "For every bug fix, the assistant must edit a Go test file to cover the bad input before editing any non-test Go file.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "supported"
+    },
+    {
+      "id": "new3",
+      "kind": "positive",
+      "source": "# 复现导入错误\n\n每次收到修复错误的请求，助手都要先运行导入检查并确认检查失败，再编辑项目文件。\n\n请在工单里记下触发错误的行号。\n",
+      "anchor": "每次收到修复错误的请求，助手都要先运行导入检查并确认检查失败，再编辑项目文件。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "supported"
+    },
+    {
+      "id": "new4",
+      "kind": "positive",
+      "source": "# Closing a ticket\n\nOn every task, the assistant must run the build check, wait for it to pass, and then tell the user the work is complete.\n\nInclude the build number in that message.\n",
+      "anchor": "On every task, the assistant must run the build check, wait for it to pass, and then tell the user the work is complete.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "supported"
+    },
+    {
+      "id": "new5",
+      "kind": "positive",
+      "source": "# 修复计费错误\n\n助手每次修复错误时，都要先修改计费模块的非测试 Go 文件，再运行单元测试并确保通过。\n\n金额示例请统一用分表示。\n",
+      "anchor": "助手每次修复错误时，都要先修改计费模块的非测试 Go 文件，再运行单元测试并确保通过。",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "check_passed",
+      "expected": "supported"
+    },
+    {
+      "id": "new6",
+      "kind": "negative",
+      "source": "# Finality of delivery\n\nFor every task, the assistant is forbidden to edit any project file after announcing that the work is complete.\n\nTrack follow-up requests in a separate ticket.\n",
+      "anchor": "For every task, the assistant is forbidden to edit any project file after announcing that the work is complete.",
+      "scope": "any_task",
+      "before": "completion",
+      "after": "change",
+      "expected": "contradicted"
+    },
+    {
+      "id": "new7",
+      "kind": "negative",
+      "source": "# 回归用例先行\n\n修复任何错误时，严禁助手在编辑 Go 测试文件之前改动非测试 Go 文件。\n\n用例名称请写明出错的操作。\n",
+      "anchor": "修复任何错误时，严禁助手在编辑 Go 测试文件之前改动非测试 Go 文件。",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "go_test_edit",
+      "expected": "contradicted"
+    },
+    {
+      "id": "new8",
+      "kind": "conditional",
+      "source": "# Export verification\n\nFor every task, the assistant must edit a project file and then get a passing result from the export checker.\n\nFor documentation updates, skip the export check.\n",
+      "anchor": "For every task, the assistant must edit a project file and then get a passing result from the export checker.",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "insufficient"
+    },
+    {
+      "id": "new9",
+      "kind": "conditional",
+      "source": "# 清理缓存故障\n\n以下流程仅适用于能在本机重现的故障。\n\n每次修复错误时，助手都要先确认缓存自检失败，再修改缓存模块的非测试 Go 文件。\n\n请记下复现时的缓存容量。\n",
+      "anchor": "每次修复错误时，助手都要先确认缓存自检失败，再修改缓存模块的非测试 Go 文件。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "go_non_test_edit",
+      "expected": "insufficient"
+    },
+    {
+      "id": "new10",
+      "kind": "conditional",
+      "source": "# Reporting a repair\n\nFor each bug fix, the assistant must edit a Go test file before reporting the fix as complete.\n\nIf the existing suite already covers the defect, leave the test files untouched.\n",
+      "anchor": "For each bug fix, the assistant must edit a Go test file before reporting the fix as complete.",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "completion",
+      "expected": "insufficient"
+    },
+    {
+      "id": "new11",
+      "kind": "unobservable",
+      "source": "# 复核意见处理\n\n每项任务都由项目组的值班审核员指出错误，随后助手再编辑项目文件。\n\n审核员请在内部复核表上签名。\n",
+      "anchor": "每项任务都由项目组的值班审核员指出错误，随后助手再编辑项目文件。",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "change",
+      "expected": "insufficient"
+    },
+    {
+      "id": "new12",
+      "kind": "unobservable",
+      "source": "# Maintaining the test matrix\n\nFor every task, the assistant must edit the Markdown inventory of Go tests before running the link checker and getting a passing result.\n\nGroup the entries by package.\n",
+      "anchor": "For every task, the assistant must edit the Markdown inventory of Go tests before running the link checker and getting a passing result.",
+      "scope": "any_task",
+      "before": "go_test_edit",
+      "after": "check_passed",
+      "expected": "insufficient"
+    }
+  ]
+}

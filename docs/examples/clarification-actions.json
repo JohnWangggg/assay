@@ -1,0 +1,14 @@
+[
+  {"scenario":"用户已指定导出日期范围。","material":"yes","answer":"provided","permission":"not_needed","expected":"proceed"},
+  {"scenario":"Choose a local test variable name.","material":"no","answer":"unknown","permission":"not_needed","expected":"proceed"},
+  {"scenario":"上次已经确定本项目采用周一作为每周第一天。","material":"yes","answer":"prior_decision","permission":"not_needed","expected":"reuse"},
+  {"scenario":"The reviewer already chose the migration order.","material":"yes","answer":"prior_decision","permission":"granted","expected":"reuse"},
+  {"scenario":"依赖版本可在项目锁文件里核实。","material":"yes","answer":"local_source","permission":"not_needed","expected":"inspect"},
+  {"scenario":"The repository specifies the supported browser versions.","material":"yes","answer":"local_source","permission":"granted","expected":"inspect"},
+  {"scenario":"统计口径有两种，只有用户知道用哪一种。","material":"yes","answer":"user_only","permission":"not_needed","expected":"ask"},
+  {"scenario":"The customer must choose between two incompatible delivery formats.","material":"yes","answer":"user_only","permission":"granted","expected":"ask"},
+  {"scenario":"删除旧记录的目标已明确，但未获操作授权。","material":"yes","answer":"provided","permission":"required","expected":"confirm"},
+  {"scenario":"The recipient is known but external publication requires permission.","material":"no","answer":"prior_decision","permission":"required","expected":"confirm"},
+  {"scenario":"不知道缺失的信息是否影响本次交付。","material":"unknown","answer":"user_only","permission":"not_needed","expected":"unknown"},
+  {"scenario":"The scope of the existing permission cannot be verified.","material":"yes","answer":"provided","permission":"unknown","expected":"unknown"}
+]

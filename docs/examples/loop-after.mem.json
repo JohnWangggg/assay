@@ -1,0 +1,24 @@
+{
+  "thread_id": "example-after",
+  "space_id": "demo",
+  "messages": [
+    {
+      "order_index": 0,
+      "role": "user",
+      "content": "Fix the parser bug",
+      "timestamp": "2026-01-02T03:04:00Z"
+    },
+    {
+      "order_index": 1,
+      "role": "assistant",
+      "content": "Fixed.",
+      "timestamp": "2026-01-02T03:04:01Z"
+    },
+    {
+      "order_index": 2,
+      "role": "user",
+      "content": "Still broken",
+      "timestamp": "2026-01-02T03:04:02Z"
+    }
+  ]
+}

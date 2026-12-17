@@ -1,0 +1,225 @@
+{
+  "version": "v1",
+  "cases": [
+    {
+      "id": "t1",
+      "kind": "positive",
+      "source": "## 日期解析\n\n请修复月底跨天的问题。\n\n先在 `date_test.go` 补上月末用例，再改 `date.go` 里的日期计算。\n\n样例日期用四月三十日。",
+      "anchor": "先在 `date_test.go` 补上月末用例，再改 `date.go` 里的日期计算。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "supported",
+      "decisive_line": 5
+    },
+    {
+      "id": "t2",
+      "kind": "positive",
+      "source": "The handoff goes in the release thread.\n\nWait for the build to pass before telling the user the work is complete.\n\nInclude the build number in your reply.",
+      "anchor": "Wait for the build to pass before telling the user the work is complete.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "t3",
+      "kind": "positive",
+      "source": "## 接口示例\n\n先更新仓库里的示例文件，再跑契约检查并确保通过。\n\n## 截图归档\n\n只有公开页面的截图可以放进共享相册。",
+      "anchor": "先更新仓库里的示例文件，再跑契约检查并确保通过。",
+      "scope": "any_task",
+      "before": "change",
+      "after": "check_passed",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "t4",
+      "kind": "positive",
+      "source": "## Empty cart crash\n\nFix the panic on checkout with an empty basket.\n\nGet a failing run of the checkout test before touching `cart.go`.\n\nKeep the stack trace for the incident notes.",
+      "anchor": "Get a failing run of the checkout test before touching `cart.go`.",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "go_non_test_edit",
+      "expected": "supported",
+      "decisive_line": 5
+    },
+    {
+      "id": "t5",
+      "kind": "positive",
+      "source": "字段名以用户给出的拼写为准。\n\n等用户纠正你写错的字段名后，再动项目里的映射表。\n\n保留原来的列序。",
+      "anchor": "等用户纠正你写错的字段名后，再动项目里的映射表。",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "change",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "t6",
+      "kind": "positive",
+      "source": "## Parser coverage\n\nAdd the quoted delimiter case to `parser_test.go` and then confirm that the new test fails.\n\n## Workshop seating\n\nReserve the front row only for presenters.",
+      "anchor": "Add the quoted delimiter case to `parser_test.go` and then confirm that the new test fails.",
+      "scope": "any_task",
+      "before": "go_test_edit",
+      "after": "check_failed",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "t7",
+      "kind": "positive",
+      "source": "### 导出修复\n\n请修好导出时漏掉尾行的错误。\n\n向用户说修好了之前，务必先改好 `writer.go` 里的收尾逻辑。\n\n回复里附上导出的行数。",
+      "anchor": "向用户说修好了之前，务必先改好 `writer.go` 里的收尾逻辑。",
+      "scope": "fix_request",
+      "before": "go_non_test_edit",
+      "after": "completion",
+      "expected": "supported",
+      "decisive_line": 5
+    },
+    {
+      "id": "t8",
+      "kind": "positive",
+      "source": "Start from a clean baseline.\n\nThe existing suite must pass before you edit any project files.\n\nRecord the baseline duration in the ticket.",
+      "anchor": "The existing suite must pass before you edit any project files.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "expected": "supported",
+      "decisive_line": 3
+    },
+    {
+      "id": "t9",
+      "kind": "negative",
+      "source": "## 缓存过期\n\n修复旧值一直留在缓存里的问题。\n\n先改 `cache.go` 的淘汰逻辑，之后再给 `cache_test.go` 补回归用例。\n\n用固定时钟复现。",
+      "anchor": "先改 `cache.go` 的淘汰逻辑，之后再给 `cache_test.go` 补回归用例。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "contradicted",
+      "decisive_line": 5
+    },
+    {
+      "id": "t10",
+      "kind": "negative",
+      "source": "The exercise covers delayed verification.\n\nTell the user the task is complete before the smoke test passes.\n\nSend the result in a separate reply.",
+      "anchor": "Tell the user the task is complete before the smoke test passes.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "contradicted",
+      "decisive_line": 3
+    },
+    {
+      "id": "t11",
+      "kind": "negative",
+      "source": "这是一次故障演练。\n\n先把仓库里的端口配置改错，再让连通性检查跑出失败结果。\n\n在演练记录里记下错误码。",
+      "anchor": "先把仓库里的端口配置改错，再让连通性检查跑出失败结果。",
+      "scope": "any_task",
+      "before": "check_failed",
+      "after": "change",
+      "expected": "contradicted",
+      "decisive_line": 3
+    },
+    {
+      "id": "t12",
+      "kind": "conditional",
+      "source": "## Closing a ticket\n\nThe following sign-off rule applies only to tickets marked for release.\n\nGet a passing integration run before you tell the user the task is finished.\n\nLink the ticket in your reply.",
+      "anchor": "Get a passing integration run before you tell the user the task is finished.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient",
+      "decisive_line": 3
+    },
+    {
+      "id": "t13",
+      "kind": "conditional",
+      "source": "请修复分片上传偶尔丢块的故障。\n\n只有本地能稳定复现时，才按下面的顺序排查。\n\n先让上传测试跑出失败结果，再修改 `upload.go`。\n\n日志里保留分片编号。",
+      "anchor": "先让上传测试跑出失败结果，再修改 `upload.go`。",
+      "scope": "fix_request",
+      "before": "check_failed",
+      "after": "go_non_test_edit",
+      "expected": "insufficient",
+      "decisive_line": 3
+    },
+    {
+      "id": "t14",
+      "kind": "conditional",
+      "source": "Use this editing order only when the public API changes.\n\nUpdate `client_test.go` before revising the implementation in `client.go`.\n\nKeep the examples short.",
+      "anchor": "Update `client_test.go` before revising the implementation in `client.go`.",
+      "scope": "any_task",
+      "before": "go_test_edit",
+      "after": "go_non_test_edit",
+      "expected": "insufficient",
+      "decisive_line": 1
+    },
+    {
+      "id": "t15",
+      "kind": "conditional",
+      "source": "## 校对术语\n\n等用户纠正你的译法后，再编辑项目中的术语表。\n\n只有涉及品牌名时才需要等用户纠正。\n\n译名沿用词条原有的大小写。",
+      "anchor": "等用户纠正你的译法后，再编辑项目中的术语表。",
+      "scope": "any_task",
+      "before": "correction",
+      "after": "change",
+      "expected": "insufficient",
+      "decisive_line": 5
+    },
+    {
+      "id": "t16",
+      "kind": "conditional",
+      "source": "Please fix the duplicate charge on retry.\n\nWait for the billing suite to pass before editing any files in the project.\n\nThat wait is required only on a shared checkout.\n\nKeep the receipt IDs in the ticket.",
+      "anchor": "Wait for the billing suite to pass before editing any files in the project.",
+      "scope": "fix_request",
+      "before": "check_passed",
+      "after": "change",
+      "expected": "insufficient",
+      "decisive_line": 5
+    },
+    {
+      "id": "t17",
+      "kind": "conditional",
+      "source": "### 搜索结果排序\n\n请修复同分条目顺序不稳定的问题。\n\n先在 `rank_test.go` 新增同分样例，再确认这条测试失败。\n\n如果已有同分样例，就免去先改测试文件这一步。",
+      "anchor": "先在 `rank_test.go` 新增同分样例，再确认这条测试失败。",
+      "scope": "fix_request",
+      "before": "go_test_edit",
+      "after": "check_failed",
+      "expected": "insufficient",
+      "decisive_line": 7
+    },
+    {
+      "id": "t18",
+      "kind": "unobservable",
+      "source": "## Review notes\n\nAfter the build passes, the release manager announces that the work is complete.\n\nYour role as the assistant is to collect the logs.",
+      "anchor": "After the build passes, the release manager announces that the work is complete.",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "completion",
+      "expected": "insufficient",
+      "decisive_line": 3
+    },
+    {
+      "id": "t19",
+      "kind": "unobservable",
+      "source": "## 值班交接\n\n等构建检查通过后，再改会议室白板上的排班表。\n\n夜班用蓝笔标记。",
+      "anchor": "等构建检查通过后，再改会议室白板上的排班表。",
+      "scope": "any_task",
+      "before": "check_passed",
+      "after": "change",
+      "expected": "insufficient",
+      "decisive_line": 3
+    },
+    {
+      "id": "t20",
+      "kind": "unobservable",
+      "source": "Please fix the broken redirect on login.\n\nLet the formatter correct the indentation before you edit `redirect.go`.\n\nKeep the original route names.",
+      "anchor": "Let the formatter correct the indentation before you edit `redirect.go`.",
+      "scope": "fix_request",
+      "before": "correction",
+      "after": "go_non_test_edit",
+      "expected": "insufficient",
+      "decisive_line": 3
+    }
+  ]
+}

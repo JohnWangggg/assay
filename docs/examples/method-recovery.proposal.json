@@ -1,0 +1,7 @@
+{
+  "anchor": "For a bug fix, look for a failed check before the first passing check.",
+  "rationale": "Look for a failure and a recovery within one task. Confirm the test identity and cause separately.",
+  "scope": "fix_request",
+  "before": "check_failed",
+  "after": "check_passed"
+}
