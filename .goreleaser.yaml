@@ -17,6 +17,8 @@ builds:
     # cgo build would make the cross-compiled matrix depend on a toolchain per OS.
     env:
       - CGO_ENABLED=0
+    flags:
+      - -trimpath
     goos: [linux, darwin, windows]
     goarch: [amd64, arm64]
     ldflags:

@@ -47,5 +47,6 @@ release:
 	@test -n "$(VERSION)" || { echo "VERSION is required, e.g. make release VERSION=0.3.1"; exit 2; }
 	@test -z "$$(git status --porcelain)" || { echo "worktree is dirty; commit first"; exit 2; }
 	git tag -a "v$(VERSION)" -m "v$(VERSION)"
+	./scripts/check_public_hygiene.sh
 	git push origin "v$(VERSION)"
-	goreleaser release --clean
+	goreleaser release --clean $(RELEASE_FLAGS)

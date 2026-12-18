@@ -4,10 +4,10 @@
 # built-in sips, iconutil, and ad-hoc codesign).
 #
 # Usage:
-#   bash scripts/package_macos_app.sh [--version v0.8.0-rc.1] [--out ./dist] [--install]
+#   bash scripts/package_macos_app.sh [--version 0.8.1] [--out ./dist] [--install]
 set -euo pipefail
 
-VERSION="v0.8.0-rc.1"
+VERSION="$(git -C "$(dirname "$0")/.." describe --tags --always --dirty 2>/dev/null || echo dev)"
 OUT_DIR="./dist"
 INSTALL_LOCAL=0
 
@@ -20,6 +20,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+VERSION="${VERSION#v}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
 mkdir -p "$OUT_DIR"
 OUT_ABS="$(cd "$OUT_DIR" && pwd -P)"
@@ -41,7 +42,7 @@ fi
 (
   cd "$ROOT"
   GOOS=darwin GOARCH="$GOARCH" CGO_ENABLED=0 \
-    go build -ldflags "-s -w -X github.com/johnwangggg/assay/internal/cli.Version=${VERSION}" \
+    go build -trimpath -ldflags "-s -w -X github.com/johnwangggg/assay/internal/cli.Version=${VERSION}" \
     -o "$APP_BUNDLE/Contents/MacOS/assay" ./cmd/assay
 )
 chmod 755 "$APP_BUNDLE/Contents/MacOS/assay"

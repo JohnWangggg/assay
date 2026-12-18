@@ -65,6 +65,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # Check the submitted history, not GitHub's ephemeral test merge identity.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       # This is the privacy equivalent of a compile error: real session artifacts
       # and personal paths must fail before any release or PR merge, not after.
       - run: scripts/check_public_hygiene.sh
