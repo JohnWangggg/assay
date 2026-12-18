@@ -1,33 +1,21 @@
 ---
-name: Bug report
-about: Something collider did wrong or failed to do
-title: ""
+name: Bug or usability feedback / 问题与体验反馈
+about: Report a reproducible problem or a confusing step in Assay / 复现错误或描述卡点
 labels: bug
 ---
 
-**OS / arch**
-<!-- e.g. macOS 15.2 arm64, Ubuntu 24.04 amd64, Windows 11 amd64 -->
+This issue is public. Use fictitious names. No raw sessions, credentials, paths, project names, configs or unredacted screenshots. Report security problems privately per SECURITY.md.
 
-**assay version**
-<!-- output of `assay --version`, or the commit you built from -->
+此处公开。请使用虚构名称，不要粘贴会话、凭据、路径、真实项目名、配置文件或未脱敏截图。安全问题请按 SECURITY.md 私下报告。
 
-**What you ran**
-<!-- the exact command line, e.g. `assay collide --days 7 --space default` -->
+**Version / 版本** (Quickstart sidebar or `assay --version` / 快速开始侧栏或 CLI)
 
-**What happened**
-<!-- actual output, exit code, what changed on disk -->
+**Platform and entry / 系统与入口** (OS, architecture, App/CLI, install method; for UI: language, theme, window size)
 
-**What you expected**
+**What were you trying to do? / 当时想完成什么？**
 
-**Logs / output**
-<!-- paste relevant stderr/stdout. Do NOT paste conversation text, API keys,
-     or request bodies — collider never logs those unless --debug-unsafe was passed;
-     if it was, redact before pasting -->
+**Steps with sample data / 使用示例数据复现的最少步骤**
 
-```text
+**Expected vs actual / 预期、实际结果或第一处困惑**
 
-```
-
-**Config**
-<!-- relevant snippets of ~/.assay/config.yaml with secrets removed
-     (config should only ever contain ${ENV_VAR} references anyway) -->
+**Impact / 影响** (optional: host, project or batch scope; any unexpected writes, rework or recovery? / 可选：目标范围、误写、返工或恢复情况)

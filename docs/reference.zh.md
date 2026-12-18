@@ -200,7 +200,7 @@ assay patrol --no-notify         # 跑，但不开窗口（调试/CI 用）
 assay patrol --json              # 机器可读（调度器抓输出）
 ```
 
-16b. `assay ui [--project <目录>] [--lang <auto|zh|en>]` — 原生桌面窗口（自动检测系统语言并在侧边栏提供 `中文 / EN` 实时切换，偏好保存在 `state/ui_prefs.json`）。默认打开面向非技术用户的**三卡片「快速开始」主页**：① 一键零 LLM 项目体检（自动发现最近 Claude Code / Codex / OMP 项目，仅展示目录短名、不泄露完整路径）；② 项目级防改坏守卫一键开关（仅写项目内旁路配置 `.claude/settings.local.json` / `.codex/hooks.json` / `.omp/extensions/assay-d4-hook.mjs`，开启前自动备份、关闭逐字节无痕恢复，绝不触碰全局宿主设置）；③ 缓存技能健康（20K 压缩截断预警）与最近一次改动的二次确认一键回滚。原有四张高级证据面板（总览、信号面板、带状态筛选的试用规则 master-detail、裁决日志）收纳在可折叠的「高级证据」侧边栏分组中，对 `state/trials.jsonl`、`state/audit_verdicts.jsonl` 与最新 30 份 `reports/collide-*.json` 仍保持严格只读（含 `usage.cost_known`，未定价或未返回 metered usage 的 remote gateway 显示成本未知而非误导性零美元）。外观与语言偏好存在 `state/ui_prefs.json`（Obsidian / Paper 蓝 / Paper 橙；`zh` / `en`）。
+16b. `assay ui [--project <目录>] [--lang <auto|zh|en>]` — 原生桌面窗口（自动检测系统语言并在侧边栏提供 `中文 / EN` 实时切换，偏好保存在 `state/ui_prefs.json`）。默认打开面向非技术用户的**三卡片「快速开始」主页**：① 只读体检选中项目最近的 Claude Code / Codex / OMP 会话，精确匹配目录，分开展示全套通过、仅局部测试、未验证或失败，缺少证据不算通过。② 开关守卫均需确认项目、目标工具与配置文件（`.claude/settings.local.json` / `.codex/hooks.json` / `.omp/extensions/assay-d4-hook.mjs`）；会话来源可能不同于目标工具，宿主 PATH 需能找到 `assay`。恢复前核对守卫配置；如期间有手动修改，停止恢复，请先比对配置和备份。③ 技能缓存区分接近阈值和达到或超出阈值；二次确认回滚针对最近一次**全局历史批次**，不限当前项目。原有四张高级证据面板（总览、信号面板、带状态筛选的试用规则 master-detail、裁决日志）收纳在可折叠的「高级证据」侧边栏分组中，对 `state/trials.jsonl`、`state/audit_verdicts.jsonl` 与最新 30 份 `reports/collide-*.json` 仍保持严格只读（含 `usage.cost_known`，未定价或未返回 metered usage 的 remote gateway 显示成本未知而非误导性零美元）。外观与语言偏好存在 `state/ui_prefs.json`（Obsidian / Paper 蓝 / Paper 橙；`zh` / `en`）。
 
 16c. `assay mcp` — stdio MCP server（newline-delimited JSON-RPC）。**双时代**：现代客户端（`2026-07-28` 起）没有握手，每个请求在 `_meta["io.modelcontextprotocol/protocolVersion"]` 里声明版本，服务器直接应答；声明了不支持的版本时按规范回 `-32022` 并列出 `supported`，绝不拿旧版本假装应答——那正是规范禁止的静默降级。老的 `initialize` 握手仍照常支持（`2025-06-18` / `2025-03-26` / `2024-11-05`），两种客户端各走各的路。工具面默认只读：`install_health` 返回与 `assay doctor --json` 完全相同的诊断文档（同一份 `collectChecks`，人读的和 agent 读的不会分叉）；`patrol_status` 读巡逻成功时间、报告库存、轮换访问与最新报告摘要；`trial_rules` 读试用期规则及 compliant / violated / unobserved 证据计数；`verdicts_query` 按 verdict、skill、project、rule_hash 查询裁决（默认最新 100 条，上限 500）；`signal_summary` 读与原生信号面板相同的聚合：巡逻成本/价值、试用漏斗、裁决趋势与技能热点。`promote_rule` / `rollback_rule` 复用 `trial resolve` 的同一条写入路径，但每次调用都必须在控制终端由人输入 `yes`；没有 `/dev/tty` 或回答不是精确的 `yes` 就拒绝，agent 不能替人授权。
 
@@ -508,7 +508,7 @@ assay loop assess "$e/method-comparison.json" --rule "$e/method-recovery.rule.js
 - `assay check [--project <目录>] [--last] [--yes] [--lang <auto|zh|en>] [--json]`：零参数、零 LLM 的只读健康体检。自动发现本机最近的 Claude Code、Codex 与 OMP 会话（优先匹配当前目录，否则提供编号清单选择），确认只读后运行确定性轨迹审计与 `20K` 缓存技能体积预警（扫描 `cache/fetched` 与 `cache/bases`），汇总项目守卫状态，并输出大白话中/英体检卡片（或单个 JSON 文档），绝不泄露原始会话路径。
 - `assay check --artifacts [--project <目录>] [--snapshot-dir <目录>] [--retired <名称列表>] [--lang <auto|zh|en>] [--json]`：零 LLM 只读跨工具自生成资产体检。统一扫描本机上下文规则、候选技能、宿主个人技能、自动结晶背包、Claude Code `MEMORY.md`（200 行/25KB 静默截断线）、Cursor `.cursor/rules/*.mdc`（无 glob 的 `alwaysApply: true` 作用域泄漏与旧版 `.cursorrules` 冲突）以及根目录 `AGENTS.md`/`CLAUDE.md` 膨胀；全程绝不改写文件、绝不输出本机原始路径。[第 49 轮实测报告](experiments/2026-12-18-fast-track-round49.md)
 - `assay guard`：项目级、可一键无痕回滚的 `D4` 运行期验证守卫开关，**仅**写入项目内旁路文件（`.claude/settings.local.json`、`.codex/hooks.json` 或 `.omp/extensions/assay-d4-hook.mjs`），遇符号链接以退出码 `2` 拒绝，绝不修改全局宿主配置：
-  - `assay guard on [--project <目录>] [--target <auto|claude-code|codex|omp>] [--binary collider] [--max-blocks 2] [--yes] [--lang <auto|zh|en>] [--json]`：启用前自动将既有目标文件快照备份到 `<home>/state/guard/<hash>.json`，合并注入 D4 Hook 且完整保留用户原有配置项与其他自定义 Hook。
+  - `assay guard on [--project <目录>] [--target <auto|claude-code|codex|omp>] [--binary assay] [--max-blocks 2] [--yes] [--lang <auto|zh|en>] [--json]`：启用前自动将既有目标文件快照备份到 `<home>/state/guard/<hash>.json`，合并注入 D4 Hook 且完整保留用户原有配置项与其他自定义 Hook。
   - `assay guard off [--project <目录>] [--target <auto|claude-code|codex|omp>] [--yes] [--lang <auto|zh|en>] [--json]`：按开启前备份逐字节原样还原（若开启前该文件不存在则直接删除旁路文件）。
   - `assay guard status [--project <目录>] [--lang <auto|zh|en>] [--json]`：只读查看当前项目各宿主的 D4 守卫开启状态。
 
@@ -517,7 +517,7 @@ assay loop assess "$e/method-comparison.json" --rule "$e/method-recovery.rule.js
 导出或运行零 LLM 确定性 `D4` 熔断运行期 Hook（`PreToolUse` / `PostToolUse` / `Stop`），严格保持旁路文件原则，绝不擅自改写宿主配置：
 
 - `assay hook check --event <pre-tool|post-tool|stop> [--state <文件>] [--project <目录>] [--max-blocks 2] [--json]`：从标准输入读取宿主 Hook JSON，按会话维护红绿测试与编辑状态；违规时以退出码 `2` 阻断，单规则触及 `--max-blocks` 次后自动熔断放行以防死循环烧词元；守规模型与 `stop_hook_active=true` 时全程静默放行（退出码 `0`）。
-- `assay hook export --target <claude-code|codex|omp> [--out <目录>] [--project <目录>] [--binary collider] [--max-blocks 2]`：输出或写出透明可审的旁路配置文件与卸载说明，不触碰 `~/.claude/settings.json` 或 `~/.codex/hooks.json`。[D4 熔断 Hook 与 Codex 适配](experiments/2026-12-17-d4-hooks-and-codex.md)
+- `assay hook export --target <claude-code|codex|omp> [--out <目录>] [--project <目录>] [--binary assay] [--max-blocks 2]`：输出或写出透明可审的旁路配置文件与卸载说明，不触碰 `~/.claude/settings.json` 或 `~/.codex/hooks.json`。[D4 熔断 Hook 与 Codex 适配](experiments/2026-12-17-d4-hooks-and-codex.md)
 
 ```bash
 assay loop observe --source alma --episodes --thread example --workspace /demo --project /demo/app --json docs/examples/loop-alma.json

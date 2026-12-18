@@ -19,13 +19,13 @@
 </p>
 
 > **兼容工具：** Claude Code · Codex CLI · Cursor · OMP · OpenCode · Devin CLI · 可选 Nowledge Mem  
-> **当前版本：** **`v0.8.0`** — 三卡片中英双语原生桌面应用（`Assay.app` / `assay ui`）、零参数 `assay check`、一键可逆守卫 `assay guard`、20K 技能截断预警与 Codex 支持。
+> **当前版本：** **`v0.8.1`** — 三卡片中英双语原生桌面应用（`Assay.app` / `assay ui`）、零参数 `assay check`、一键可逆守卫 `assay guard`、20K 技能截断预警与 Codex 支持。
 
 ---
 
 ## 为什么需要 Assay？
 
-| 用 AI 写代码常见的坑 | 以前 | 现在（`v0.8.0`） |
+| 用 AI 写代码常见的坑 | 以前 | 现在（`v0.8.1`） |
 |---|---|---|
 | 助手改完代码跳过测试，或假装通过 | 线上出 Bug 才发现 | **`assay check`** — 5 秒零 LLM 输出大白话健康卡片 |
 | 上游 `SKILL.md` 超过 20K 被宿主截断 | 关键规则被静默丢弃却毫无察觉 | 自动发出 **20K 体积截断预警** |
@@ -45,9 +45,11 @@
 
 直接双击 **`Assay.app`**（或在终端运行 `assay ui`），不弹黑框终端、不记命令、不改全局设置，自动适配系统语言并支持侧边栏 `中文 / EN` 一键切换：
 
-1. **① 一键项目体检**：自动发现本机 Claude Code / Codex / OMP 最近项目，只读扫描输出大白话健康状态（零 LLM、零上传）。
-2. **② 防改坏守卫开关**：一键开启或无痕关闭当前项目的测试先行/收尾验证守卫，开启前自动备份、关闭逐字节原样恢复。
-3. **③ 技能健康与一键回滚**：直观列出接近 20K 截断线的缓存技能，并支持两步确认一键撤销最近一次改动。
+[下载 Apple Silicon 应用](https://github.com/JohnWangggg/assay/releases/tag/v0.8.1)（本地签名，未公证）。Homebrew 提供 CLI：`brew install --cask johnwangggg/tap/assay`，已安装则用 `brew upgrade --cask assay`。守卫需要宿主 PATH 中有 `assay`。遇到卡点请附快速开始侧栏版本号[提交脱敏反馈](https://github.com/JohnWangggg/assay/issues/new?template=bug_report.md)，不必上传日志。
+
+1. **最近会话验证**：选择项目，查看全套通过、仅局部测试、未验证或失败的改动轮数。只读本机记录，不调用模型、不上传。
+2. **项目守卫**：核对目标工具与配置文件，再确认开启或关闭。如果开启后手动改过守卫配置，恢复会停止，请先比对备份。
+3. **技能缓存与历史**：区分接近和达到 20K 阈值。回滚需二次确认，作用于最近的全局批次，不限当前项目。
 
 在 macOS 上零外部依赖一键打包并安装到「应用程序」：
 

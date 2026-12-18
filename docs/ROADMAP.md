@@ -1,6 +1,6 @@
 # Roadmap · The Learning Loop
 
-**2026-12-18 · `v0.8.0` shipped on `main`; unmeasured surface expansion stays capped under [D-005](DECISIONS.md), while [D-006](DECISIONS.md) unblocks fast (48–72h) inward × outward real-data verification in parallel with asynchronous `P0` fieldwork.**
+**2026-12-18 · `v0.8.1` maintenance cycle after `v0.8.0`; unmeasured surface expansion stays capped under [D-005](DECISIONS.md), while [D-006](DECISIONS.md) unblocks fast (48–72h) inward × outward real-data verification in parallel with asynchronous `P0` fieldwork.**
 
 The [dated screening log](experiments/2026-12-16-alpha-fieldwork.md) separates planned features from ordinary repairs and the intentional pilot. Review the pilot after the seven-day window and ordinary screening on 29 December. Before public distribution, check whether an independent reader can revisit the right project, spot changed evidence and recover the stable environment.
 
@@ -50,6 +50,8 @@ Updated at each review or release. An honest zero beats a flattering proxy.
 - **Last drift audit:** `2026-12-18` (Phase 0 baseline)
 
 ## P0 — Establish what we can observe before testing a practice ⏳ open
+
+[Round 50–52 field probes](experiments/2026-12-18-rounds-50-52.md) compare deliberate consent, upstream identity and source overlap. Initial engineering results only: no new eligible task, no first-time participant and no retention decision. Use distinct source IDs to check for reused evidence, not as a task count. Pre-release local probes: 36/36 → 0/36 accidental repeat-click callbacks; 72/88 → 0/88 problematic merge perturbations (22 anchors; 4/216 other updates still omitted); 50 graph references → 36 unique source IDs. These are not 36 user tasks. No proof of safe rename/deletion handling or of measured rework reduction.
 
 The [first review](experiments/2026-12-16-first-review.md) separates repair eligibility from broader evidence. Next, measure whether a new user can explain the distinction and decide whether to investigate a change without coaching. Keep the field trial open until real follow-up data exists.
 

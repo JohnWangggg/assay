@@ -19,13 +19,13 @@
 </p>
 
 > **Works with:** Claude Code · Codex CLI · Cursor · OMP · OpenCode · Devin CLI · optional Nowledge Mem  
-> **Current release:** **`v0.8.0`** — native bilingual desktop app (`Assay.app` / `assay ui`), zero-arg `assay check`, reversible `assay guard`, 20K skill truncation alerts, and Codex support.
+> **Current release:** **`v0.8.1`** — native bilingual desktop app (`Assay.app` / `assay ui`), zero-arg `assay check`, reversible `assay guard`, 20K skill truncation alerts, and Codex support.
 
 ---
 
 ## Why Assay?
 
-| Pain point with AI coding agents | Without guardrails | With Assay (`v0.8.0`) |
+| Pain point with AI coding agents | Without guardrails | With Assay (`v0.8.1`) |
 |---|---|---|
 | Agent skips tests or claims "fixed" without running the suite | You only notice regressions later | **`assay check`** — 5-second zero-LLM health check across recent sessions |
 | Upstream `SKILL.md` quietly crosses the 20K compaction cliff | Crucial rules get silently truncated | Automatic **20K size warnings** before context compaction drops them |
@@ -45,9 +45,11 @@
 
 Double-click **`Assay.app`** (or run `assay ui` from any terminal) — no flags, no global settings edited. Auto-detects system language (`EN` / `中文`) with a live sidebar switcher:
 
-1. **Card 1 — Session Health Check:** auto-discovers recent Claude Code, Codex, and OMP projects and shows a plain-language test-verification card (zero LLM, zero cloud upload).
-2. **Card 2 — Reversible Guardrail:** toggle project-local verification hooks on/off for Claude Code, Codex, or OMP with automatic pre-guard backup and byte-exact restoration.
-3. **Card 3 — Skill Health & Rollback:** flags cached skills approaching the 20K host compaction limit and offers two-step confirmed rollback of the latest applied change.
+[Download the Apple Silicon app](https://github.com/JohnWangggg/assay/releases/tag/v0.8.1) (ad-hoc signed, not notarized). The Homebrew cask supplies the CLI: `brew install --cask johnwangggg/tap/assay` or `brew upgrade --cask assay`. The guard requires `assay` on the host PATH. [Report a confusing step](https://github.com/JohnWangggg/assay/issues/new?template=bug_report.md) with the version in Quickstart, not private logs.
+
+1. **Latest session:** choose a project and compare full-suite passes, targeted-only checks and unverified or failing edits. Local, read-only, no model calls.
+2. **Project guard:** review the host and file before confirming a change. If you edit the guarded file later, restoration stops for manual review.
+3. **Skill cache and history:** distinguish approaching 20K from reaching the threshold. Rollback requires confirmation and applies to the latest global batch, not just this project.
 
 Build `Assay.app` locally on macOS (zero external dependencies):
 
