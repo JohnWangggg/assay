@@ -162,4 +162,4 @@ External skill text is treated as untrusted input. Static scanning, project priv
 
 When did following a popular AI coding rule make your real work *worse*? [Open a sanitized issue](https://github.com/JohnWangggg/assay/issues/new) with the task, the outside advice, your constraint, and what happened next (no private traces or identifiers).
 
-[North Star](docs/NORTH_STAR.md) · [Roadmap](docs/ROADMAP.md) · [Learning Loop](docs/LEARNING_LOOP.md) · [Contributing](CONTRIBUTING.md) · [Releases](https://github.com/JohnWangggg/assay/releases) · [MIT License](LICENSE)
+[North Star](docs/NORTH_STAR.md) · [Roadmap](docs/ROADMAP.md) · [Decision Ledger](docs/DECISIONS.md) · [Anti-Drift Playbook](docs/playbooks/anti-drift/README.md) · [Learning Loop](docs/LEARNING_LOOP.md) · [Contributing](CONTRIBUTING.md) · [Releases](https://github.com/JohnWangggg/assay/releases) · [MIT License](LICENSE)
