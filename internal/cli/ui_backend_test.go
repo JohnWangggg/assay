@@ -8,6 +8,117 @@ import (
 	"testing"
 )
 
+func TestUIEvidenceDoesNotInventSuccess(t *testing.T) {
+	for _, s := range []traceAuditSummary{
+		{},
+		{ProdEpochs: 1, VerifiedProdEpochs: 1, Unknowns: 1},
+		{ProdEpochs: 1},
+	} {
+		for _, zh := range []bool{true, false} {
+			result := checkReportToUI(checkReport{Status: "ok", TraceAudit: &traceAuditReport{Summary: s}}, zh)
+			if result.Severity == "good" {
+				t.Errorf("misleading success for incomplete evidence: %+v", s)
+			}
+		}
+	}
+}
+
+func TestUIGuardRejectsImplicitOrMissingProject(t *testing.T) {
+	home := setupHome(t)
+	t.Chdir(t.TempDir())
+	backend := buildUIBackend(home, "")
+	for _, path := range []string{"", ".", filepath.Join(t.TempDir(), "missing")} {
+		if _, _, err := backend.GuardToggle(path, "codex", true, false); err == nil {
+			t.Error("guard accepted an implicit or missing target")
+		}
+	}
+}
+
+func TestUIGuardRefusesSharedDirectory(t *testing.T) {
+	home, proj, shared := setupHome(t), t.TempDir(), t.TempDir()
+	if err := os.Symlink(shared, filepath.Join(proj, ".codex")); err != nil {
+		t.Skip("symlinks unavailable")
+	}
+	backend := buildUIBackend(home, proj)
+	for _, on := range []bool{true, false} {
+		if _, _, err := backend.GuardToggle(proj, "codex", on, true); err == nil {
+			t.Fatal("refused operation unexpectedly accepted")
+		}
+	}
+	if entries, err := os.ReadDir(shared); err != nil || len(entries) != 0 {
+		t.Fatal("shared directory not preserved")
+	}
+}
+
+func TestUIRollbackRejectsStaleConfirmation(t *testing.T) {
+	home, proj := setupHome(t), t.TempDir()
+	backend := buildUIBackend(home, proj)
+	apply := func(stamp, name string) string {
+		t.Helper()
+		path := filepath.Join(home, "canonical", "global", name, "SKILL.md")
+		tx := newTransaction(home, false)
+		tx.stamp = stamp
+		if _, err := tx.stage(txnFile{Path: path, Target: "canonical", Skill: name}, []byte(name)); err != nil {
+			t.Fatal(err)
+		}
+		if err := tx.commit(); err != nil {
+			t.Fatal(err)
+		}
+		return path
+	}
+	first := apply("20261217T090000Z", "first")
+	shown := backend.SkillsState().LatestStamp
+	if shown != "20261217T090000Z" {
+		t.Fatalf("unexpected displayed stamp %q", shown)
+	}
+	// An unrelated apply leaves the old file's hash valid, so the normal
+	// hand-edit check cannot protect a stale confirmation.
+	second := apply("20261217T100000Z", "second")
+	written := string(mustRead(t, writtenStatePath(home)))
+	for zh, hint := range map[bool]string{true: "刷新", false: "refresh"} {
+		msg, err := backend.RollbackLatest(shown, zh)
+		if msg != "" || err == nil || !strings.Contains(err.Error(), hint) {
+			t.Errorf("expected refresh request, got %q, %v", msg, err)
+		}
+		for path, want := range map[string]string{first: "first", second: "second", writtenStatePath(home): written} {
+			if got, err := os.ReadFile(path); err != nil || string(got) != want {
+				t.Errorf("stale rollback changed %s: %v", filepath.Base(path), err)
+			}
+		}
+	}
+	if _, err := backend.RollbackLatest(backend.SkillsState().LatestStamp, false); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(second); !os.IsNotExist(err) || string(mustRead(t, first)) != "first" {
+		t.Fatal("fresh confirmation did not remove only the second skill")
+	}
+}
+
+func TestUIGuardSandboxHosts(t *testing.T) {
+	for target, command := range map[string]string{
+		"claude-code": "assay hook check --event",
+		"codex":       "assay hook check --event",
+		"omp":         `const BIN = "assay";`,
+	} {
+		t.Run(target, func(t *testing.T) {
+			home, proj := setupHome(t), t.TempDir()
+			backend := buildUIBackend(home, proj)
+			path := filepath.Join(proj, guardConfigRelPath(target))
+			on, _, err := backend.GuardToggle(proj, target, true, false)
+			if err != nil || !on.AnyActive || !strings.Contains(string(mustRead(t, path)), command) {
+				t.Fatalf("guard did not install assay: %v", err)
+			}
+			off, _, err := backend.GuardToggle(proj, target, false, false)
+			if err != nil || off.AnyActive {
+				t.Fatalf("guard off failed: %v", err)
+			}
+			if _, err := os.Stat(path); !os.IsNotExist(err) {
+				t.Fatal("guard left a new config behind")
+			}
+		})
+	}
+}
+
 func TestUIBackendEndToEndCheckGuardAndRollback(t *testing.T) {
 	home := setupHome(t)
 	proj := filepath.Join(t.TempDir(), "ui-demo-app")
@@ -118,6 +229,13 @@ func TestUIBackendEndToEndCheckGuardAndRollback(t *testing.T) {
 	gsOn, msgOn, err := backend.GuardToggle(proj, "claude-code", true, true)
 	if err != nil || !gsOn.AnyActive || !strings.Contains(msgOn, "开启") {
 		t.Fatalf("guard toggle on failed: state=%+v msg=%q err=%v", gsOn, msgOn, err)
+	}
+	installed, err := os.ReadFile(settingsPath)
+	if err != nil || !strings.Contains(string(installed), "assay hook check --event") || strings.Contains(string(installed), "collider hook") {
+		t.Error("desktop guard must invoke the installed Assay executable")
+	}
+	if other := backend.RunCheck(filepath.Dir(proj), true); other.Status != "no_sessions" {
+		t.Error("a child project's session must not be attributed to the selected parent")
 	}
 	gsOff, msgOff, err := backend.GuardToggle(proj, "claude-code", false, true)
 	if err != nil || gsOff.AnyActive || !strings.Contains(msgOff, "关闭") {

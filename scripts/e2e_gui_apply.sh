@@ -4,7 +4,9 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
 
-work=$(mktemp -d "${TMPDIR:-/tmp}/assay-gui-e2e.XXXXXX")
+# Keep the absolute automation socket path below macOS's Unix socket limit.
+work=$(mktemp -d "${TMPDIR:-/tmp}/ag.XXXXXX")
+work=$(cd "$work" && pwd -P)
 pid=""
 cleanup() {
   status=$?

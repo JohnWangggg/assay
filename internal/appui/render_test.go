@@ -1,6 +1,7 @@
 package appui
 
 import (
+	"fmt"
 	"image/png"
 	"os"
 	"path/filepath"
@@ -82,24 +83,26 @@ func buildFixtureAppForRender(t *testing.T, page string, skinIndex int) *app {
 		RunCheck: func(projectPath string, zh bool) QuickstartCheckResult {
 			if !zh {
 				return QuickstartCheckResult{
+					Targeted: 2, Unverified: 6,
 					Status:      "ok",
 					ProjectName: "demo-frontend",
 					SourceLabel: "OMP",
 					Badge:       "Needs review",
 					Severity:    "warn",
 					Headline:    "Across 8 code-edit epochs: 0 full-suite green, 2 targeted-only, 6 unverified/failing.",
-					Detail:      "Workflow note: 8 epochs edited code before seeing a failing test (ignore for greenfield scaffolding).",
+					Detail:      "No failing test observed before 8 edits.",
 					NextHint:    "Tip: enable the guardrail below (removable anytime with byte-exact restore).",
 				}
 			}
 			return QuickstartCheckResult{
+				Targeted: 2, Unverified: 6,
 				Status:      "ok",
 				ProjectName: "示例前端项目",
 				SourceLabel: "OMP",
 				Badge:       "需关注",
 				Severity:    "warn",
 				Headline:    "8 个源码改动周期中，0 个收尾跑通全套、2 个仅跑局部测试、6 个改完未通过/未跑全套。",
-				Detail:      "流程提醒：发现 8 条纪律提醒（如未先复现失败测试就修改源码；若是新建脚手架可忽略）。",
+				Detail:      "修改前未见失败测试：8 轮。",
 				NextHint:    "建议：点击下方卡片开启防改坏守卫（随时可一键无痕关闭）。",
 			}
 		},
@@ -137,6 +140,7 @@ func buildFixtureAppForRender(t *testing.T, page string, skinIndex int) *app {
 		skinIndex: skinIndex,
 		zh:        true,
 		home:      snap.Home,
+		version:   "0.8.1",
 	}
 }
 
@@ -199,63 +203,75 @@ func TestInteractiveClicksNeverPanic(t *testing.T) {
 	}
 }
 
-func TestHeadlessRenderAllPages(t *testing.T) {
-	dumpDir := os.Getenv("ASSAY_UI_SNAPSHOT_DIR")
-	pages := []string{"quickstart", "trials", "verdicts", "overview", "signals"}
-	skins := []struct {
-		name  string
-		index int
-	}{
-		{"obsidian", 0},
-		{"paper-blue", 1},
-	}
-	for _, skin := range skins {
-		for _, p := range pages {
-			name := p
-			if skin.index != 0 {
-				name = p + "-" + skin.name
-			}
-			t.Run(name, func(t *testing.T) {
-				a := buildFixtureAppForRender(t, p, skin.index)
-				tester := ui.NewTester(a.view, 1080, 740)
-				tester.Frame()
-				img := tester.Image()
-				if img == nil || img.Bounds().Dx() == 0 || img.Bounds().Dy() == 0 {
-					t.Fatalf("page %s produced empty image", name)
-				}
-				if dumpDir != "" {
-					if err := os.MkdirAll(dumpDir, 0o700); err != nil {
-						t.Fatal(err)
-					}
-					f, err := os.Create(filepath.Join(dumpDir, name+".png"))
-					if err != nil {
-						t.Fatal(err)
-					}
-					defer f.Close()
-					if err := png.Encode(f, img); err != nil {
-						t.Fatal(err)
-					}
-				}
-			})
+func TestOverviewOpensViolationsWithoutStaleSearch(t *testing.T) {
+	for _, zh := range []bool{true, false} {
+		a := buildFixtureAppForRender(t, "overview", 0)
+		a.zh, a.projectFilter, a.verdictFilter = zh, "no-such-project", 1
+		tester := ui.NewTester(a.view, 900, 650)
+		tester.Frame()
+		if err := tester.Click(a.tr("查看全部违规记录", "View all violations")); err != nil {
+			t.Fatal(err)
+		}
+		tester.Frame()
+		if a.page != "verdicts" || a.projectFilter != "" || a.verdictFilter != 2 {
+			t.Fatal("overview shortcut did not open all violations")
 		}
 	}
+}
+
+func TestHeadlessRenderAllPages(t *testing.T) {
+	dumpDir := os.Getenv("ASSAY_UI_SNAPSHOT_DIR")
 	if dumpDir != "" {
-		t.Run("quickstart-en", func(t *testing.T) {
-			a := buildFixtureAppForRender(t, "quickstart", 0)
-			tester := ui.NewTester(a.view, 1080, 740)
-			tester.Frame()
-			if err := tester.Click("EN"); err != nil {
-				t.Fatalf("Click EN: %v", err)
+		if err := os.MkdirAll(dumpDir, 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for skin, theme := range []string{"", "-paper-blue", "-paper-warm"} {
+		for _, zh := range []bool{true, false} {
+			for _, page := range []string{"quickstart", "trials", "verdicts", "overview", "signals"} {
+				for _, size := range [][2]int{{1080, 740}, {900, 650}} {
+					name := page + theme
+					if !zh {
+						name += "-en"
+					}
+					w, h := size[0], size[1]
+					if w < 1080 {
+						name += fmt.Sprintf("-%dx%d", w, h)
+					}
+					t.Run(name, func(t *testing.T) {
+						a := buildFixtureAppForRender(t, page, skin)
+						a.zh = zh
+						a.qs.setLang(zh)
+						tester := ui.NewTester(a.view, w, h)
+						tester.Frame()
+						img := tester.Image()
+						if img == nil || img.Bounds().Dx() != w || img.Bounds().Dy() != h {
+							t.Fatal("unexpected frame size")
+						}
+						if page == "quickstart" {
+							if !tester.HasText(a.tr("本地运行", "Runs locally") + "  ·  v0.8.1") {
+								t.Fatal("missing release version")
+							}
+							for _, label := range []string{a.tr("重新体检", "Run Check"), a.tr("开启守卫", "Enable guard"), a.tr("回滚此批次", "Roll back batch")} {
+								r, ok := tester.Find(label)
+								if !ok || r.X < 0 || r.Y < 0 || r.X+r.W > float32(w) || r.Y+r.H > float32(h) {
+									t.Errorf("%q outside viewport: %+v", label, r)
+								}
+							}
+						}
+						if dumpDir != "" {
+							f, err := os.Create(filepath.Join(dumpDir, name+".png"))
+							if err != nil {
+								t.Fatal(err)
+							}
+							defer f.Close()
+							if err := png.Encode(f, img); err != nil {
+								t.Fatal(err)
+							}
+						}
+					})
+				}
 			}
-			tester.Frame()
-			f, err := os.Create(filepath.Join(dumpDir, "quickstart-en.png"))
-			if err != nil {
-				t.Fatal(err)
-			}
-			defer f.Close()
-			if err := png.Encode(f, tester.Image()); err != nil {
-				t.Fatal(err)
-			}
-		})
+		}
 	}
 }

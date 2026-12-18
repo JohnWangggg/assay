@@ -2,6 +2,7 @@ package cli
 
 import (
 	"bufio"
+	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -10,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/spf13/cobra"
 
@@ -19,10 +21,11 @@ import (
 const colliderHookMarker = "hook check --event"
 
 type guardBackupRecord struct {
-	Target   string `json:"target"`
-	DestPath string `json:"dest_path"`
-	Existed  bool   `json:"existed"`
-	Original string `json:"original,omitempty"`
+	Target        string `json:"target"`
+	DestPath      string `json:"dest_path"`
+	Existed       bool   `json:"existed"`
+	Original      string `json:"original,omitempty"`
+	WrittenSHA256 string `json:"written_sha256,omitempty"`
 }
 
 type guardActionReport struct {
@@ -192,6 +195,10 @@ func guardTargetActive(project, target string) bool {
 	if err != nil {
 		return false
 	}
+	return guardActiveContent(raw, target)
+}
+
+func guardActiveContent(raw []byte, target string) bool {
 	text := string(raw)
 	if target == "omp" {
 		return strings.Contains(text, "runAssayHook")
@@ -268,52 +275,82 @@ func runGuardOn(cmd *cobra.Command, project, target, binary, lang string, maxBlo
 	return emitGuardAction(cmd.OutOrStdout(), rep, zh, asJSON)
 }
 
+// Only an absent directory entry counts as missing, not a dangling link or a read error.
+func readGuardFile(path string) ([]byte, error) {
+	info, err := os.Lstat(path)
+	if os.IsNotExist(err) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	if !info.Mode().IsRegular() {
+		return nil, withCode(2, "guard: refusing symlink or non-regular file %s", path)
+	}
+	return os.ReadFile(path)
+}
+
+func guardDigest(raw []byte) string {
+	return fmt.Sprintf("%x", sha256.Sum256(raw))
+}
+
+func loadGuardState(bpath, dest, proj, tgt string) ([]byte, *guardBackupRecord, error) {
+	current, err := readGuardFile(dest)
+	if err != nil {
+		return nil, nil, err
+	}
+	raw, err := readGuardFile(bpath)
+	if err != nil || raw == nil {
+		return current, nil, err
+	}
+	var rec guardBackupRecord
+	var fields map[string]json.RawMessage
+	if !utf8.Valid(raw) || json.Unmarshal(raw, &rec) != nil || json.Unmarshal(raw, &fields) != nil ||
+		rec.Target != tgt || rec.DestPath != dest || (!rec.Existed && rec.Original != "") ||
+		string(fields["existed"]) != fmt.Sprint(rec.Existed) || string(fields["original"]) == "null" {
+		return nil, nil, withCode(2, "guard: invalid backup %s; compare manually with %s", bpath, dest)
+	}
+	matches := rec.WrittenSHA256 == guardDigest(current)
+	if fields["written_sha256"] == nil {
+		// Legacy backups did not record flags. Never infer a binary from mutable hooks.
+		expected, err := renderGuardConfig([]byte(rec.Original), tgt, proj, "assay", 2)
+		matches = err == nil && bytes.Equal(current, expected)
+	}
+	if current == nil || !matches {
+		return nil, nil, withCode(2, "guard: cannot verify unchanged config; manually compare %s with backup %s", dest, bpath)
+	}
+	return current, &rec, nil
+}
+
 func enableGuardCore(home, proj, tgt, binary string, maxBlocks int) (guardActionReport, error) {
 	relDest := guardConfigRelPath(tgt)
 	dest := filepath.Join(proj, relDest)
-
-	// Refuse writing through a symlink target.
-	if fi, err := os.Lstat(dest); err == nil && fi.Mode()&os.ModeSymlink != 0 {
-		return guardActionReport{}, withCode(2, "guard on: refusing to write through symlink %s", relDest)
-	}
-
-	// Save original pre-guard backup once (idempotent if already enabled).
 	bpath := guardBackupPath(home, proj, tgt)
-	backupSaved := false
-	if _, err := os.Stat(bpath); os.IsNotExist(err) {
-		rec := guardBackupRecord{Target: tgt, DestPath: dest}
-		if orig, rerr := os.ReadFile(dest); rerr == nil {
-			rec.Existed = true
-			rec.Original = string(orig)
-		}
-		if bbytes, merr := json.MarshalIndent(rec, "", "  "); merr == nil {
-			if werr := paths.WriteFile(bpath, bbytes, 0o600); werr != nil {
-				return guardActionReport{}, werr
-			}
-			backupSaved = true
-		}
+	current, rec, err := loadGuardState(bpath, dest, proj, tgt)
+	if err != nil {
+		return guardActionReport{}, err
 	}
-
-	bin := strings.TrimSpace(binary)
-	if bin == "" {
-		bin = "assay"
+	backupSaved := rec == nil
+	if backupSaved {
+		if !utf8.Valid(current) {
+			return guardActionReport{}, withCode(2, "guard: cannot safely back up non-UTF-8 file %s", dest)
+		}
+		rec = &guardBackupRecord{Target: tgt, DestPath: dest, Existed: current != nil, Original: string(current)}
 	}
-	if tgt == "omp" {
-		var buf strings.Builder
-		if err := runHookExport(&buf, "omp", "", proj, bin, maxBlocks); err != nil {
-			return guardActionReport{}, err
-		}
-		if err := paths.WriteFile(dest, []byte(buf.String()), 0o600); err != nil {
-			return guardActionReport{}, err
-		}
-	} else {
-		merged, err := mergeGuardJSONFile(dest, tgt, proj, bin, maxBlocks)
-		if err != nil {
-			return guardActionReport{}, err
-		}
-		if err := paths.WriteFile(dest, merged, 0o600); err != nil {
-			return guardActionReport{}, err
-		}
+	out, err := renderGuardConfig(current, tgt, proj, binary, maxBlocks)
+	if err != nil {
+		return guardActionReport{}, err
+	}
+	rec.WrittenSHA256 = guardDigest(out)
+	data, err := json.MarshalIndent(rec, "", "  ")
+	if err != nil {
+		return guardActionReport{}, err
+	}
+	if err := paths.WriteFile(bpath, data, 0o600); err != nil {
+		return guardActionReport{}, err
+	}
+	if err := paths.WriteFile(dest, out, 0o600); err != nil {
+		return guardActionReport{}, err
 	}
 
 	return guardActionReport{
@@ -342,12 +379,11 @@ func runGuardOff(cmd *cobra.Command, project, target, lang string, yes, asJSON b
 	relDest := guardConfigRelPath(tgt)
 	bpath := guardBackupPath(home, proj, tgt)
 
-	hasBackup := false
-	var rec guardBackupRecord
-	if raw, rerr := os.ReadFile(bpath); rerr == nil && json.Unmarshal(raw, &rec) == nil {
-		hasBackup = true
+	current, rec, err := loadGuardState(bpath, filepath.Join(proj, relDest), proj, tgt)
+	if err != nil {
+		return err
 	}
-	if !hasBackup && !guardTargetActive(proj, tgt) {
+	if rec == nil && !guardActiveContent(current, tgt) {
 		return emitGuardAction(cmd.OutOrStdout(), guardActionReport{
 			Action:      "already_off",
 			Target:      tgt,
@@ -390,14 +426,11 @@ func disableGuardCore(home, proj, tgt string) (guardActionReport, error) {
 	dest := filepath.Join(proj, relDest)
 	bpath := guardBackupPath(home, proj, tgt)
 
-	var rec guardBackupRecord
-	hasBackup := false
-	if raw, err := os.ReadFile(bpath); err == nil {
-		if json.Unmarshal(raw, &rec) == nil {
-			hasBackup = true
-		}
+	current, rec, err := loadGuardState(bpath, dest, proj, tgt)
+	if err != nil {
+		return guardActionReport{}, err
 	}
-	if !hasBackup && !guardTargetActive(proj, tgt) {
+	if rec == nil && !guardActiveContent(current, tgt) {
 		return guardActionReport{
 			Action:      "already_off",
 			Target:      tgt,
@@ -406,28 +439,32 @@ func disableGuardCore(home, proj, tgt string) (guardActionReport, error) {
 		}, nil
 	}
 
-	restored := false
-	if hasBackup {
+	var replacement []byte
+	if rec != nil {
 		if rec.Existed {
-			if err := paths.WriteFile(dest, []byte(rec.Original), 0o600); err != nil {
-				return guardActionReport{}, err
-			}
-			restored = true
-		} else {
-			_ = os.Remove(dest)
-			restored = true
+			replacement = []byte(rec.Original)
 		}
-		_ = os.Remove(bpath)
 	} else if tgt == "omp" {
-		_ = os.Remove(dest)
+		expected, err := renderGuardConfig(nil, tgt, proj, "assay", 2)
+		if err != nil || !bytes.Equal(current, expected) {
+			return guardActionReport{}, withCode(2, "guard: missing backup; manually compare %s before removal", dest)
+		}
 	} else {
-		stripped, empty, err := stripGuardJSONFile(dest)
+		replacement, err = stripGuardJSON(current, dest)
 		if err != nil {
 			return guardActionReport{}, err
 		}
-		if empty {
-			_ = os.Remove(dest)
-		} else if err := paths.WriteFile(dest, stripped, 0o600); err != nil {
+	}
+	if replacement == nil {
+		err = os.Remove(dest)
+	} else {
+		err = paths.WriteFile(dest, replacement, 0o600)
+	}
+	if err != nil {
+		return guardActionReport{}, err
+	}
+	if rec != nil {
+		if err := os.Remove(bpath); err != nil {
 			return guardActionReport{}, err
 		}
 	}
@@ -437,7 +474,7 @@ func disableGuardCore(home, proj, tgt string) (guardActionReport, error) {
 		Target:      tgt,
 		ProjectName: filepath.Base(proj),
 		ConfigFile:  filepath.ToSlash(relDest),
-		Restored:    restored,
+		Restored:    rec != nil,
 	}, nil
 }
 
@@ -540,11 +577,22 @@ func emitGuardAction(w io.Writer, rep guardActionReport, zh, asJSON bool) error 
 	return nil
 }
 
-func mergeGuardJSONFile(dest, target, project, binary string, maxBlocks int) ([]byte, error) {
+func renderGuardConfig(raw []byte, target, project, binary string, maxBlocks int) ([]byte, error) {
+	binary = strings.TrimSpace(binary)
+	if binary == "" {
+		binary = "assay"
+	}
+	if target == "omp" {
+		var buf bytes.Buffer
+		if err := runHookExport(&buf, target, "", project, binary, maxBlocks); err != nil {
+			return nil, err
+		}
+		return buf.Bytes(), nil
+	}
 	root := map[string]any{}
-	if raw, err := os.ReadFile(dest); err == nil && len(strings.TrimSpace(string(raw))) > 0 {
-		if err := json.Unmarshal(raw, &root); err != nil {
-			return nil, withCode(2, "guard on: existing %s is not valid JSON; refusing to overwrite", filepath.Base(dest))
+	if len(bytes.TrimSpace(raw)) > 0 {
+		if err := json.Unmarshal(raw, &root); err != nil || root == nil {
+			return nil, withCode(2, "guard on: existing %s is not valid JSON; refusing to overwrite", filepath.Base(guardConfigRelPath(target)))
 		}
 	}
 	hooksMap, _ := root["hooks"].(map[string]any)
@@ -589,14 +637,10 @@ func mergeGuardJSONFile(dest, target, project, binary string, maxBlocks int) ([]
 	return append(out, '\n'), nil
 }
 
-func stripGuardJSONFile(dest string) ([]byte, bool, error) {
-	raw, err := os.ReadFile(dest)
-	if err != nil {
-		return nil, true, nil
-	}
+func stripGuardJSON(raw []byte, dest string) ([]byte, error) {
 	root := map[string]any{}
 	if err := json.Unmarshal(raw, &root); err != nil {
-		return nil, false, withCode(2, "guard off: %s is not valid JSON", filepath.Base(dest))
+		return nil, withCode(2, "guard off: %s is not valid JSON", filepath.Base(dest))
 	}
 	if hooksMap, ok := root["hooks"].(map[string]any); ok {
 		for _, evName := range []string{"PreToolUse", "PostToolUse", "Stop"} {
@@ -614,13 +658,13 @@ func stripGuardJSONFile(dest string) ([]byte, bool, error) {
 		}
 	}
 	if len(root) == 0 {
-		return nil, true, nil
+		return nil, nil
 	}
 	out, err := json.MarshalIndent(root, "", "  ")
 	if err != nil {
-		return nil, false, err
+		return nil, err
 	}
-	return append(out, '\n'), false, nil
+	return append(out, '\n'), nil
 }
 
 func filterNonColliderHooks(items []any) []any {

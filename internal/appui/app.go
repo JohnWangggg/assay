@@ -16,28 +16,27 @@ var (
 	iconSignals    = ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>`))
 )
 
-// skinObsidian is the first skin: bowel's flat-on-black language. Pure
-// black ground, hairline separators, data as display type, yellow-green
-// accent. More skins plug in here later; the window takes one at startup.
+var iconAssay = ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 26L15 5H17L29 26H22L16 16L10 26H3Z"/><path d="M14 26H18"/></svg>`))
+
 func skinObsidian() *ui.Theme {
 	t := ui.DarkTheme()
-	t.Background = ui.Hex("#000000")
-	t.Surface = ui.Hex("#101012")
-	t.SurfaceHover = ui.Hex("#18181C")
-	t.SurfacePressed = ui.Hex("#202026")
-	t.Border = ui.Hex("#232328")
-	t.Text = ui.Hex("#F2F2F5")
-	t.TextMuted = ui.Hex("#7E7E88")
-	t.Accent = ui.Hex("#C6F53F")
-	t.AccentText = ui.Hex("#0A0A0A")
+	t.Background = ui.Hex("#101722")
+	t.Surface = ui.Hex("#192332")
+	t.SurfaceHover = ui.Hex("#233246")
+	t.SurfacePressed = ui.Hex("#304258")
+	t.Border = ui.Hex("#36475D")
+	t.Text = ui.Hex("#F1F6FD")
+	t.TextMuted = ui.Hex("#AFBFD1")
+	t.Accent = ui.Hex("#72E1CC")
+	t.AccentText = ui.Hex("#10232B")
+	t.AccentHover = ui.Hex("#92EFDA")
+	t.AccentPressed = ui.Hex("#51C9B5")
+	t.InactiveAccent, t.Focus = t.Accent, t.Accent
+	t.Selection = ui.Hex("#234354")
+	t.Success, t.Danger, t.Warning = colCompliant, colViolated, ui.Hex("#F6C768")
 	return t
 }
 
-// skinPaper is the second skin: warm paper rather than a terminal. It keeps
-// the same flat surfaces and hairline borders, but lifts the ground so long
-// evidence reads like a document. The accent is deliberately interchangeable —
-// blue for the quiet default, orange for people who want the evidence machine
-// to feel more industrial.
 func skinPaper(accent string) *ui.Theme {
 	t := ui.LightTheme()
 	t.Dark = false
@@ -47,20 +46,26 @@ func skinPaper(accent string) *ui.Theme {
 	t.SurfacePressed = ui.Hex("#E4DAC8")
 	t.Border = ui.Hex("#D8CFBD")
 	t.Text = ui.Hex("#171713")
-	t.TextMuted = ui.Hex("#6F695D")
+	t.TextMuted = ui.Hex("#5B574F")
 	if accent == "orange" {
-		t.Accent = ui.Hex("#D95F18")
-		t.AccentHover = ui.Hex("#C65312")
-		t.AccentPressed = ui.Hex("#AE480F")
+		t.Accent = ui.Hex("#AC490B")
+		t.AccentHover = ui.Hex("#943B08")
+		t.AccentPressed = ui.Hex("#763304")
 	} else {
+		t.Background = ui.Hex("#EFF3FA")
+		t.Surface = ui.Hex("#FFFFFF")
+		t.SurfaceHover = ui.Hex("#E6EEFA")
+		t.SurfacePressed = ui.Hex("#D6E3F7")
+		t.Border = ui.Hex("#CAD6E8")
+		t.Text, t.TextMuted = ui.Hex("#142139"), ui.Hex("#485B76")
 		t.Accent = ui.Hex("#2458D8")
 		t.AccentHover = ui.Hex("#1F4CC0")
 		t.AccentPressed = ui.Hex("#1A42A8")
 	}
 	t.AccentText = ui.Hex("#FFFFFF")
-	t.InactiveAccent = t.Accent
+	t.InactiveAccent, t.Focus = t.Accent, t.Accent
 	t.Danger = ui.Hex("#B42318")
-	t.Warning = ui.Hex("#B54708")
+	t.Warning = ui.Hex("#855800")
 	t.Success = ui.Hex("#067647")
 	t.Selection = ui.Hex("#D9E4FF")
 	if accent == "orange" {
@@ -85,44 +90,44 @@ func skinForIndex(index int) *ui.Theme {
 
 // verdict colors, shared by the log and the per-rule evidence chips.
 var (
-	colCompliant  = ui.Hex("#3FB950")
-	colViolated   = ui.Hex("#F85149")
-	colUnobserved = ui.Hex("#8B949E")
-	colAdded      = ui.Hex("#58A6FF")
-	colMuted      = ui.Hex("#6E7681")
+	colCompliant = ui.Hex("#7CDF9B")
+	colViolated  = ui.Hex("#FF8888")
+	colAdded     = ui.Hex("#90BBFF")
 )
 
 func semanticCompliant(c *ui.Context) ui.Color {
 	if c.Theme().Dark {
 		return colCompliant
 	}
-	return ui.Hex("#1B7F3A")
+	return ui.Hex("#096739")
 }
 
 func semanticViolated(c *ui.Context) ui.Color {
 	if c.Theme().Dark {
 		return colViolated
 	}
-	return ui.Hex("#C62828")
+	return ui.Hex("#AE2025")
 }
 
 func semanticAdded(c *ui.Context) ui.Color {
 	if c.Theme().Dark {
 		return colAdded
 	}
-	return ui.Hex("#1D5FCC")
+	return ui.Hex("#174DAE")
 }
 
 func actionColorFor(c *ui.Context, action string) ui.Color {
 	switch action {
 	case "added", "adopted":
 		return semanticAdded(c)
+	case "proposed":
+		return c.Theme().Warning
 	case "rolled_back":
 		return semanticViolated(c)
 	case "distilled", "promoted":
 		return semanticCompliant(c)
 	default:
-		return colMuted
+		return c.Theme().TextMuted
 	}
 }
 
@@ -176,7 +181,9 @@ type app struct {
 	trialStatusFilter int
 	skinIndex         int
 	zh                bool
+	savedLang         string
 	prefsNotice       string
+	version           string
 	verdictFilter     int
 	projectFilter     string
 	home              string
@@ -193,18 +200,18 @@ func (a *app) tr(zh, en string) string {
 // closes, like any GUI app's main loop. The home comes from the CLI so the
 // global --home contract means the same thing on every command.
 func Run(home string) error {
-	return RunWithOptions(home, "auto", nil)
+	return RunWithOptions(home, "auto", nil, "")
 }
 
 // RunWithBackend opens the native desktop window wired to the three-card
 // quickstart backend with automatic OS language detection.
 func RunWithBackend(home string, backend *QuickstartBackend) error {
-	return RunWithOptions(home, "auto", backend)
+	return RunWithOptions(home, "auto", backend, "")
 }
 
 // RunWithOptions opens the native desktop window wired to the three-card
 // quickstart backend and explicit/auto bilingual (zh/en) localization.
-func RunWithOptions(home, lang string, backend *QuickstartBackend) error {
+func RunWithOptions(home, lang string, backend *QuickstartBackend, version string) error {
 	prefs := loadUIPrefs(home)
 	skinIndex := skinIndexFor(prefs.Skin)
 	if skinIndex < 0 {
@@ -216,7 +223,6 @@ func RunWithOptions(home, lang string, backend *QuickstartBackend) error {
 	var qs *quickstartState
 	if backend != nil {
 		startPage = "quickstart"
-		sections["main"] = false
 		qs = newQuickstartState(backend, zh)
 	}
 	a := &app{
@@ -227,6 +233,8 @@ func RunWithOptions(home, lang string, backend *QuickstartBackend) error {
 		skinIndex: skinIndex,
 		zh:        zh,
 		home:      home,
+		savedLang: prefs.Lang,
+		version:   version,
 	}
 	mygo.App.WhenReady(func() {
 		mygo.NewWindow(mygo.WindowOptions{
@@ -245,12 +253,37 @@ func (a *app) view(c *ui.Context) {
 	})
 }
 
+// Keep the radio group’s keyboard navigation and accessible names even when
+// the compact language switch uses locale codes instead of full names.
+func (a *app) segments(c *ui.Context, selected *int, labels ...string) ui.Element {
+	t := c.Theme()
+	parts := ui.SegmentedBase(c, selected, len(labels))
+	parts.Track.Background(t.Background).Padding(3).Gap(2).Radius(9).Children(func() {
+		for i, label := range labels {
+			segment := parts.Segment(i).Label(label).Height(27).Radius(6)
+			if i == *selected {
+				segment.Background(t.Accent).TextColor(t.AccentText)
+			} else if segment.Hovered() {
+				segment.Background(t.SurfaceHover)
+			}
+			if label == "中文" && !a.zh {
+				label = "ZH"
+			}
+			segment.Children(func() { ui.Text(c, label).FontSize(12).SingleLine() })
+		}
+	})
+	return parts.Track.FillEqually()
+}
+
 func (a *app) body(c *ui.Context) {
 	t := c.Theme()
 	ui.Row(c).Fill().AlignItems(ui.Stretch).Background(t.Background).Children(func() {
 		// Sidebar: pages of the evidence machine.
-		ui.Column(c).Width(200).Background(t.Surface).Children(func() {
-			ui.Text(c, "Assay").FontSize(15).Bold().Padding(18, 16)
+		ui.Column(c).Width(196).Shrink(0).Background(t.Surface).Children(func() {
+			ui.Row(c).Padding(20, 16).Gap(10).AlignItems(ui.Center).Children(func() {
+				ui.Box(c).Padding(5).Radius(11).Background(t.Accent).Children(func() { ui.Icon(c, iconAssay).Size(26, 26).TextColor(t.AccentText) })
+				ui.Text(c, "Assay").FontSize(23).Bold()
+			})
 			page := a.page
 			if ui.Sidebar(c, &page, func() {
 				if a.qs != nil {
@@ -272,53 +305,54 @@ func (a *app) body(c *ui.Context) {
 					ui.SidebarItem(c, "verdicts", iconVerdicts, a.tr("裁决记录", "Verdicts"))
 				})
 				a.sections["main"] = open
-			}).Grow(1).Label("Pages").Changed() {
+			}).Grow(1).Gap(5).Label("Pages").Changed() {
 				a.page = page
-				a.chosen = 0
 				if a.qs != nil {
 					a.qs.cancelUndo()
 				}
 			}
 			savePrefs := func() {
-				langCode := "en"
-				if a.zh {
-					langCode = "zh"
-				}
-				if err := saveUIPrefs(a.home, uiPreferences{Skin: skinOrder[a.skinIndex], Lang: langCode}); err != nil {
+				if err := saveUIPrefs(a.home, uiPreferences{Skin: skinOrder[a.skinIndex], Lang: a.savedLang}); err != nil {
 					a.prefsNotice = a.tr("偏好写入失败: ", "Failed to save prefs: ") + err.Error()
 				} else {
 					a.prefsNotice = ""
 				}
 			}
-			ui.Text(c, a.tr("语言", "Language")).FontSize(11).TextColor(t.TextMuted).Padding(6, 16)
-			langIdx := 1
-			if a.zh {
-				langIdx = 0
-			}
-			if ui.Segmented(c.Key("lang"), &langIdx, "中文", "EN").FillEqually().Label("Language").Changed() {
-				a.zh = langIdx == 0
-				if a.qs != nil {
-					a.qs.setLang(a.zh)
+			ui.Column(c).Padding(14).Gap(9).Children(func() {
+				ui.Box(c).Height(1).Background(t.Border)
+				ui.Text(c, a.tr("语言与外观", "Language & theme")).FontSize(12).TextColor(t.TextMuted)
+				langIdx := 1
+				if a.zh {
+					langIdx = 0
 				}
-				savePrefs()
-			}
-			ui.Text(c, a.tr("外观", "Theme")).FontSize(11).TextColor(t.TextMuted).Padding(6, 16)
-			skin := a.skinIndex
-			if ui.Segmented(c.Key("skin"), &skin, a.tr("黑", "Dark"), a.tr("纸蓝", "Blue"), a.tr("纸橙", "Warm")).FillEqually().Label("Skin").Changed() {
-				a.skinIndex = skin
-				savePrefs()
-			}
-			if a.prefsNotice != "" {
-				ui.Text(c, a.prefsNotice).FontSize(10).TextColor(t.Danger).Padding(6, 16)
-			}
-			footer := a.tr("只读视图 · 不写证据账本", "Read-only evidence view")
-			if a.qs != nil {
-				footer = a.tr("本地运行 · 零上传 · 可回滚", "Local · Zero cloud · Reversible")
-			}
-			ui.Text(c, footer).FontSize(11).TextColor(t.TextMuted).SingleLine().Padding(10, 16)
+				if a.segments(c.Key("lang"), &langIdx, "中文", "EN").Label("Language").Changed() {
+					a.zh = langIdx == 0
+					a.savedLang = a.tr("zh", "en")
+					if a.qs != nil {
+						a.qs.setLang(a.zh)
+					}
+					savePrefs()
+				}
+				skin := a.skinIndex
+				if a.segments(c.Key("skin"), &skin, a.tr("深色", "Dark"), a.tr("浅蓝", "Blue"), a.tr("暖纸", "Warm")).Label("Skin").Changed() {
+					a.skinIndex = skin
+					savePrefs()
+				}
+				if a.prefsNotice != "" {
+					ui.Text(c, a.prefsNotice).FontSize(11).TextColor(t.Danger).Wrap()
+				}
+				footer := a.tr("本地证据 · 只读", "Local evidence · Read only")
+				if a.page == "quickstart" {
+					footer = a.tr("本地运行", "Runs locally")
+					if a.version != "" {
+						footer += "  ·  v" + strings.TrimPrefix(a.version, "v")
+					}
+				}
+				ui.Text(c, footer).FontSize(11).TextColor(t.TextMuted)
+			})
 		})
 		// Content.
-		ui.Column(c).Grow(1).Fill().Padding(0, 24).Children(func() {
+		ui.Column(c).Grow(1).MinWidth(0).Fill().Padding(0, 20).Children(func() {
 			switch a.page {
 			case "quickstart":
 				a.quickstartView(c)
@@ -359,62 +393,83 @@ func (a *app) overviewView(c *ui.Context) {
 	}
 
 	ui.Scroll(c).Fill().Padding(0, 4).Children(func() {
-		ui.Text(c, a.tr("证据机器", "Evidence Machine")).FontSize(12).TextColor(t.TextMuted).Padding(20, 0)
-		ui.Row(c).AlignItems(ui.Center).Gap(10).Children(func() {
-			ui.Text(c, fmt.Sprint(active)).FontSize(52).Bold()
-			ui.Text(c, a.tr("条规则在试用中", "rules in probation")).FontSize(15).TextColor(t.TextMuted).Padding(18, 0)
+		a.heading(c, a.tr("总览", "Overview"), a.tr("先核对违规记录，再判断规则是否值得保留。合规不代表有效。", "Review violations in context. Compliance alone does not establish benefit."))
+		ui.Row(c).Gap(10).Children(func() {
+			a.statCard(c, a.tr("试用中", "Active rules"), fmt.Sprint(active), t.Accent)
+			a.statCard(c, a.tr("其中有违规记录", "Active with violations"), fmt.Sprint(violated), semanticViolated(c))
+			a.statCard(c, a.tr("全部裁决", "All verdicts"), fmt.Sprint(len(a.snap.Verdicts)), t.Text)
 		})
-		ui.Text(c, a.tr("巡逻自动测量它们是否被遵守；证据决定晋升还是回滚。", "Patrols measure compliance automatically; evidence decides promotion or rollback.")).FontSize(12).TextColor(t.TextMuted).Padding(6, 0)
-		// A window that shows fewer rows than the ledgers hold must say so: "nothing
-		// recorded" and "nothing readable" look identical otherwise.
-		for _, warning := range a.snap.Warnings {
-			ui.Text(c, warning).FontSize(11).TextColor(semanticViolated(c)).Padding(6, 0)
+		ui.Column(c).Padding(16, 0).Children(func() {
+			ui.Column(c).Background(t.Surface).Radius(14).Padding(20).Gap(8).Children(func() {
+				ui.Text(c, a.tr("裁决构成", "Verdict breakdown")).FontSize(17).Bold()
+				if len(a.snap.Verdicts) == 0 {
+					ui.Text(c, a.tr("暂无可读裁决，无法判断规则执行情况。", "No readable verdicts. Compliance is unknown.")).TextColor(t.Warning).Wrap()
+				} else {
+					a.verdictBar(c, compliant, viol, unobs)
+				}
+				ui.Text(c, a.tr("未观测不计作合规或违规。裁决按记录计数，不是独立任务数。", "Unobserved means neither compliant nor violated. Counts are records, not distinct tasks.")).FontSize(13).TextColor(t.TextMuted).Wrap()
+			})
+		})
+		title, hint := a.tr("核对范围", "Review scope"), a.tr("到试用规则查看原文和时间线，再对照真实任务中的返工与成本。", "Check the rule and timeline in Trial Rules, then compare rework and cost on real tasks.")
+		if violated > 0 {
+			title = a.tr("优先核对违规", "Review violations first")
+			hint = a.tr("在裁决记录中筛选「违规」，核对项目、时间和规则适用范围。", "Filter Verdicts by Violated and check the project, date and scope of each rule.")
+		} else if active == 0 {
+			title = a.tr("暂无可读的在试规则", "No active rules in this snapshot")
+			hint = a.tr("试用规则列出已记录的决策。没有试用记录，不能推断做法是否有效。", "Trial Rules shows recorded decisions. Without a trial, the benefit remains unknown.")
 		}
-
-		hairline(c)
-		ui.Row(c).Children(func() {
-			a.stat(c, a.tr("有违规证据", "With violations"), fmt.Sprint(violated), semanticViolated(c))
-			a.stat(c, a.tr("裁决总量", "Total verdicts"), fmt.Sprint(len(a.snap.Verdicts)), t.Text)
-			a.stat(c, a.tr("合规", "Compliant"), fmt.Sprint(compliant), semanticCompliant(c))
-			a.stat(c, a.tr("违规", "Violated"), fmt.Sprint(viol), semanticViolated(c))
-		})
-
-		hairline(c)
-		ui.Text(c, a.tr("裁决构成", "Verdict Breakdown")).FontSize(12).TextColor(t.TextMuted).Padding(0, 0)
-		a.verdictBar(c, compliant, viol, unobs)
-		ui.Text(c, a.tr("证据只在测量后积累：未观测不是违规，是还没轮到。", "Evidence accumulates only after measurement: unobserved is not a violation.")).FontSize(11).TextColor(t.TextMuted).Padding(10, 0)
+		ui.Text(c, title).FontSize(16).Bold()
+		ui.Text(c, hint).Padding(8, 0).TextColor(t.TextMuted).Wrap()
+		if viol > 0 && ui.Button(c.Key("review-violations"), a.tr("查看全部违规记录", "View all violations")).Clicked() {
+			a.page, a.sections["main"] = "verdicts", true
+			a.projectFilter, a.verdictFilter = "", 2
+			a.vlist.ScrollTo(0, ui.Start)
+		}
 	})
 }
 
-// hairline is bowel's separator: 1px of border color, not a chunky bar.
+func (a *app) heading(c *ui.Context, title, hint string) {
+	t := c.Theme()
+	ui.Column(c).Padding(19, 0).Gap(6).Children(func() {
+		ui.Text(c, title).FontSize(25).Bold()
+		ui.Text(c, hint).FontSize(13).TextColor(t.TextMuted).Wrap()
+		if len(a.snap.Warnings) > 0 {
+			ui.Text(c, a.tr("部分记录无法读取，统计不完整。", "Some records could not be read. Counts are incomplete.")).TextColor(t.Warning).Wrap()
+			if a.page == "overview" {
+				for _, w := range a.snap.Warnings {
+					ui.Text(c, w).TextColor(t.Warning).FontSize(12).Wrap()
+				}
+			}
+		}
+	})
+}
+
 func hairline(c *ui.Context) {
 	ui.Row(c).Padding(10, 0).Children(func() {
 		ui.Box(c).Grow(1).Height(1).Background(c.Theme().Border)
 	})
 }
 
-// stat is one dense column of the grid: big number over a small muted
-// label, bowel's data-as-display-type language.
-func (a *app) stat(c *ui.Context, label, value string, col ui.Color) {
-	ui.Column(c).Grow(1).Gap(2).Padding(8, 0).Children(func() {
-		ui.Text(c, value).FontSize(30).Bold().TextColor(col)
-		ui.Text(c, label).FontSize(11).TextColor(c.Theme().TextMuted)
-	})
-}
-
 func (a *app) statCard(c *ui.Context, label, value string, col ui.Color) {
 	t := c.Theme()
-	ui.Column(c).Grow(1).Background(t.Surface).Radius(10).Padding(14, 16).Gap(4).Children(func() {
-		ui.Text(c, value).FontSize(28).Bold().TextColor(col)
+	ui.Column(c).Grow(1).Basis(0).MinWidth(0).Background(t.Surface).Radius(12).Padding(14, 12).Gap(6).Children(func() {
+		size := float32(26)
+		if len(value) > 7 {
+			size = 18
+		}
+		if value == "0" || value == "—" {
+			col = t.TextMuted
+		}
+		ui.Text(c, value).FontSize(size).Bold().TextColor(col)
 		ui.Text(c, label).FontSize(12).TextColor(t.TextMuted)
 	})
 }
 
 func unobservedTrack(c *ui.Context) ui.Color {
 	if c.Theme().Dark {
-		return ui.Hex("#2A2A30")
+		return ui.Hex("#64768F")
 	}
-	return ui.Hex("#D9D2C3")
+	return ui.Hex("#A3ABBA")
 }
 
 func (a *app) verdictBar(c *ui.Context, compliant, viol, unobs int) {
@@ -426,8 +481,8 @@ func (a *app) verdictBar(c *ui.Context, compliant, viol, unobs int) {
 					ui.Box(c).Grow(float32(n) / float32(total)).Height(10).Background(col)
 				}
 			}
-			seg(compliant, colCompliant)
-			seg(viol, colViolated)
+			seg(compliant, semanticCompliant(c))
+			seg(viol, semanticViolated(c))
 			seg(unobs, unobservedTrack(c))
 		})
 	}
@@ -437,10 +492,10 @@ func (a *app) verdictBar(c *ui.Context, compliant, viol, unobs int) {
 			ui.Textf(c, "%s %d", label, n).FontSize(11).TextColor(c.Theme().TextMuted)
 		})
 	}
-	ui.Row(c).Gap(16).Padding(6, 0).Children(func() {
+	ui.Row(c).Gap(10).Padding(6, 0).Children(func() {
 		legend("●", semanticCompliant(c), a.tr("合规", "Compliant"), compliant)
 		legend("●", semanticViolated(c), a.tr("违规", "Violated"), viol)
-		legend("○", colUnobserved, a.tr("未观测", "Unobserved"), unobs)
+		legend("○", c.Theme().TextMuted, a.tr("未观测", "Unobserved"), unobs)
 	})
 }
 
@@ -452,61 +507,61 @@ func (a *app) signalsView(c *ui.Context) {
 	t := c.Theme()
 	p := a.snap.Patrol
 	ui.Scroll(c).Fill().Padding(0, 4).Children(func() {
-		ui.Text(c, a.tr("信号面板", "Signals")).FontSize(12).TextColor(t.TextMuted).Padding(20, 0)
-		ui.Row(c).Gap(10).Children(func() {
-			a.statCard(c, a.tr("近 30 次报告", "Last 30 reports"), fmt.Sprint(p.Runs), t.Text)
-			a.statCard(c, a.tr("值得打断", "Actionable"), fmt.Sprint(p.HighValueRuns), semanticAdded(c))
-			a.statCard(c, a.tr("验证碰撞", "Collisions"), fmt.Sprint(p.Collisions), semanticCompliant(c))
-			a.statCard(c, a.tr("复发", "Recurrences"), fmt.Sprint(p.Recurrences), semanticViolated(c))
-		})
-		ui.Row(c).Gap(10).Padding(8, 0).Children(func() {
-			a.statCard(c, a.tr("网关成本", "Gateway cost"), patrolCostLabelFor(p, a.zh), t.Text)
-			a.statCard(c, a.tr("输入 tokens", "Input tokens"), compactNumber(p.InTokens), t.Text)
-			a.statCard(c, a.tr("输出 tokens", "Output tokens"), compactNumber(p.OutTokens), t.Text)
-			a.statCard(c, a.tr("最近报告", "Latest report"), shortStamp(p.LatestAt), t.Text)
-		})
-		costNote := a.tr(
-			"“值得打断”沿用巡逻通知标准：有验证碰撞或复发。成本只统计已定价调用，缺 pricing 不按零成本猜测。",
-			"Actionable runs match the patrol alert bar (verified collision or recurrence). Cost sums priced runs only; unpriced gateways are never shown as $0.",
-		)
-		if p.CostUnknownRuns > 0 {
-			costNote = a.tr(
-				fmt.Sprintf("“值得打断”沿用巡逻通知标准：有验证碰撞或复发。%d / %d 次报告成本未知；面板只把已定价部分计入下限。", p.CostUnknownRuns, p.Runs),
-				fmt.Sprintf("Actionable runs match the patrol alert bar. %d / %d report(s) have unknown cost; totals reflect priced runs as a lower bound.", p.CostUnknownRuns, p.Runs),
-			)
+		a.heading(c, a.tr("信号", "Signals"), a.tr("最近 30 份巡逻报告 · 碰撞与复发是复核线索，不代表改进。", "Last 30 patrol reports · Collisions and recurrences are leads, not proof of improvement."))
+		if p.Runs == 0 {
+			ui.Column(c).Padding(18).Background(t.Surface).Radius(12).Gap(6).Children(func() {
+				ui.Text(c, a.tr("暂无可读巡逻报告", "No readable patrol reports")).Bold()
+				ui.Text(c, a.tr("无法估算成本或复发次数。下方仍显示可读的规则与裁决。", "Cost and recurrence counts are unknown. Available rules and verdicts are shown below.")).TextColor(t.TextMuted).Wrap()
+			})
+		} else {
+			ui.Row(c).Gap(10).Children(func() {
+				a.statCard(c, a.tr("近 30 次报告", "Last 30 reports"), fmt.Sprint(p.Runs), t.Text)
+				a.statCard(c, a.tr("待复核报告", "Flagged reports"), fmt.Sprint(p.HighValueRuns), semanticAdded(c))
+				a.statCard(c, a.tr("验证碰撞", "Collisions"), fmt.Sprint(p.Collisions), t.Warning)
+				a.statCard(c, a.tr("复发", "Recurrences"), fmt.Sprint(p.Recurrences), semanticViolated(c))
+			})
+			ui.Row(c).Gap(10).Padding(8, 0).Children(func() {
+				a.statCard(c, a.tr("网关成本", "Gateway cost"), patrolCostLabelFor(p, a.zh), t.Text)
+				a.statCard(c, a.tr("输入 tokens", "Input tokens"), compactNumber(p.InTokens), t.Text)
+				a.statCard(c, a.tr("输出 tokens", "Output tokens"), compactNumber(p.OutTokens), t.Text)
+				a.statCard(c, a.tr("最近报告", "Latest report"), shortStamp(p.LatestAt), t.Text)
+			})
+			costNote := a.tr("待复核报告含验证碰撞或复发。成本仅统计已定价调用。", "Flagged reports contain verified collisions or recurrences. Cost includes priced calls only.")
+			ui.Text(c, costNote).FontSize(12).TextColor(t.TextMuted).Wrap()
+			if p.CostUnknownRuns > 0 {
+				ui.Textf(c, a.tr("%d / %d 份报告成本未知，已知金额仅为下限。", "Cost unknown for %d of %d reports. Any priced total is a lower bound."), p.CostUnknownRuns, p.Runs).TextColor(t.Warning).FontSize(12).Wrap()
+			}
 		}
-		ui.Text(c, costNote).FontSize(11).TextColor(t.TextMuted).Padding(8, 0)
-
 		hairline(c)
-		ui.Text(c, a.tr("试用漏斗", "Probation Funnel")).FontSize(12).TextColor(t.TextMuted).Padding(4, 0)
+		ui.Text(c, a.tr("规则状态", "Rule status")).FontSize(16).Bold().Padding(4, 0)
 		ui.Row(c).Gap(8).Padding(6, 0).Children(func() {
-			a.funnelStage(c, a.tr("待审", "Proposed"), a.snap.Funnel.Proposed, t.Text)
+			a.funnelStage(c, a.tr("待审", "Proposed"), a.snap.Funnel.Proposed, t.Warning)
 			a.funnelStage(c, a.tr("试用中", "Active"), a.snap.Funnel.Active, semanticAdded(c))
 			a.funnelStage(c, a.tr("已晋升", "Promoted"), a.snap.Funnel.Promoted, semanticCompliant(c))
 			a.funnelStage(c, a.tr("已回滚", "Rolled back"), a.snap.Funnel.RolledBack, semanticViolated(c))
-			a.funnelStage(c, a.tr("已拒绝", "Rejected"), a.snap.Funnel.Rejected, colMuted)
+			a.funnelStage(c, a.tr("已拒绝", "Rejected"), a.snap.Funnel.Rejected, t.TextMuted)
 			a.funnelStage(c, a.tr("已蒸馏", "Distilled"), a.snap.Funnel.Distilled, semanticCompliant(c))
 		})
 
 		hairline(c)
-		ui.Text(c, a.tr("裁决趋势", "Verdict Trend")).FontSize(12).TextColor(t.TextMuted).Padding(4, 0)
+		ui.Text(c, a.tr("裁决趋势 · 最近 7 个有记录的日期", "Verdict trend · Last 7 recorded days")).FontSize(16).Bold().Padding(4, 0)
 		if len(a.snap.Trend) == 0 {
 			ui.Text(c, a.tr(
 				"还没有裁决趋势——巡逻轮换审计后，这里会显示最近七个有证据的日期",
 				"No verdict trend yet — recent active audit dates will appear here after patrol audits run.",
-			)).FontSize(12).TextColor(t.TextMuted).Padding(8, 0)
+			)).FontSize(12).TextColor(t.TextMuted).Wrap().Padding(8, 0)
 		}
 		for _, point := range a.snap.Trend {
 			a.trendRow(c, point)
 		}
 
 		hairline(c)
-		ui.Text(c, a.tr("技能热点", "Skill Hotspots")).FontSize(12).TextColor(t.TextMuted).Padding(4, 0)
+		ui.Text(c, a.tr("技能热点", "Skill Hotspots")).FontSize(16).Bold().Padding(4, 0)
 		if len(a.snap.Skills) == 0 {
 			ui.Text(c, a.tr(
 				"还没有技能信号——违规、合规或复发出现后，这里会按证据强度排序",
 				"No skill signals yet — skills will be ranked by evidence strength once audits record verdicts.",
-			)).FontSize(12).TextColor(t.TextMuted).Padding(8, 0)
+			)).FontSize(12).TextColor(t.TextMuted).Wrap().Padding(8, 0)
 		}
 		for _, sig := range a.snap.Skills {
 			a.skillSignalRow(c, sig)
@@ -517,6 +572,9 @@ func (a *app) signalsView(c *ui.Context) {
 func (a *app) funnelStage(c *ui.Context, label string, n int, col ui.Color) {
 	t := c.Theme()
 	ui.Column(c).Grow(1).Background(t.Surface).Radius(8).Padding(10, 12).Gap(2).Children(func() {
+		if n == 0 {
+			col = t.TextMuted
+		}
 		ui.Text(c, fmt.Sprint(n)).FontSize(22).Bold().TextColor(col)
 		ui.Text(c, label).FontSize(11).TextColor(t.TextMuted)
 	})
@@ -535,12 +593,12 @@ func (a *app) trendRow(c *ui.Context, point VerdictTrendPoint) {
 					ui.Box(c).Grow(float32(n) / float32(total)).Height(8).Background(col)
 				}
 			}
-			seg(point.Compliant, colCompliant)
-			seg(point.Violated, colViolated)
+			seg(point.Compliant, semanticCompliant(c))
+			seg(point.Violated, semanticViolated(c))
 			seg(point.Unobserved, unobservedTrack(c))
 		})
-		ui.Column(c).Width(92).Children(func() {
-			ui.Textf(c, "✓%d ✗%d ○%d", point.Compliant, point.Violated, point.Unobserved).FontSize(10).TextColor(t.TextMuted)
+		ui.Column(c).Width(115).Children(func() {
+			ui.Textf(c, "✓%d ✗%d ○%d", point.Compliant, point.Violated, point.Unobserved).FontSize(12).TextColor(t.TextMuted)
 		})
 	})
 }
@@ -550,7 +608,7 @@ func (a *app) skillSignalRow(c *ui.Context, sig SkillSignal) {
 	evidence := sig.evidence()
 	ui.Row(c).Gap(10).AlignItems(ui.Center).Padding(5, 0).Children(func() {
 		ui.Column(c).Width(190).Children(func() {
-			ui.Text(c, sig.Label).FontSize(12).SingleLine()
+			ui.Text(c, sig.Label).FontSize(12).SingleLine().Ellipsis("…")
 		})
 		ui.Row(c).Grow(1).Height(8).Gap(1).Children(func() {
 			seg := func(n int, col ui.Color) {
@@ -558,16 +616,16 @@ func (a *app) skillSignalRow(c *ui.Context, sig SkillSignal) {
 					ui.Box(c).Grow(float32(n) / float32(evidence)).Height(8).Background(col)
 				}
 			}
-			seg(sig.Compliant, colCompliant)
-			seg(sig.Violated, colViolated)
+			seg(sig.Compliant, semanticCompliant(c))
+			seg(sig.Violated, semanticViolated(c))
 			seg(sig.Unobserved, unobservedTrack(c))
 		})
-		ui.Column(c).Width(150).Children(func() {
+		ui.Column(c).Width(185).Children(func() {
 			label := fmt.Sprintf("✓%d ✗%d ○%d", sig.Compliant, sig.Violated, sig.Unobserved)
 			if sig.Recurrences > 0 {
-				label += fmt.Sprintf("  复发%d", sig.Recurrences)
+				label += fmt.Sprintf(a.tr("  复发 %d", "  Recurred %d"), sig.Recurrences)
 			}
-			ui.Text(c, label).FontSize(10).TextColor(t.TextMuted)
+			ui.Text(c, label).FontSize(12).TextColor(t.TextMuted)
 		})
 	})
 }
@@ -637,14 +695,28 @@ func matchesTrialStatusFilter(action string, filter int) bool {
 	}
 }
 
+func (a *app) search(c *ui.Context, key string, query *string, hint, label string) {
+	ui.Row(c).Gap(10).AlignItems(ui.Center).Children(func() {
+		ui.TextInput(c.Key(key), query).Placeholder(hint).Grow(1).MinWidth(0).Label(label)
+		if *query != "" && ui.Button(c.Key(key+"-clear"), a.tr("清空", "Clear")).Clicked() {
+			*query = ""
+		}
+	})
+}
+
+func (a *app) emptyResults(c *ui.Context, message string) {
+	ui.Column(c).Background(c.Theme().Surface).Padding(22).Radius(12).Children(func() { ui.Text(c, message).FontSize(14).Wrap() })
+}
+
 func (a *app) trialsView(c *ui.Context) {
 	t := c.Theme()
 	rules := a.snap.Rules
 
-	ui.Text(c, a.tr("试用规则", "Trial Rules")).FontSize(12).TextColor(t.TextMuted).Padding(16, 0)
-	ui.Row(c).Gap(10).AlignItems(ui.Center).Children(func() {
+	a.heading(c, a.tr("试用规则", "Trial Rules"), a.tr("选择规则核对原文、状态和裁决。晋升含蒸馏，待审含拒绝。", "Select a rule to check its text and history. Promoted includes distilled; Pending includes rejected."))
+	oldFilter, oldStatus := a.filter, a.trialStatusFilter
+	ui.Column(c).Gap(10).Children(func() {
 		st := a.trialStatusFilter
-		if ui.Segmented(c.Key("trial-status-filter"), &st,
+		if a.segments(c.Key("trial-status-filter"), &st,
 			a.tr("全部", "All"),
 			a.tr("试用中", "Active"),
 			a.tr("已晋升", "Promoted"),
@@ -654,13 +726,7 @@ func (a *app) trialsView(c *ui.Context) {
 			a.trialStatusFilter = st
 			a.chosen = 0
 		}
-		ui.TextInputBase(c.Key("trial-filter"), &a.filter).Placeholder(a.tr("搜索规则或项目…", "Search rules or projects…")).Grow(1).Label("Filter rules")
-		if strings.TrimSpace(a.filter) != "" {
-			if ui.Button(c.Key("trial-filter-clear"), a.tr("清空", "Clear")).Clicked() {
-				a.filter = ""
-				a.chosen = 0
-			}
-		}
+		a.search(c, "trial-filter", &a.filter, a.tr("搜索规则、项目或技能…", "Search rules, projects or skills…"), "Filter rules")
 	})
 	hairline(c)
 
@@ -682,15 +748,21 @@ func (a *app) trialsView(c *ui.Context) {
 		shown = append(shown, i)
 	}
 
+	if len(shown) == 0 {
+		a.list.Selected = nil
+		a.emptyResults(c, emptyTrialsTextFor(len(rules) == 0, a.zh))
+		return
+	}
 	if a.chosen < 0 || a.chosen >= len(shown) {
 		a.chosen = 0
 	}
-	ui.Row(c).Grow(1).Fill().AlignItems(ui.Stretch).Gap(0).Children(func() {
-		ui.Column(c).Width(420).Shrink(0).AlignItems(ui.Stretch).Children(func() {
-			if len(shown) > 0 {
-				a.list.Selected = &a.chosen
-			} else {
-				a.list.Selected = nil
+	ui.Row(c).Grow(1).Fill().AlignItems(ui.Stretch).Gap(6).Children(func() {
+		ui.Column(c).WidthPercent(43).Shrink(0).AlignItems(ui.Stretch).Children(func() {
+			a.list.Selected = &a.chosen
+			a.list.SelectionColor = t.Selection
+			if oldFilter != a.filter || oldStatus != a.trialStatusFilter {
+				a.list.Choose(0)
+				a.list.ScrollTo(0, ui.Start)
 			}
 			a.list.Key = func(i int) any {
 				if i < 0 || i >= len(shown) {
@@ -709,11 +781,7 @@ func (a *app) trialsView(c *ui.Context) {
 					return
 				}
 				a.trialRow(c, rules[shown[i]])
-			}).Grow(1).Children(func() {
-				if len(shown) == 0 {
-					ui.Text(c, emptyTrialsTextFor(len(rules) == 0, a.zh)).TextColor(t.TextMuted).Padding(16)
-				}
-			})
+			}).Grow(1)
 			ui.Row(c).Padding(8, 0).Children(func() {
 				ui.Text(c, a.tr(
 					fmt.Sprintf("%d / %d 条", len(shown), len(rules)),
@@ -721,7 +789,6 @@ func (a *app) trialsView(c *ui.Context) {
 				)).FontSize(11).TextColor(t.TextMuted)
 			})
 		})
-		ui.Divider(c)
 		// mygo's ui.List sets *Selected = -1 when the previously selected Key
 		// disappears after switching status filters. Clamp again before indexing!
 		if len(shown) > 0 && (a.chosen < 0 || a.chosen >= len(shown)) {
@@ -741,37 +808,29 @@ func (a *app) trialsView(c *ui.Context) {
 // and the verdict timeline the audits have recorded against it.
 func (a *app) detailView(c *ui.Context, r RuleState) {
 	t := c.Theme()
-	ui.Scroll(c).Grow(1).Fill().Padding(12, 20).Children(func() {
+	ui.Scroll(c.Key(r.Hash)).Grow(1).Basis(0).MinWidth(0).Background(t.Surface).Radius(12).Padding(14, 16).Children(func() {
 		ui.Text(c, a.tr("规则全文", "Full Rule")).FontSize(11).TextColor(t.TextMuted).Padding(4, 0)
-		ui.Text(c, r.Text).FontSize(13).Wrap()
+		ui.Text(c, r.Text).FontSize(14).Wrap()
 		ui.Row(c).Gap(12).Padding(12, 0).AlignItems(ui.Center).Children(func() {
 			ui.Text(c, actionLabelFor(r.Action, a.zh)).FontSize(12).Bold().TextColor(actionColorFor(c, r.Action)).SingleLine().Shrink(0)
 			if sk := shortSkill(r.Skill); sk != "" {
 				ui.Text(c, sk).FontSize(12).TextColor(t.TextMuted).SingleLine().Ellipsis("…")
 			}
 		})
-		ui.Row(c).Gap(14).Padding(0, 0).Children(func() {
-			chip := func(label string, n int, col ui.Color) {
-				ui.Row(c).Gap(5).AlignItems(ui.Center).Children(func() {
-					ui.Text(c, "●").FontSize(10).TextColor(col)
-					ui.Textf(c, "%s %d", label, n).FontSize(12)
-				})
-			}
-			chip(a.tr("合规", "Compliant"), r.Compliant, semanticCompliant(c))
-			chip(a.tr("违规", "Violated"), r.Violated, semanticViolated(c))
-			chip(a.tr("未观测", "Unobserved"), r.Unobserved, colUnobserved)
-		})
+		if r.Compliant+r.Violated+r.Unobserved > 0 {
+			a.verdictBar(c, r.Compliant, r.Violated, r.Unobserved)
+		}
 		hairline(c)
 		ui.Text(c, a.tr("裁决时间线", "Verdict Timeline")).FontSize(11).TextColor(t.TextMuted).Padding(4, 0)
 		hist := a.snap.History[r.Hash]
 		if len(hist) == 0 {
 			ui.Text(c, a.tr(
-				"还没有裁决记录——轮换尚未覆盖或证据未出现",
-				"No verdicts recorded yet — patrol rotation has not observed this rule yet.",
-			)).FontSize(12).TextColor(t.TextMuted).Padding(4, 0)
+				"暂无可读裁决，无法判断执行情况。",
+				"No readable verdicts for this rule. Compliance is unknown.",
+			)).FontSize(13).TextColor(t.TextMuted).Wrap().Padding(4, 0)
 		}
 		for _, v := range hist {
-			col := colUnobserved
+			col := t.TextMuted
 			mark := "○"
 			switch v.Verdict {
 			case "compliant":
@@ -782,7 +841,7 @@ func (a *app) detailView(c *ui.Context, r RuleState) {
 			ui.Row(c).Gap(8).Padding(3, 0).AlignItems(ui.Center).Children(func() {
 				ui.Text(c, mark).FontSize(11).TextColor(col)
 				ui.Text(c, shortDateTime(v.TS)).FontSize(11).TextColor(t.TextMuted).SingleLine()
-				ui.Text(c, verdictLabelFor(v.Verdict, a.zh)).FontSize(11).TextColor(col).SingleLine()
+				ui.Text(c, verdictLabelFor(v.Verdict, a.zh)).FontSize(12).Bold().TextColor(col).SingleLine()
 			})
 		}
 	})
@@ -791,7 +850,7 @@ func (a *app) detailView(c *ui.Context, r RuleState) {
 func (a *app) trialRow(c *ui.Context, r RuleState) {
 	t := c.Theme()
 	sk := shortSkill(r.Skill)
-	ui.Row(c).Padding(8, 6).Gap(8).AlignItems(ui.Center).Children(func() {
+	ui.Row(c).Padding(13, 9).Gap(8).AlignItems(ui.Center).Children(func() {
 		ui.Column(c).Grow(1).MinWidth(0).Gap(3).Children(func() {
 			ui.Text(c, r.Summary).FontSize(13).SingleLine().Ellipsis("…")
 			ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
@@ -814,10 +873,11 @@ func (a *app) verdictsView(c *ui.Context) {
 	t := c.Theme()
 	vs := a.snap.Verdicts
 
-	ui.Text(c, a.tr("裁决记录", "Verdict Log")).FontSize(12).TextColor(t.TextMuted).Padding(16, 0)
-	ui.Row(c).Gap(12).AlignItems(ui.Center).Padding(0, 0).Children(func() {
+	a.heading(c, a.tr("裁决记录", "Verdict Log"), a.tr("按规则和项目核对记录。未观测不等于违规，也不能证明合规。", "Check each rule in context. Unobserved is neither a violation nor evidence of compliance."))
+	oldFilter, oldKind := a.projectFilter, a.verdictFilter
+	ui.Column(c).Gap(10).Children(func() {
 		filter := a.verdictFilter
-		if ui.Segmented(c.Key("verdict-filter"), &filter,
+		if a.segments(c.Key("verdict-filter"), &filter,
 			a.tr("全部", "All"),
 			a.tr("合规", "Compliant"),
 			a.tr("违规", "Violated"),
@@ -825,10 +885,10 @@ func (a *app) verdictsView(c *ui.Context) {
 		).Label("Verdict kind").Changed() {
 			a.verdictFilter = filter
 		}
-		ui.TextInputBase(c.Key("verdict-project"), &a.projectFilter).Placeholder(a.tr("项目或 skill 过滤…", "Filter by project or skill…")).Width(220).Label("Filter verdict projects")
+		a.search(c, "verdict-project", &a.projectFilter, a.tr("搜索项目、技能或规则…", "Search projects, skills or rules…"), "Filter verdict projects")
 	})
 	hairline(c)
-
+	needle := strings.ToLower(strings.TrimSpace(a.projectFilter))
 	var shown []int
 	for i, v := range vs {
 		if a.verdictFilter != 0 {
@@ -837,16 +897,19 @@ func (a *app) verdictsView(c *ui.Context) {
 				continue
 			}
 		}
-		if strings.TrimSpace(a.projectFilter) != "" {
-			needle := strings.ToLower(strings.TrimSpace(a.projectFilter))
-			hay := strings.ToLower(v.Skill + " " + verdictProject(v.Skill))
-			if !strings.Contains(hay, needle) {
-				continue
-			}
+		if needle != "" && !strings.Contains(strings.ToLower(v.Skill+" "+verdictProject(v.Skill)+" "+v.RuleText), needle) {
+			continue
 		}
 		shown = append(shown, i)
 	}
 
+	if len(shown) == 0 {
+		a.emptyResults(c, emptyVerdictsTextFor(len(vs) == 0, a.zh))
+		return
+	}
+	if oldFilter != a.projectFilter || oldKind != a.verdictFilter {
+		a.vlist.ScrollTo(0, ui.Start)
+	}
 	a.vlist.Key = func(i int) any {
 		if i < 0 || i >= len(shown) {
 			return ""
@@ -864,11 +927,7 @@ func (a *app) verdictsView(c *ui.Context) {
 			return
 		}
 		a.verdictRow(c, vs[shown[i]])
-	}).Grow(1).Children(func() {
-		if len(shown) == 0 {
-			ui.Text(c, emptyVerdictsTextFor(len(vs) == 0, a.zh)).TextColor(t.TextMuted).Padding(16)
-		}
-	})
+	}).Grow(1)
 	ui.Row(c).Padding(8, 0).Children(func() {
 		ui.Text(c, a.tr(
 			fmt.Sprintf("%d / %d 条", len(shown), len(vs)),
@@ -899,12 +958,12 @@ func emptyTrialsText(noRules bool) string {
 func emptyTrialsTextFor(noRules, zh bool) string {
 	if !zh {
 		if noRules {
-			return "No trial rules yet — approved collisions or `trial adopt` rules enter probation here."
+			return "No readable trial rules. Reviewed rules appear here after adoption."
 		}
 		return "No matching trial rules — relax the filter or search text."
 	}
 	if noRules {
-		return "还没有试用规则——碰撞审查或 trial adopt 通过后，规则会先在这里进入试用期"
+		return "暂无可读的试用规则。经审查并采用的规则会显示在这里。"
 	}
 	return "没有匹配的试用规则——放宽过滤条件试试"
 }
@@ -916,19 +975,19 @@ func emptyVerdictsText(noVerdicts bool) string {
 func emptyVerdictsTextFor(noVerdicts, zh bool) string {
 	if !zh {
 		if noVerdicts {
-			return "No verdicts recorded yet — evidence accumulates here after patrol audits run."
+			return "No readable verdicts. Without audit records, compliance is unknown."
 		}
 		return "No verdicts match this filter — clear the search or switch verdict category."
 	}
 	if noVerdicts {
-		return "还没有裁决入账——巡逻轮换审计后，证据会在这里积累"
+		return "暂无可读裁决。没有审计记录，无法判断执行情况。"
 	}
 	return "当前过滤条件下没有裁决——清空项目过滤或切换类别"
 }
 
 func (a *app) verdictRow(c *ui.Context, v VerdictRow) {
 	t := c.Theme()
-	col := colUnobserved
+	col := t.TextMuted
 	mark := "○"
 	switch v.Verdict {
 	case "compliant":
@@ -936,10 +995,10 @@ func (a *app) verdictRow(c *ui.Context, v VerdictRow) {
 	case "violated":
 		col, mark = semanticViolated(c), "●"
 	}
-	ui.Row(c).Padding(7, 4).Gap(10).AlignItems(ui.Center).Children(func() {
+	ui.Row(c).Padding(13, 10).Gap(10).AlignItems(ui.Center).Children(func() {
 		ui.Text(c, mark).TextColor(col).FontSize(13)
 		ui.Column(c).Grow(1).MinWidth(0).Gap(2).Children(func() {
-			ui.Text(c, trimTo(v.RuleText, 140)).FontSize(12).SingleLine().Ellipsis("…")
+			ui.Text(c, trimTo(v.RuleText, 140)).FontSize(14).SingleLine().Ellipsis("…")
 			ui.Row(c).Gap(8).Children(func() {
 				ui.Text(c, shortSkill(v.Skill)).FontSize(11).TextColor(t.TextMuted).SingleLine().Ellipsis("…")
 				ui.Text(c, shortDateTime(v.TS)).FontSize(11).TextColor(t.TextMuted).SingleLine()

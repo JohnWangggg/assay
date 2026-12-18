@@ -3,8 +3,80 @@ package appui
 import (
 	"strings"
 	"testing"
+	"unicode"
 	"unicode/utf8"
+
+	"github.com/egoist/mygo/ui"
 )
+
+func TestThemeKeepsLanguagePreference(t *testing.T) {
+	for _, saved := range []string{"", "zh"} {
+		a := buildFixtureAppForRender(t, "overview", 0)
+		a.zh, a.savedLang = false, saved // OS or CLI language can differ from saved settings.
+		tester := ui.NewTester(a.view, 900, 650)
+		tester.Frame()
+		if err := tester.Click("Warm"); err != nil {
+			t.Fatal(err)
+		}
+		tester.Frame()
+		if got := loadUIPrefs(a.home); got.Lang != saved || got.Skin != skinPaperOrangeName {
+			t.Fatalf("theme changed saved language %q: %+v", saved, got)
+		}
+	}
+}
+
+func TestCompactEvidenceSearch(t *testing.T) {
+	a := buildFixtureAppForRender(t, "trials", 2)
+	a.zh = false
+	a.chosen = -1
+	tester := ui.NewTester(a.view, 900, 650)
+	tester.Frame()
+	click := func(label string) {
+		t.Helper()
+		if err := tester.Click(label); err != nil {
+			t.Fatal(err)
+		}
+		tester.Frame()
+	}
+	click("Filter rules")
+	tester.Type("SAMPLE-CLI")
+	tester.Frame()
+	if !tester.HasText("1 / 3 rules") || a.chosen != 0 || a.list.Key(0) != "h2" {
+		t.Fatal("search did not select the matching project rule")
+	}
+	click("Clear")
+	click("Verdicts")
+	click("Filter verdict projects")
+	tester.Type("no-such-project")
+	tester.Frame()
+	if !tester.HasText(emptyVerdictsTextFor(false, false)) {
+		t.Fatal("missing no-match message")
+	}
+	click("Clear")
+	if !tester.HasText("2 / 2 rows") {
+		t.Fatal("clearing search did not restore verdicts")
+	}
+}
+
+func TestEnglishEvidenceLabels(t *testing.T) {
+	for _, page := range []string{"overview", "signals", "trials", "verdicts"} {
+		a := buildFixtureAppForRender(t, page, 0)
+		a.zh = false
+		// Rule content is user data, not a translatable label.
+		a.snap.Rules, a.snap.Verdicts = nil, nil
+		tester := ui.NewTester(a.view, 900, 650)
+		tester.Frame()
+		if !tester.HasText("ZH") {
+			t.Fatal("missing visible language code")
+		}
+		for _, text := range tester.Texts() {
+			// Texts also includes the required accessible name of the ZH switch.
+			if text != "中文" && strings.ContainsFunc(text, func(r rune) bool { return unicode.Is(unicode.Han, r) }) {
+				t.Errorf("%s: untranslated %q", page, text)
+			}
+		}
+	}
+}
 
 // The panel labels are user text and this window is Chinese-first, so every cut in
 // it has to happen on rune boundaries. trimTo sliced bytes; `strings.Fields` had

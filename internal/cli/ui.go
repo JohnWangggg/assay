@@ -37,7 +37,7 @@ func runUICmd(cmd *cobra.Command, project, lang string) error {
 		return err
 	}
 	backend := buildUIBackend(home, project)
-	return appui.RunWithOptions(home, lang, backend)
+	return appui.RunWithOptions(home, lang, backend, Version)
 }
 
 func launchedFromAppBundle() bool {
@@ -59,7 +59,9 @@ func buildUIBackend(home, explicitProject string) *appui.QuickstartBackend {
 	}
 	cleanExplicit := strings.TrimSpace(explicitProject)
 	if cleanExplicit != "" {
-		cleanExplicit = filepath.Clean(cleanExplicit)
+		if abs, err := filepath.Abs(cleanExplicit); err == nil {
+			cleanExplicit = abs
+		}
 	}
 
 	projectDisplayName := func(p string) string {
@@ -76,9 +78,6 @@ func buildUIBackend(home, explicitProject string) *appui.QuickstartBackend {
 		}
 		if cleanExplicit != "" {
 			return cleanExplicit
-		}
-		if cwd, err := os.Getwd(); err == nil && cwd != "" {
-			return filepath.Clean(cwd)
 		}
 		return ""
 	}
@@ -126,21 +125,17 @@ func buildUIBackend(home, explicitProject string) *appui.QuickstartBackend {
 
 		RunCheck: func(projectPath string, zh bool) appui.QuickstartCheckResult {
 			candidates := discoverLocalSessions()
-			target := strings.TrimSpace(projectPath)
-			if target != "" {
-				target = filepath.Clean(target)
-			}
+			target := resolveUIProject(projectPath)
 			var chosen *discoveredSession
 			if target != "" {
 				for i := range candidates {
 					c := candidates[i]
-					if c.Project == target || (c.ProjectName != "~" && (almaWithin(target, c.Project) || almaWithin(c.Project, target))) {
+					// A nested workspace can use a different host and its own guard.
+					if c.Project == target {
 						chosen = &c
 						break
 					}
 				}
-			} else if len(candidates) > 0 {
-				chosen = &candidates[0]
 			}
 			if chosen == nil {
 				if zh {
@@ -169,12 +164,16 @@ func buildUIBackend(home, explicitProject string) *appui.QuickstartBackend {
 
 		GuardStatus: func(projectPath string) appui.QuickstartGuardState {
 			proj := resolveUIProject(projectPath)
+			if !validUIGuardProject(proj, cleanUserHome) {
+				return appui.QuickstartGuardState{}
+			}
 			return buildGuardUIState(proj, projectDisplayName)
 		},
 
 		GuardToggle: func(projectPath, target string, enable, zh bool) (appui.QuickstartGuardState, string, error) {
 			proj := resolveUIProject(projectPath)
-			if proj == "" {
+			if strings.TrimSpace(projectPath) == "" || !validUIGuardProject(proj, cleanUserHome) ||
+				(target != "claude-code" && target != "codex" && target != "omp") {
 				if zh {
 					return appui.QuickstartGuardState{}, "", fmt.Errorf("未识别到目标项目目录")
 				}
@@ -184,8 +183,21 @@ func buildUIBackend(home, explicitProject string) *appui.QuickstartBackend {
 			if err != nil {
 				return buildGuardUIState(proj, projectDisplayName), "", err
 			}
+			// A project-local config directory may itself link to a shared host config.
+			for p := filepath.Join(proj, guardConfigRelPath(tgt)); p != proj; p = filepath.Dir(p) {
+				fi, statErr := os.Lstat(p)
+				if os.IsNotExist(statErr) {
+					continue
+				}
+				if statErr != nil || fi.Mode()&os.ModeSymlink != 0 {
+					if zh {
+						return appui.QuickstartGuardState{}, "", fmt.Errorf("配置路径不可访问或包含符号链接，未修改")
+					}
+					return appui.QuickstartGuardState{}, "", fmt.Errorf("config path inaccessible or symlinked; no changes made")
+				}
+			}
 			if enable {
-				rep, err := enableGuardCore(home, proj, tgt, "collider", 2)
+				rep, err := enableGuardCore(home, proj, tgt, "assay", 2)
 				if err != nil {
 					return buildGuardUIState(proj, projectDisplayName), "", err
 				}
@@ -248,20 +260,11 @@ func buildUIBackend(home, explicitProject string) *appui.QuickstartBackend {
 				})
 			}
 
-			latestStamp := ""
-			stamps := listBackupStamps(home)
-			for i := len(stamps) - 1; i >= 0; i-- {
-				if m, err := readManifest(home, stamps[i]); err == nil && len(m.Files) > 0 {
-					latestStamp = stamps[i]
-					break
-				}
-			}
-
 			return appui.QuickstartSkillsState{
 				CachedCount:   cachedCount,
 				Warnings:      warnings,
 				RecentApplies: recent,
-				LatestStamp:   latestStamp,
+				LatestStamp:   latestUIRollbackStamp(home),
 			}
 		},
 
@@ -277,6 +280,13 @@ func buildUIBackend(home, explicitProject string) *appui.QuickstartBackend {
 				return "", err
 			}
 			defer release()
+			// Another apply may have committed since the user saw this stamp.
+			if stamp != latestUIRollbackStamp(home) {
+				if zh {
+					return "", fmt.Errorf("回滚历史已变化，未作修改。请刷新后重新确认")
+				}
+				return "", fmt.Errorf("rollback history changed; no changes made. Please refresh and confirm again")
+			}
 			var out bytes.Buffer
 			if err := rollbackStamp(&out, home, stamp, false); err != nil {
 				return "", err
@@ -287,6 +297,33 @@ func buildUIBackend(home, explicitProject string) *appui.QuickstartBackend {
 			return fmt.Sprintf("Rolled back cleanly using history stamp %s.", stamp), nil
 		},
 	}
+}
+
+func latestUIRollbackStamp(home string) string {
+	stamps := listBackupStamps(home)
+	for i := len(stamps) - 1; i >= 0; i-- {
+		if m, err := readManifest(home, stamps[i]); err == nil && len(m.Files) > 0 {
+			return stamps[i]
+		}
+	}
+	return ""
+}
+
+// Never let a missing selection turn into the launch directory or a global config.
+func validUIGuardProject(project, userHome string) bool {
+	if !filepath.IsAbs(project) || filepath.Dir(project) == project || project == userHome {
+		return false
+	}
+	resolved, err := filepath.EvalSymlinks(project)
+	if err != nil || filepath.Dir(resolved) == resolved {
+		return false
+	}
+	info, err := os.Stat(resolved)
+	if err != nil || !info.IsDir() {
+		return false
+	}
+	homeInfo, err := os.Stat(userHome)
+	return err == nil && !os.SameFile(info, homeInfo)
 }
 
 func buildGuardUIState(proj string, nameFn func(string) string) appui.QuickstartGuardState {
@@ -349,17 +386,29 @@ func checkReportToUI(rep checkReport, zh bool) appui.QuickstartCheckResult {
 		return out
 	}
 	s := rep.TraceAudit.Summary
+	out.Full, out.Targeted = s.VerifiedProdEpochs, s.TargetedOnlyProdEpochs
+	out.Unverified, out.Unknowns = s.UnverifiedProdEpochs, s.Unknowns
+	if s.Unknowns > 0 {
+		out.Detail = pick(fmt.Sprintf("另有 %d 条记录无法判定。", s.Unknowns), fmt.Sprintf("%d observations could not be classified.", s.Unknowns))
+	}
 	if s.ProdEpochs == 0 {
-		out.Badge = pick("稳健", "Healthy")
-		out.Severity = "good"
+		out.Badge = pick("无源码改动", "No edits")
+		out.Severity = "muted"
 		out.Headline = pick(
 			fmt.Sprintf("本次会话未检测到源码修改（共观察 %d 个任务周期，%d 次测试运行）。", s.Epochs, s.TestRuns),
 			fmt.Sprintf("No source code edits observed (%d task epoch(s), %d test run(s)).", s.Epochs, s.TestRuns),
 		)
 		return out
 	}
-	if s.UnverifiedProdEpochs == 0 && s.TargetedOnlyProdEpochs == 0 && s.Violations == 0 {
-		out.Badge = pick("稳健", "Healthy")
+	if out.Full+out.Targeted+out.Unverified != s.ProdEpochs {
+		out.Badge = pick("证据不全", "Incomplete")
+		out.Severity = "muted"
+		out.Headline = pick("改动记录不完整，无法统计验证结果。", "Incomplete edit history. Verification totals unavailable.")
+		out.Full, out.Targeted, out.Unverified = 0, 0, 0
+		return out
+	}
+	if out.Full == s.ProdEpochs && s.Violations == 0 && s.Unknowns == 0 {
+		out.Badge = pick("全量通过", "Full suite passed")
 		out.Severity = "good"
 		out.Headline = pick(
 			fmt.Sprintf("%d 个源码改动周期全部通过全套测试收尾（共运行 %d 次测试）。", s.ProdEpochs, s.TestRuns),
@@ -370,16 +419,14 @@ func checkReportToUI(rep checkReport, zh bool) appui.QuickstartCheckResult {
 	out.Badge = pick("需关注", "Needs review")
 	out.Severity = "warn"
 	out.Headline = pick(
-		fmt.Sprintf("%d 个源码改动周期中，%d 个收尾跑通全套、%d 个仅跑局部测试、%d 个改完未通过/未跑全套。",
-			s.ProdEpochs, s.VerifiedProdEpochs, s.TargetedOnlyProdEpochs, s.UnverifiedProdEpochs),
-		fmt.Sprintf("Across %d code-edit epoch(s): %d full-suite green, %d targeted-only, %d unverified/failing.",
-			s.ProdEpochs, s.VerifiedProdEpochs, s.TargetedOnlyProdEpochs, s.UnverifiedProdEpochs),
+		fmt.Sprintf("%d 轮改动中，%d 轮有全量测试通过记录。", s.ProdEpochs, out.Full),
+		fmt.Sprintf("%d of %d edit cycles have a passing full suite.", out.Full, s.ProdEpochs),
 	)
 	if s.Violations > 0 {
-		out.Detail = pick(
-			fmt.Sprintf("流程提醒：发现 %d 条纪律提醒（如未先复现失败测试就修改源码；若是新建脚手架可忽略）。", s.Violations),
-			fmt.Sprintf("Workflow note: %d epoch(s) edited code before seeing a failing test (ignore for greenfield scaffolding).", s.Violations),
-		)
+		out.Detail = strings.TrimSpace(pick(
+			fmt.Sprintf("修改前未见失败测试：%d 轮。", s.Violations),
+			fmt.Sprintf("No failing test observed before %d edits.", s.Violations),
+		) + " " + out.Detail)
 	}
 	return out
 }
