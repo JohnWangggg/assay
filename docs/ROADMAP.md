@@ -1,6 +1,6 @@
 # Roadmap · The Learning Loop
 
-**2026-12-18 · `v0.8.0` shipped on `main`; surface expansion is frozen under [D-005](DECISIONS.md) until `P0` fieldwork closes.**
+**2026-12-18 · `v0.8.0` shipped on `main`; unmeasured surface expansion stays capped under [D-005](DECISIONS.md), while [D-006](DECISIONS.md) unblocks fast (48–72h) inward × outward real-data verification in parallel with asynchronous `P0` fieldwork.**
 
 The [dated screening log](experiments/2026-12-16-alpha-fieldwork.md) separates planned features from ordinary repairs and the intentional pilot. Review the pilot after the seven-day window and ordinary screening on 29 December. Before public distribution, check whether an independent reader can revisit the right project, spot changed evidence and recover the stable environment.
 
@@ -28,6 +28,8 @@ Following the [post-`0.8.0-alpha.4` strategic roadmap](experiments/2026-12-17-po
 
 [Round 48](experiments/2026-12-17-ux-zero-friction.md) completed the zero-friction desktop layer by upgrading `assay ui [--project <dir>]` into a three-card minimal native window (**Quickstart**: one-click health check, one-click reversible project-local guard toggle, and cached 20K skill health with two-step confirmed rollback) while keeping all four read-only evidence views tucked under a collapsible `高级证据` sidebar section, and assembled the local `v0.8.0-rc.1` release candidate package with double-click desktop launchers ready for public `v0.8.0` promotion.
 
+The [2026-12-18 real-machine auto-artifact hygiene fieldwork](experiments/2026-12-18-auto-artifact-hygiene.md) verified the Homebrew Cask `v0.8.0` install and `assay guard` byte-exact restoration, then audited four live auto-generated local stores (context rules, extracted candidate skills, host personal skills, and auto-crystallization backpacks vs. multi-source graph crystals). Reversible governance archived `45/49` single-project/stale context rules (cutting startup `Context Bundle` `rule_stack` from `31,600 B` to `4,458 B`, `-85.9%`), dismissed `25/30` single-project/duplicate candidate skills, and disabled `12/26` bloated (`>20K`), stale, or one-off personal skills — motivating [D-006](DECISIONS.md)'s dual-speed verification model and the Verifier & Scope Refiner direction over auto-generating agent tools.
+
 [North Star](NORTH_STAR.md) · [Experiment design](LEARNING_LOOP.md) · [Decision ledger](DECISIONS.md) · [Engineering rules](../AGENTS.md) · [Contributing](../CONTRIBUTING.md)
 
 **The next question:** after comparing our work with someone else’s practice, did we make a change worth keeping? Start with one change in one project. No new catalog, dashboard or scheduled recommendation feed is needed to answer it.
@@ -36,9 +38,12 @@ Following the [post-`0.8.0-alpha.4` strategic roadmap](experiments/2026-12-17-po
 
 Updated at each review or release. An honest zero beats a flattering proxy.
 
-- **Active horizon:** `P0 — Establish what we can observe before testing a practice` (post-`v0.8.0` fieldwork)
-- **Externally informed changes:** `tried: 0` · `reviewed: 0` · `retained: 0` · `narrowed: 0` · `retired: 0` · `unknown: 0` *(intentional long-thread pilot pending 7-day follow-up; ordinary screening active)*
-- **Current P0 window:** active (`2026-12-18` -> `2027-01-01`, 7-day maturity through `2027-01-08`; ordinary screening review `2026-12-29`; `eligible: 0`, `observed: 0`, `mature outcomes: 0`)
+- **Active horizons (Dual-Speed per [D-006](DECISIONS.md)):**
+  - *Slow Track (Asynchronous):* `P0 — Establish what we can observe before testing a practice` (longitudinal 7-day rework maturity; event-driven checkpoints at `2026-12-22`, `2026-12-29`, or `N=3` eligible bugs)
+  - *Fast Track (48–72h Inward × Outward):* Auto-generated artifact hygiene & scope-leak triage across existing local assets collided against open-source methods
+- **Externally informed longitudinal changes (`P0`):** `tried: 0` · `reviewed: 0` · `retained: 0` · `narrowed: 0` · `retired: 0` · `unknown: 0` *(intentional long-thread pilot pending `2026-12-22` 7-day review; ordinary screening active)*
+- **Fast-track real-data observations (reported separately from `P0` rework):** `1` completed (`2026-12-18`: cross-tool auto-artifact hygiene audit, `-85.9%` startup `rule_stack`, `12/26` bloated/stale personal skills disabled)
+- **Current P0 window:** active (`2026-12-18` -> `2027-01-01`, 7-day maturity through `2027-01-08`; next checkpoint `2026-12-22` / ordinary screening `2026-12-29`; `eligible: 0`, `observed: 0`, `mature outcomes: 0`)
 - **Plumbing streak since last real-task observation:** `1 / 3` (at 3 non-critical plumbing PRs, pause feature/plumbing work and run a fresh-context drift check; `1` = reusable anti-drift playbook/templates docs PR)
 - **Last drift audit:** `2026-12-18` (Phase 0 baseline)
 
