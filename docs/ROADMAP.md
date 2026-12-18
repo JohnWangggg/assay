@@ -39,7 +39,7 @@ Updated at each review or release. An honest zero beats a flattering proxy.
 - **Active horizon:** `P0 — Establish what we can observe before testing a practice` (post-`v0.8.0` fieldwork)
 - **Externally informed changes:** `tried: 0` · `reviewed: 0` · `retained: 0` · `narrowed: 0` · `retired: 0` · `unknown: 0` *(intentional long-thread pilot pending 7-day follow-up; ordinary screening active)*
 - **Current P0 window:** active (`2026-12-18` -> `2027-01-01`, 7-day maturity through `2027-01-08`; ordinary screening review `2026-12-29`; `eligible: 0`, `observed: 0`, `mature outcomes: 0`)
-- **Plumbing streak since last real-task observation:** `0 / 3` (at 3 non-critical plumbing PRs, pause feature/plumbing work and run a fresh-context drift check)
+- **Plumbing streak since last real-task observation:** `1 / 3` (at 3 non-critical plumbing PRs, pause feature/plumbing work and run a fresh-context drift check; `1` = reusable anti-drift playbook/templates docs PR)
 - **Last drift audit:** `2026-12-18` (Phase 0 baseline)
 
 ## P0 — Establish what we can observe before testing a practice ⏳ open

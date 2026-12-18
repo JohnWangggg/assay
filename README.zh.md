@@ -172,4 +172,4 @@ CGO_ENABLED=0 go build -o bin/assay ./cmd/assay
 
 有没有哪次照着热门 AI 编程规则做，反而把真实开发变麻烦了？欢迎[提交一个脱敏反例](https://github.com/JohnWangggg/assay/issues/new)（任务背景、外部建议、你的真实约束与结果，切勿附带私人日志或敏感标识符）。
 
-[项目愿景](docs/NORTH_STAR.md) · [路线图](docs/ROADMAP.md) · [试验设计](docs/LEARNING_LOOP.md) · [参与贡献](CONTRIBUTING.md) · [版本下载](https://github.com/JohnWangggg/assay/releases) · [MIT 许可](LICENSE)
+[项目愿景](docs/NORTH_STAR.md) · [路线图](docs/ROADMAP.md) · [决策账本](docs/DECISIONS.md) · [防漂移协议](docs/playbooks/anti-drift/README.zh.md) · [试验设计](docs/LEARNING_LOOP.md) · [参与贡献](CONTRIBUTING.md) · [版本下载](https://github.com/JohnWangggg/assay/releases) · [MIT 许可](LICENSE)
