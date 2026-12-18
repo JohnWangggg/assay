@@ -1,6 +1,6 @@
 # Roadmap · The Learning Loop
 
-**2026-12-17 · `v0.8.0` is ready for release on `main`.**
+**2026-12-18 · `v0.8.0` shipped on `main`; surface expansion is frozen under [D-005](DECISIONS.md) until `P0` fieldwork closes.**
 
 The [dated screening log](experiments/2026-12-16-alpha-fieldwork.md) separates planned features from ordinary repairs and the intentional pilot. Review the pilot after the seven-day window and ordinary screening on 29 December. Before public distribution, check whether an independent reader can revisit the right project, spot changed evidence and recover the stable environment.
 
@@ -28,9 +28,19 @@ Following the [post-`0.8.0-alpha.4` strategic roadmap](experiments/2026-12-17-po
 
 [Round 48](experiments/2026-12-17-ux-zero-friction.md) completed the zero-friction desktop layer by upgrading `assay ui [--project <dir>]` into a three-card minimal native window (**Quickstart**: one-click health check, one-click reversible project-local guard toggle, and cached 20K skill health with two-step confirmed rollback) while keeping all four read-only evidence views tucked under a collapsible `高级证据` sidebar section, and assembled the local `v0.8.0-rc.1` release candidate package with double-click desktop launchers ready for public `v0.8.0` promotion.
 
-[North Star](NORTH_STAR.md) · [Experiment design](LEARNING_LOOP.md) · [Engineering rules](../AGENTS.md) · [Contributing](../CONTRIBUTING.md)
+[North Star](NORTH_STAR.md) · [Experiment design](LEARNING_LOOP.md) · [Decision ledger](DECISIONS.md) · [Engineering rules](../AGENTS.md) · [Contributing](../CONTRIBUTING.md)
 
 **The next question:** after comparing our work with someone else’s practice, did we make a change worth keeping? Start with one change in one project. No new catalog, dashboard or scheduled recommendation feed is needed to answer it.
+
+## North Star pulse
+
+Updated at each review or release. An honest zero beats a flattering proxy.
+
+- **Active horizon:** `P0 — Establish what we can observe before testing a practice` (post-`v0.8.0` fieldwork)
+- **Externally informed changes:** `tried: 0` · `reviewed: 0` · `retained: 0` · `narrowed: 0` · `retired: 0` · `unknown: 0` *(intentional long-thread pilot pending 7-day follow-up; ordinary screening active)*
+- **Current P0 window:** active (`2026-12-18` -> `2027-01-01`, 7-day maturity through `2027-01-08`; ordinary screening review `2026-12-29`; `eligible: 0`, `observed: 0`, `mature outcomes: 0`)
+- **Plumbing streak since last real-task observation:** `0 / 3` (at 3 non-critical plumbing PRs, pause feature/plumbing work and run a fresh-context drift check)
+- **Last drift audit:** `2026-12-18` (Phase 0 baseline)
 
 ## P0 — Establish what we can observe before testing a practice ⏳ open
 
