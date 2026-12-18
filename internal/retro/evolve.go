@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"strings"
 	"unicode"
 
@@ -103,11 +104,14 @@ func ComputeThreeWayUpgradesWithStage(ctx context.Context, tracked []TrackedSkil
 			replaceOld := ""
 			if !ub.isNewSec {
 				if prior, matched := findMatchingBaseBullet(ub, baseItems); matched {
-					if prior.raw != "" && strings.Count(sk.Local, prior.raw) == 1 {
-						replaceOld = prior.raw
-					} else {
+					// A unique substring can still be part of a longer local rule
+					// or inside a protected block excluded by the parser.
+					if prior.raw == "" || strings.Count(sk.Local, prior.raw) != 1 || !slices.ContainsFunc(localItems, func(local sectionBullet) bool {
+						return !local.isNewSec && strings.EqualFold(local.section, prior.section) && local.raw == prior.raw
+					}) {
 						continue
 					}
+					replaceOld = prior.raw
 				}
 			}
 			if alreadyPracticedLocally(ub.line, practiceDocs) {
@@ -192,17 +196,24 @@ func ComputeThreeWayUpgradesWithStage(ctx context.Context, tracked []TrackedSkil
 				continue
 			}
 			var lines []string
+			var fallbackOps []patch.Op
 			for _, op := range ops {
-				if strings.TrimSpace(op.Content) != "" {
-					lines = append(lines, strings.TrimSpace(op.Content))
+				if op.Op == "replace_block" {
+					// Keep replacements anchored; never copy them into a new section.
+					fallbackOps = append(fallbackOps, op)
+				} else if line := strings.TrimSpace(op.Content); line != "" {
+					lines = append(lines, line)
 				}
 			}
-			fallbackOps := []patch.Op{{
+			if len(lines) == 0 {
+				continue
+			}
+			fallbackOps = append(fallbackOps, patch.Op{
 				Op:           "insert_section_after",
 				AfterHeading: anchor,
 				Heading:      "## Upstream Upgrades",
 				Content:      strings.Join(lines, "\n"),
-			}}
+			})
 			applied, err = patch.Apply(sk.Local, fallbackOps)
 			if err != nil {
 				continue

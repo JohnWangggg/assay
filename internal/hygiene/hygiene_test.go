@@ -172,6 +172,28 @@ func TestAnalyzeAllDetectsFiveAutoGeneratorFailureModes(t *testing.T) {
 	}
 }
 
+func TestDuplicationRequiresTwoEnabledSkills(t *testing.T) {
+	const shared = "compare project evidence before recommending changes from independent upstream methods"
+	host := SkillItem{Source: "alma-personal", Name: "check-evidence", Description: shared, Enabled: true}
+	for _, name := range []string{host.Name, "review-evidence"} {
+		for _, stage := range []string{"candidate", "draft", "promotable", "stale", "rejected", "archived", "active"} {
+			t.Run(name+"/"+stage, func(t *testing.T) {
+				other := parseNmemSkills([]byte(`{"skills":[{"name":"` + name + `","stage":"` + stage + `","description":"` + shared + `"}]}`))
+				if len(other) != 1 {
+					t.Fatal("fixture was not parsed")
+				}
+				got := detectCrossToolDuplication(append(other, host))
+				if stage != "active" && len(got) != 0 {
+					t.Fatalf("%s must not be reported as an enabled duplicate", stage)
+				}
+				if stage == "active" && (len(got) != 1 || strings.Contains(got[0].Suggestion, "disable")) {
+					t.Fatalf("expected a review lead, not a disable recommendation: %+v", got)
+				}
+			})
+		}
+	}
+}
+
 func TestCollectLocalOfflineProjectAndSkillDirs(t *testing.T) {
 	proj := t.TempDir()
 	home := t.TempDir()

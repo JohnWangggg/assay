@@ -493,10 +493,9 @@ func detectCrossToolDuplication(skills []SkillItem) []Finding {
 
 	for _, s := range skills {
 		stage := strings.ToLower(strings.TrimSpace(s.Stage))
-		if stage == "archived" || stage == "rejected" {
-			continue
-		}
-		if stage == "" && !s.Enabled {
+		// A candidate is a lead, not an installation. Scope checks for drafts
+		// and candidates still run separately in analyzeSkills.
+		if !s.Enabled || (stage != "" && stage != "active") {
 			continue
 		}
 		name := strings.ToLower(strings.TrimSpace(s.Name))
@@ -536,8 +535,8 @@ func detectCrossToolDuplication(skills []SkillItem) []Finding {
 			Source:     strings.Join(uniq, "+"),
 			Artifact:   name,
 			Metric:     fmt.Sprintf("%d stores", len(uniq)),
-			Summary:    fmt.Sprintf("Skill %q is enabled across multiple independent stores (%s).", name, strings.Join(uniq, ", ")),
-			Suggestion: "Keep one canonical owner and disable duplicate copies to prevent drift.",
+			Summary:    fmt.Sprintf("Skill %q is enabled across multiple stores (%s).", name, strings.Join(uniq, ", ")),
+			Suggestion: "Check ownership, scope and version before treating the same name as a duplicate.",
 		})
 	}
 
@@ -570,7 +569,7 @@ func detectCrossToolDuplication(skills []SkillItem) []Finding {
 				Artifact:   k1 + " / " + k2,
 				Metric:     fmt.Sprintf("overlap=%.0f%%", sim*100),
 				Summary:    fmt.Sprintf("Enabled skills %q and %q overlap heavily (%.0f%% token overlap).", k1, k2, sim*100),
-				Suggestion: "Consolidate into one lean skill and disable the overlapping copy.",
+				Suggestion: "Compare triggers, scope and exceptions. Similar descriptions alone do not establish duplication.",
 			})
 		}
 	}

@@ -8,6 +8,64 @@ import (
 	"github.com/johnwangggg/assay/internal/patch"
 )
 
+func TestUpgradeRequiresWholeLocalRule(t *testing.T) {
+	const header = "# Release\n\n## Checks\n\n"
+	const old = "- **Deploy:** publish the build."
+	const revised = "- **Deploy:** publish automatically."
+	const safe = "- **Verify:** run tests.\n"
+	const updated = "- **Verify:** run integration tests.\n"
+	const added = "- Archive signed release notes."
+	for name, local := range map[string]string{
+		"suffix":       old + " Only with approval.",
+		"prefix":       "- After approval: " + old,
+		"continuation": old + "\n  Only with approval.",
+		"unchanged":    old,
+	} {
+		t.Run(name, func(t *testing.T) {
+			sk := TrackedSkill{Base: header + old + "\n" + safe, Local: header + local + "\n" + safe,
+				UpstreamBody: header + revised + "\n" + updated + added + "\n"}
+			got := ComputeThreeWayUpgrades([]TrackedSkill{sk}, mem.GraphSnapshot{}, nil)
+			if len(got) != 1 {
+				t.Fatalf("expected safe updates, got %d proposals", len(got))
+			}
+			body := got[0].Patched
+			want := local
+			if local == old {
+				want = revised
+			}
+			if !strings.Contains(body, want+"\n"+updated) || strings.Count(body, "**Deploy:**") != 1 || strings.Count(body, added) != 1 {
+				t.Fatalf("wrong local rule or independent updates:\n%s", body)
+			}
+		})
+	}
+}
+
+func TestUpgradeProtectedReplacement(t *testing.T) {
+	const header = "# Release\n\n## Checks\n\n"
+	const old = "- **Deploy:** publish the build.\n"
+	const revised = "- **Deploy:** publish automatically.\n"
+	const safe = "- **Verify:** run tests.\n"
+	const updated = "- **Verify:** run integration tests.\n"
+	const added = "- Archive signed release notes."
+	const protected = patch.PreserveStart + "\n" + old + patch.PreserveEnd + "\n"
+	sk := TrackedSkill{Base: header + old + safe, Local: header + protected + safe, UpstreamBody: header + revised + safe}
+	if got := ComputeThreeWayUpgrades([]TrackedSkill{sk}, mem.GraphSnapshot{}, nil); len(got) != 0 {
+		t.Errorf("protected replacement alone produced a proposal:\n%s", got[0].Patched)
+	}
+	for _, extra := range []string{"", added + "\n"} {
+		sk.UpstreamBody = header + revised + updated + extra
+		got := ComputeThreeWayUpgrades([]TrackedSkill{sk}, mem.GraphSnapshot{}, nil)
+		if len(got) != 1 {
+			t.Fatalf("expected safe updates, got %d proposals", len(got))
+		}
+		body := got[0].Patched
+		if !strings.Contains(body, protected) || strings.Count(body, "**Deploy:**") != 1 || strings.Contains(got[0].Rationale, "**Deploy:**") ||
+			!strings.Contains(body, updated) || (extra == "" && strings.Contains(body, "## Upstream Upgrades")) || (extra != "" && strings.Count(body, added) != 1) {
+			t.Errorf("unsafe or missing mixed updates:\n%s", body)
+		}
+	}
+}
+
 func TestComputeThreeWayUpgradesPreserveZoneAndNegativeControl(t *testing.T) {
 	baseSkill := `---
 name: release-discipline
