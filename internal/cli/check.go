@@ -15,6 +15,7 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/johnwangggg/assay/internal/hygiene"
 	"github.com/johnwangggg/assay/internal/upstream"
 )
 
@@ -48,17 +49,22 @@ type checkReport struct {
 }
 
 func newCheckCmd() *cobra.Command {
-	var project, lang string
-	var last, yes, asJSON bool
+	var project, lang, snapshotDir, retired string
+	var last, yes, asJSON, artifacts bool
 	cmd := &cobra.Command{
 		Use:     "check",
 		GroupID: "quickstart",
-		Short:   "One-step health check for your latest AI coding session (zero arguments)",
+		Short:   "One-step health check for your latest AI coding session or auto-generated artifacts",
 		Long: "Auto-discover recent Claude Code, Codex, or OMP sessions for the current project " +
 			"(or let you pick from recent projects), run a read-only zero-LLM execution audit, " +
-			"check cached upstream skills for 20K compaction risk, and print a plain-language summary.",
+			"check cached upstream skills for 20K compaction risk, and print a plain-language summary.\n\n" +
+			"With --artifacts, run a read-only zero-LLM hygiene audit across local auto-generated " +
+			"rules, skills, crystals, Claude Code MEMORY.md, Cursor .mdc rules, and AGENTS.md.",
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
+			if artifacts {
+				return runCheckArtifactsCmd(cmd, project, lang, snapshotDir, retired, asJSON)
+			}
 			return runCheckCmd(cmd, project, lang, last, yes, asJSON)
 		},
 	}
@@ -67,7 +73,98 @@ func newCheckCmd() *cobra.Command {
 	cmd.Flags().BoolVar(&yes, "yes", false, "Skip interactive read-only confirmation prompt")
 	cmd.Flags().StringVar(&lang, "lang", "auto", "Output language: auto, zh, or en")
 	cmd.Flags().BoolVar(&asJSON, "json", false, "Print one JSON health-check document")
+	cmd.Flags().BoolVar(&artifacts, "artifacts", false, "Run read-only hygiene audit across local auto-generated rules, skills, crystals, and instruction docs")
+	cmd.Flags().StringVar(&snapshotDir, "snapshot-dir", "", "Optional offline backup snapshot directory for deterministic --artifacts replay")
+	cmd.Flags().StringVar(&retired, "retired", "", "Comma-separated retired repo/tool identifiers to flag during --artifacts audit")
 	return cmd
+}
+
+func runCheckArtifactsCmd(cmd *cobra.Command, project, lang, snapshotDir, retired string, asJSON bool) error {
+	zh := learnChinese(lang)
+	proj := strings.TrimSpace(project)
+	if proj == "" && strings.TrimSpace(snapshotDir) == "" {
+		if cwd, err := os.Getwd(); err == nil {
+			proj = cwd
+		}
+	}
+	var retiredTerms []string
+	for _, part := range strings.Split(retired, ",") {
+		if t := strings.TrimSpace(part); t != "" {
+			retiredTerms = append(retiredTerms, t)
+		}
+	}
+	snap := hygiene.CollectLocal(hygiene.CollectOptions{
+		ProjectDir:  proj,
+		SnapshotDir: strings.TrimSpace(snapshotDir),
+	})
+	rep := hygiene.AnalyzeAll(snap, hygiene.Options{
+		RetiredTerms: retiredTerms,
+	})
+	return emitArtifactsReport(cmd.OutOrStdout(), rep, zh, asJSON)
+}
+
+func emitArtifactsReport(w io.Writer, rep hygiene.Report, zh, asJSON bool) error {
+	if asJSON {
+		enc := json.NewEncoder(w)
+		enc.SetIndent("", "  ")
+		enc.SetEscapeHTML(false)
+		return enc.Encode(rep)
+	}
+	pick := func(z, e string) string {
+		if zh {
+			return z
+		}
+		return e
+	}
+
+	fmt.Fprintln(w, pick(
+		"Assay · 跨工具自生成资产只读体检（零 LLM · 绝不改写文件）",
+		"Assay · Cross-Tool Auto-Generated Artifact Hygiene Check (zero-LLM, read-only)",
+	))
+	fmt.Fprintf(w, pick(
+		"  📊 扫描汇总：共检查 %d 项资产 | 严重 %d · 警告 %d · 提示 %d",
+		"  📊 Summary: %d artifact(s) scanned | %d critical · %d warn · %d info",
+	), rep.Summary.TotalScanned, rep.Summary.Critical, rep.Summary.Warn, rep.Summary.Info)
+	if rep.Summary.ActiveRuleBytes > 0 {
+		fmt.Fprintf(w, pick(" | 活跃规则栈 %d B\n", " | active rules %d B\n"), rep.Summary.ActiveRuleBytes)
+	} else {
+		fmt.Fprintln(w)
+	}
+
+	if len(rep.Findings) == 0 {
+		fmt.Fprintln(w, pick(
+			"  🟢 全部健康：未发现作用域泄漏、20K/200 行截断风险、过时引用或跨工具重复。",
+			"  🟢 All clear: no scope leaks, 20K/200-line truncation risks, stale references, or cross-tool duplicates found.",
+		))
+		return nil
+	}
+
+	limit := len(rep.Findings)
+	if limit > 15 {
+		limit = 15
+	}
+	for i := 0; i < limit; i++ {
+		f := rep.Findings[i]
+		icon := "ℹ️ "
+		switch f.Severity {
+		case hygiene.SeverityCritical:
+			icon = "🔴"
+		case hygiene.SeverityWarn:
+			icon = "🟡"
+		}
+		metric := ""
+		if f.Metric != "" {
+			metric = " [" + f.Metric + "]"
+		}
+		fmt.Fprintf(w, "  %s (%s) %s%s — %s\n", icon, f.Category, f.Artifact, metric, f.Summary)
+	}
+	if len(rep.Findings) > limit {
+		fmt.Fprintf(w, pick(
+			"  … 另有 %d 条结果，运行 `assay check --artifacts --json` 查看完整清单。\n",
+			"  … %d more finding(s); run `assay check --artifacts --json` for the complete list.\n",
+		), len(rep.Findings)-limit)
+	}
+	return nil
 }
 
 func runCheckCmd(cmd *cobra.Command, project, lang string, last, yes, asJSON bool) error {

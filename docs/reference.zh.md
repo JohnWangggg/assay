@@ -506,6 +506,7 @@ assay loop assess "$e/method-comparison.json" --rule "$e/method-recovery.rule.js
 `assay --help` 将日常高频入口（`check`、`guard`、`learn`、`ui`）置顶归类为 `Quickstart (Everyday Commands)`，其余 29 条自动化与管线命令归入 `Advanced & Automation`，大幅降低新手首次阅读门槛。
 
 - `assay check [--project <目录>] [--last] [--yes] [--lang <auto|zh|en>] [--json]`：零参数、零 LLM 的只读健康体检。自动发现本机最近的 Claude Code、Codex 与 OMP 会话（优先匹配当前目录，否则提供编号清单选择），确认只读后运行确定性轨迹审计与 `20K` 缓存技能体积预警（扫描 `cache/fetched` 与 `cache/bases`），汇总项目守卫状态，并输出大白话中/英体检卡片（或单个 JSON 文档），绝不泄露原始会话路径。
+- `assay check --artifacts [--project <目录>] [--snapshot-dir <目录>] [--retired <名称列表>] [--lang <auto|zh|en>] [--json]`：零 LLM 只读跨工具自生成资产体检。统一扫描本机上下文规则、候选技能、宿主个人技能、自动结晶背包、Claude Code `MEMORY.md`（200 行/25KB 静默截断线）、Cursor `.cursor/rules/*.mdc`（无 glob 的 `alwaysApply: true` 作用域泄漏与旧版 `.cursorrules` 冲突）以及根目录 `AGENTS.md`/`CLAUDE.md` 膨胀；全程绝不改写文件、绝不输出本机原始路径。[第 49 轮实测报告](experiments/2026-12-18-fast-track-round49.md)
 - `assay guard`：项目级、可一键无痕回滚的 `D4` 运行期验证守卫开关，**仅**写入项目内旁路文件（`.claude/settings.local.json`、`.codex/hooks.json` 或 `.omp/extensions/assay-d4-hook.mjs`），遇符号链接以退出码 `2` 拒绝，绝不修改全局宿主配置：
   - `assay guard on [--project <目录>] [--target <auto|claude-code|codex|omp>] [--binary collider] [--max-blocks 2] [--yes] [--lang <auto|zh|en>] [--json]`：启用前自动将既有目标文件快照备份到 `<home>/state/guard/<hash>.json`，合并注入 D4 Hook 且完整保留用户原有配置项与其他自定义 Hook。
   - `assay guard off [--project <目录>] [--target <auto|claude-code|codex|omp>] [--yes] [--lang <auto|zh|en>] [--json]`：按开启前备份逐字节原样还原（若开启前该文件不存在则直接删除旁路文件）。
