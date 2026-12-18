@@ -20,19 +20,25 @@ Assay is **NOT** a second memory store, **NOT** a dumb static skill marketplace 
 
 - Full specification: [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md)
 - Active work queue: [`docs/ROADMAP.md`](docs/ROADMAP.md)
+- Decision ledger & drift check: [`docs/DECISIONS.md`](docs/DECISIONS.md)
 - Archived histories: [`v0.7`](docs/archive/ROADMAP-v0.7.md) · [`docs/archive/ROADMAP-v0.6.md`](docs/archive/ROADMAP-v0.6.md) · [`docs/archive/v0.5-drift-audit.md`](docs/archive/v0.5-drift-audit.md)
 
 ---
 
 ## 2. Mandatory Reading Order
 
-Before starting non-trivial work, read in this exact order:
+Read in two tiers so high-signal guardrails are never skipped under context pressure:
 
+**Tier 1 — 30-second mandatory core (before any planning, multi-turn brainstorming, or coding):**
 1. `AGENTS.md` (this file — hard guardrails & stop rules)
-2. [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md) (external collision positioning, architectural division of labor, invariants)
-3. [`docs/ROADMAP.md`](docs/ROADMAP.md) (active Learning Loop work, dependencies and stop rules)
-4. [`docs/LEARNING_LOOP.md`](docs/LEARNING_LOOP.md) (trial design and limits of current evidence)
-5. [`CONTRIBUTING.md`](CONTRIBUTING.md) (engineering invariants and test gates)
+2. [`docs/NORTH_STAR.md#rejection-tests`](docs/NORTH_STAR.md#rejection-tests) (5 hard rejection/deferral rules)
+3. [`docs/ROADMAP.md#north-star-pulse`](docs/ROADMAP.md#north-star-pulse) (active horizon, honest-zero counts, plumbing streak)
+4. Latest 5 entries in [`docs/DECISIONS.md`](docs/DECISIONS.md) (settled boundaries, rejected alternatives, revisit triggers)
+
+**Tier 2 — Deep context (before creating a branch, implementing, or opening a PR):**
+5. Full [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md) & active `⏳ open` block in [`docs/ROADMAP.md`](docs/ROADMAP.md)
+6. [`docs/LEARNING_LOOP.md`](docs/LEARNING_LOOP.md) (trial design and limits of current evidence)
+7. [`CONTRIBUTING.md`](CONTRIBUTING.md) (engineering invariants and test gates)
 
 ---
 
@@ -49,13 +55,15 @@ Before starting non-trivial work, read in this exact order:
 
 ---
 
-## 4. Pre-Work Alignment Gate (Answer Before Coding)
+## 4. Pre-Work Alignment Gate (Answer During Planning AND Before Coding)
+
+**Discussion-stage devil's-advocate rule:** Most mission drift happens during multi-turn brainstorming before a single line of code is written. Whenever a new idea, roadmap shift, or side-track comes up in conversation, check it against [`docs/NORTH_STAR.md#rejection-tests`](docs/NORTH_STAR.md#rejection-tests) and the latest [`docs/DECISIONS.md`](docs/DECISIONS.md) **immediately**. If it triggers a rule, raise an explicit Yellow/Red flag and recommend rejecting or deferring — even if the proposal sounds exciting — until the maintainer explicitly chooses to append a new `D-NNN` decision with new evidence.
 
 Before creating a branch or editing code, verify all four questions:
 
 1. **Milestone Link:** Which `⏳ open` block in [`docs/ROADMAP.md`](docs/ROADMAP.md) does this directly advance? If none (or if it revives an `⛔ abandoned` track): **STOP and ask the maintainer**.
 2. **Outward-Collision Check:** Does this improve the observation or evaluation of an externally informed practice, external benchmark pack ingestion/triage, three-way collision/evolution, Subgraph OKF portability, or shared privacy/rollback safety — rather than inward-only generic retro?
-3. **Freeze Boundary Check:** Does this stay clear of frozen tracks (full-catalog `audit` rotation / `unobserved` auto-pruning, heavy standalone desktop app, background cron rule-spam, flat global preference harvesting)?
+3. **Freeze Boundary Check:** Does this stay clear of frozen tracks (full-catalog `audit` rotation / `unobserved` auto-pruning, expanding the minimal `v0.8.0` `Assay.app` into a heavy desktop suite per `D-005`, background cron rule-spam, flat global preference harvesting)?
 4. **Real-Pack Verification Check:** How will you verify this against real external skill packs and real (sanitized/fixture) traces rather than synthetic mocks alone?
 
 ---
@@ -96,7 +104,7 @@ git diff --check
 
 Keep these test-enforced contracts green:
 
-- `TestRoadmapBlocksAreTickedWithAVersion` & `TestAnAbandonedBlockCarriesItsReason` (`internal/cli/roadmap_test.go`): every `## P<n>` heading in `docs/ROADMAP.md` MUST carry `✅ shipped x.y.z`, `⏳ open`, or `⛔ abandoned` (abandoned blocks require `**Conclusion.**` and ≥60 whitespace-separated tokens).
+- `TestRoadmapBlocksAreTickedWithAVersion`, `TestAnAbandonedBlockCarriesItsReason`, `TestDecisionLedgerEntriesAreComplete`, & `TestAntiDriftAnchorsAreIntact` (`internal/cli/roadmap_test.go`): every `## P<n>` heading in `docs/ROADMAP.md` MUST carry `✅ shipped x.y.z`, `⏳ open`, or `⛔ abandoned` (abandoned blocks require `**Conclusion.**` and ≥60 whitespace-separated tokens); every `### D-<n>` entry in `docs/DECISIONS.md` MUST record its decision, rejected alternatives, evidence, North Star link, and revisit trigger; and core anti-drift sections (`## Rejection tests`, `## North Star pulse`, `Plumbing streak`) MUST stay intact.
 - `TestProductionNeverDiscardsAPrivacyDecision` (`internal/cli/privacy_lint_test.go`): never discard privacy predicate return values.
 - `TestPromptsMatchThePhase0Copy` & `TestEmbeddedSetMatchesPhase0`: if Stage 1/2 prompts or golden eval fixtures change, keep `internal/collide/` and `phase0/` synchronized.
 - `TestReadmeReferenceAnchorsExist` & command-surface doc tests (`internal/cli/release_test.go`): any new CLI command or flag must be documented in both `docs/reference.zh.md` and `docs/reference.en.md`.

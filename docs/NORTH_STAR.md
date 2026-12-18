@@ -2,7 +2,7 @@
 
 **Help people and their agents discover a better way to work, test it in context and keep only what earns its place.**
 
-[Learning Loop design](LEARNING_LOOP.md) · [Active roadmap](ROADMAP.md) · [v0.7 release record](archive/ROADMAP-v0.7.md) · [Engineering guardrails](../AGENTS.md)
+[Learning Loop design](LEARNING_LOOP.md) · [Active roadmap](ROADMAP.md) · [Decision ledger](DECISIONS.md) · [v0.7 release record](archive/ROADMAP-v0.7.md) · [Engineering guardrails](../AGENTS.md)
 
 ## Why look outside?
 
@@ -18,9 +18,9 @@ A retained change needs a reference, an observed local difference, a scoped deci
 
 ## The product in two horizons
 
-| v0.7.0 · available | Learning Loop · proposed |
+| v0.8.0 · available | Learning Loop · proposed |
 |---|---|
-| `sync` scans external sources. `retro` can compare recent work, including smooth sessions, against a pack. | Link shared ideas across packs, find counterexamples and distinguish a missing step from a preference or hard constraint. |
+| `sync` scans external sources (with 20K compaction alerts). `retro` compares recent work, including smooth sessions, against a pack. Minimal zero-friction entry (`check`, reversible project-local `guard`, three-card `Assay.app`) stays capped under [D-005](DECISIONS.md). | Link shared ideas across packs, find counterexamples and distinguish a missing step from a preference or hard constraint. |
 | Four recommendations: `already_internalized`, `high_value_gap_pilot`, `heavy_needs_adaptation`, `not_applicable`. | Turn one promising lead into a scoped, reversible experiment. Evidence can be insufficient; the local method can win. |
 | Selective adoption, reviewable patches, protected local overrides and transactional rollback. | Follow the same change across tasks and revisions. Separate exposure, behavior, outcome and cost. |
 | Upstream-aware comparison uses a pinned base, updated upstream, local variant and real work. | Reconsider a practice when local work or the environment changes, even if upstream is unchanged. Remember refusals. |
@@ -42,6 +42,16 @@ The [first field trial](LEARNING_LOOP.md#first-field-trial) asks whether a faili
 3. **Privacy before coverage.** Fail closed on project and space policy. Keep L1/L2 redaction before remote model calls and remote-facing MCP payloads. Enforce budgets before requests. Never publish private traces, identifiers or credentials.
 4. **Review and reversibility.** Use structured `patch_ops`, preserve protected local sections, check for concurrent edits and retain one local transaction manifest across targets. Report partial rollback honestly. Do not silently change permissions or write back to another service.
 5. **Prefer a better structure to another reminder.** Consider architecture, types, static checks or regression tests before adding prose. That is different from mechanically converting raw review comments to lint rules.
+
+## Rejection tests
+
+Use these before starting work. If a proposal triggers any rule below, reject or defer it unless a new decision in [DECISIONS.md](DECISIONS.md) explicitly revises the boundary with new evidence.
+
+1. **No external anchor -> reject.** If a non-bugfix change does not improve comparing an external practice against local evidence or measuring its real-task outcome, it does not belong here.
+2. **Automation before observation -> defer.** Until `P0` publishes a reviewed field note with real denominators, counterexamples and a human decision, defer new commands, scheduled recommendation feeds, dashboards or catalog expansion; prioritize reproducible crashes, privacy defects and P0 blockers only.
+3. **Proxy claims as value -> reject.** Reject any feature, eval claim or copy that treats install count, compliance rate, rule count, mock-eval green lights or a quiet fortnight as proof of learning.
+4. **Upstream or downstream duplication -> reject.** Do not rebuild a general memory store, raw local session search engine, or inward-only generic self-retro prompt already owned by memory providers or coding hosts.
+5. **Silent or irreversible reach -> reject.** Reject any change that bypasses explicit human confirmation, silently widens remote egress, or skips the unified local rollback manifest.
 
 ## Lessons we will not forget
 

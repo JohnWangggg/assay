@@ -1,6 +1,6 @@
 # Contributing to Assay
 
-> **Before proposing plans or opening PRs (humans & coding agents):** read [`AGENTS.md`](AGENTS.md), [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md), [`docs/ROADMAP.md`](docs/ROADMAP.md), and [`docs/archive/v0.5-drift-audit.md`](docs/archive/v0.5-drift-audit.md) first. Read the [Learning Loop design](docs/LEARNING_LOOP.md) and link new work to an open roadmap item, respecting its dependencies. Reproducible critical crashes, privacy failures and data loss take priority.
+> **Before proposing plans or opening PRs (humans & coding agents):** read [`AGENTS.md`](AGENTS.md), [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md), [`docs/ROADMAP.md`](docs/ROADMAP.md), [`docs/DECISIONS.md`](docs/DECISIONS.md), and [`docs/archive/v0.5-drift-audit.md`](docs/archive/v0.5-drift-audit.md) first. Read the [Learning Loop design](docs/LEARNING_LOOP.md) and link new work to an open roadmap item, respecting its dependencies. Reproducible critical crashes, privacy failures and data loss take priority.
 
 Thanks for your interest! Assay collides security-scanned external methodology packs against local rules and real work traces (+ optional Nowledge Mem graph context) while keeping all local edits human-gated and rollback-able. Correctness and safety invariants matter here just as much as cognitive value — please read this before sending a PR.
 

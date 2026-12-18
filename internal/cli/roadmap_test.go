@@ -59,3 +59,78 @@ func TestAnAbandonedBlockCarriesItsReason(t *testing.T) {
 		}
 	}
 }
+
+// docs/DECISIONS.md is the append-only boundary ledger: future sessions will quietly
+// re-litigate rejected ideas unless each entry states what was rejected and what new
+// evidence would justify revisiting it. Checking the shape mechanically keeps entries
+// from degrading into one-line announcements.
+func TestDecisionLedgerEntriesAreComplete(t *testing.T) {
+	body := readRepoFile(t, "docs/DECISIONS.md")
+	lines := strings.Split(body, "\n")
+	idRe := regexp.MustCompile(`^### (D-\d+)\b`)
+	required := []string{
+		"**Decision:**",
+		"**Rejected alternatives:**",
+		"**Evidence:**",
+		"**North Star link:**",
+		"**Revisit trigger:**",
+	}
+	seen := make(map[string]bool)
+	count := 0
+	for i, line := range lines {
+		m := idRe.FindStringSubmatch(line)
+		if m == nil {
+			continue
+		}
+		count++
+		id := m[1]
+		if seen[id] {
+			t.Fatalf("duplicate decision ID %s in docs/DECISIONS.md", id)
+		}
+		seen[id] = true
+
+		end := len(lines)
+		for j := i + 1; j < len(lines); j++ {
+			if strings.HasPrefix(lines[j], "### ") || strings.HasPrefix(lines[j], "## ") {
+				end = j
+				break
+			}
+		}
+		blockLines := lines[i+1 : end]
+		for _, field := range required {
+			found := false
+			for _, bl := range blockLines {
+				if idx := strings.Index(bl, field); idx >= 0 {
+					val := strings.TrimSpace(bl[idx+len(field):])
+					if val != "" {
+						found = true
+						break
+					}
+				}
+			}
+			if !found {
+				t.Fatalf("%q in docs/DECISIONS.md is missing a non-empty %s field", line, field)
+			}
+		}
+	}
+	if count == 0 {
+		t.Fatal("docs/DECISIONS.md has no ### D-NNN entries")
+	}
+}
+
+// AGENTS.md, docs/DECISIONS.md, and .github/PULL_REQUEST_TEMPLATE.md link directly to
+// the rejection tests and North Star pulse. Keep those anchors mechanically alive so a
+// casual doc edit cannot silently disconnect the anti-drift gate.
+func TestAntiDriftAnchorsAreIntact(t *testing.T) {
+	northStar := readRepoFile(t, "docs/NORTH_STAR.md")
+	if !strings.Contains(northStar, "## Rejection tests") {
+		t.Fatal("docs/NORTH_STAR.md is missing the '## Rejection tests' section")
+	}
+	roadmap := readRepoFile(t, "docs/ROADMAP.md")
+	if !strings.Contains(roadmap, "## North Star pulse") {
+		t.Fatal("docs/ROADMAP.md is missing the '## North Star pulse' section")
+	}
+	if !strings.Contains(roadmap, "Plumbing streak") {
+		t.Fatal("docs/ROADMAP.md North Star pulse is missing the 'Plumbing streak' counter")
+	}
+}
